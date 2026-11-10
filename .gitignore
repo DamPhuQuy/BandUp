@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+var/
+.env*
+!.env.example
+process/
+.agents/
+node_modules/
+frontend/dist/
+backend/dist/
+AGENTS.md
+instruction-version.json
+init.sh
