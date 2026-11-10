@@ -1,0 +1,16 @@
+.env*
+.git
+node_modules
+**/node_modules
+var
+**/__pycache__
+*.py[cod]
+process
+.agents
+.codex
+.aws
+AGENTS.md
+instruction-version.json
+init.sh
+README.md
+
