@@ -1,13 +1,13 @@
 import { Hono } from 'hono';
-import type { HttpAppEnv } from '../../../http/http-context.js';
-import { limitedBody, readJson } from '../../../http/http-helpers.js';
+import type { HttpAppEnv } from '#http/http-context.js';
+import { limitedBody, readJson } from '#http/http-helpers.js';
 import {
   requireAuthentication,
   requireCsrf,
   requireSameOrigin,
-} from '../../../http/request-security.js';
-import type { AuthService } from '../../iam/use-cases/auth-service.js';
-import type { PracticeService } from '../use-cases/practice-service.js';
+} from '#http/request-security.js';
+import type { AuthService } from '#features/iam/use-cases/auth-service.js';
+import type { PracticeService } from '#features/practice/use-cases/practice-service.js';
 
 export function createPracticeController(
   auth: AuthService,
