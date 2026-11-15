@@ -1,5 +1,5 @@
-import { ProviderFailure } from '../../../../shared/errors.js';
-import type { Settings } from '../../../../shared/settings.js';
+import { ProviderFailure } from '#shared/errors.js';
+import type { Settings } from '#shared/settings.js';
 import {
   decodeExtractionOutput,
   EXTRACTION_SCHEMA,
