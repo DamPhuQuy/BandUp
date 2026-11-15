@@ -1,11 +1,11 @@
 import { Hono } from 'hono';
-import type { Settings } from '../shared/settings.js';
-import { createIamController } from '../features/iam/controller/iam-controller.js';
-import type { AuthService } from '../features/iam/use-cases/auth-service.js';
-import { createPracticeController } from '../features/practice/controller/practice-controller.js';
-import type { PracticeService } from '../features/practice/use-cases/practice-service.js';
-import { createUploadsController } from '../features/uploads/controller/uploads-controller.js';
-import type { UploadService } from '../features/uploads/use-cases/upload-service.js';
+import type { Settings } from '#shared/settings.js';
+import { createIamController } from '#features/iam/controller/iam-controller.js';
+import type { AuthService } from '#features/iam/use-cases/auth-service.js';
+import { createPracticeController } from '#features/practice/controller/practice-controller.js';
+import type { PracticeService } from '#features/practice/use-cases/practice-service.js';
+import { createUploadsController } from '#features/uploads/controller/uploads-controller.js';
+import type { UploadService } from '#features/uploads/use-cases/upload-service.js';
 import { handleApiError } from './http-helpers.js';
 import type { HttpAppEnv } from './http-context.js';
 

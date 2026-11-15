@@ -1,4 +1,4 @@
-import type { User } from '../shared/domain/types.js';
+import type { User } from '#shared/domain/types.js';
 
 export interface AuthState {
   user: User;
