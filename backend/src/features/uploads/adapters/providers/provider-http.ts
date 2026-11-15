@@ -1,4 +1,4 @@
-import { ProviderFailure } from '../../../../shared/errors.js';
+import { ProviderFailure } from '#shared/errors.js';
 import type { ProviderName } from './extraction-strategy.js';
 
 const REQUEST_TIMEOUT_MS = 150_000;

@@ -1,4 +1,4 @@
-import type { Extraction } from '../../../../shared/domain/types.js';
+import type { Extraction } from '#shared/domain/types.js';
 
 export type ProviderName = string;
 
