@@ -1,6 +1,6 @@
 import type { Context, MiddlewareHandler } from 'hono';
-import { AppError } from '../shared/errors.js';
-import type { AuthService } from '../features/iam/use-cases/auth-service.js';
+import { AppError } from '#shared/errors.js';
+import type { AuthService } from '#features/iam/use-cases/auth-service.js';
 import type { HttpAppEnv } from './http-context.js';
 
 function isSameOrigin(context: Context<HttpAppEnv>): boolean {

@@ -1,6 +1,6 @@
 import type { Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
-import { AppError } from '../shared/errors.js';
+import { AppError } from '#shared/errors.js';
 import type { HttpAppEnv } from './http-context.js';
 
 export const CONTENT_SECURITY_POLICY = [
