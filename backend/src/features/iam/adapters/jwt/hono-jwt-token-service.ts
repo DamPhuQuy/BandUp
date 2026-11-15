@@ -1,5 +1,5 @@
 import { sign, verify } from 'hono/jwt';
-import type { AccessTokenClaims, AccessTokenService } from '../../ports/iam-ports.js';
+import type { AccessTokenClaims, AccessTokenService } from '#features/iam/ports/iam-ports.js';
 
 const ISSUER = 'studywell';
 const AUDIENCE = 'studywell-web';

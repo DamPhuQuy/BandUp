@@ -1,6 +1,6 @@
 import { createHash, randomBytes, scrypt as scryptCallback, timingSafeEqual, type ScryptOptions } from 'node:crypto';
 import { promisify } from 'node:util';
-import type { PasswordHasher, TokenService } from '../../ports/iam-ports.js';
+import type { PasswordHasher, TokenService } from '#features/iam/ports/iam-ports.js';
 
 const scrypt = promisify(scryptCallback) as unknown as (
   password: string | Buffer,
