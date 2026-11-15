@@ -1,4 +1,4 @@
-import type { StoragePort } from '../../ports/upload-ports.js';
+import type { StoragePort } from '#features/uploads/ports/upload-ports.js';
 import { ensurePrivateDirectory } from './local-file-system.js';
 import { LocalPreviewStore } from './local-preview-store.js';
 import { LocalUploadStore } from './local-upload-store.js';

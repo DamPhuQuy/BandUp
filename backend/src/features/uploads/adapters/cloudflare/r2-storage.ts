@@ -1,4 +1,4 @@
-import type { StoragePort } from '../../ports/upload-ports.js';
+import type { StoragePort } from '#features/uploads/ports/upload-ports.js';
 import type { R2BucketBinding } from './r2-types.js';
 
 const MAX_PREVIEW_BYTES = 8 * 1024 * 1024;
