@@ -1,4 +1,4 @@
-import type { R2BucketBinding } from '../../features/uploads/adapters/cloudflare/r2-types.js';
+import type { R2BucketBinding } from '#features/uploads/adapters/cloudflare/r2-types.js';
 
 export interface D1Result<Row = Record<string, unknown>> {
   success: boolean;
