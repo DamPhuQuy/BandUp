@@ -5,26 +5,26 @@ import { NodeAnalysisQueue } from './adapters/analysis-queue.js';
 import {
   CryptoTokenService,
   ScryptPasswordHasher,
-} from '../../features/iam/adapters/node/security.js';
-import { HonoJwtTokenService } from '../../features/iam/adapters/jwt/hono-jwt-token-service.js';
-import { AuthService } from '../../features/iam/use-cases/auth-service.js';
-import { PracticeService } from '../../features/practice/use-cases/practice-service.js';
-import { FileSignatureUploadValidator } from '../../features/uploads/adapters/upload-validation.js';
-import { NodeUploadIdentity } from '../../features/uploads/adapters/node/upload-identity.js';
+} from '#features/iam/adapters/node/security.js';
+import { HonoJwtTokenService } from '#features/iam/adapters/jwt/hono-jwt-token-service.js';
+import { AuthService } from '#features/iam/use-cases/auth-service.js';
+import { PracticeService } from '#features/practice/use-cases/practice-service.js';
+import { FileSignatureUploadValidator } from '#features/uploads/adapters/upload-validation.js';
+import { NodeUploadIdentity } from '#features/uploads/adapters/node/upload-identity.js';
 import {
   GeminiExtractionStrategy,
-} from '../../features/uploads/adapters/providers/gemini-exam-extractor.js';
-import { LlmAnalyzer } from '../../features/uploads/adapters/providers/llm-analyzer.js';
+} from '#features/uploads/adapters/providers/gemini-exam-extractor.js';
+import { LlmAnalyzer } from '#features/uploads/adapters/providers/llm-analyzer.js';
 import {
   OpenAIExtractionStrategy,
-} from '../../features/uploads/adapters/providers/openai-exam-extractor.js';
-import { LocalStorageAdapter } from '../../features/uploads/adapters/local/local-storage.js';
-import { UploadAnalysisService } from '../../features/uploads/use-cases/upload-analysis-service.js';
-import { UploadService } from '../../features/uploads/use-cases/upload-service.js';
-import { createHttpApplication } from '../../http/routes.js';
-import type { HttpAppEnv } from '../../http/http-context.js';
-import { CONTENT_SECURITY_POLICY } from '../../http/http-helpers.js';
-import { createStaticHandler } from '../../http/static.js';
+} from '#features/uploads/adapters/providers/openai-exam-extractor.js';
+import { LocalStorageAdapter } from '#features/uploads/adapters/local/local-storage.js';
+import { UploadAnalysisService } from '#features/uploads/use-cases/upload-analysis-service.js';
+import { UploadService } from '#features/uploads/use-cases/upload-service.js';
+import { createHttpApplication } from '#http/routes.js';
+import type { HttpAppEnv } from '#http/http-context.js';
+import { CONTENT_SECURITY_POLICY } from '#http/http-helpers.js';
+import { createStaticHandler } from '#http/static.js';
 import { loadSettings } from './settings.js';
 
 export async function createApplication(
