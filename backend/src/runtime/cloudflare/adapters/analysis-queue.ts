@@ -1,5 +1,5 @@
-import type { AnalysisQueuePort } from '../../../features/uploads/ports/upload-ports.js';
-import type { AnalysisMessage, QueueProducer } from '../bindings.js';
+import type { AnalysisQueuePort } from '#features/uploads/ports/upload-ports.js';
+import type { AnalysisMessage, QueueProducer } from '#runtime/cloudflare/bindings.js';
 
 export class CloudflareAnalysisQueue implements AnalysisQueuePort {
   constructor(

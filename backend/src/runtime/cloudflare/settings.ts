@@ -1,5 +1,5 @@
 import type { CloudflareEnv } from './bindings.js';
-import { requireJwtSecret, type Settings } from '../../shared/settings.js';
+import { requireJwtSecret, type Settings } from '#shared/settings.js';
 
 function positiveInt(
   value: string | undefined,
