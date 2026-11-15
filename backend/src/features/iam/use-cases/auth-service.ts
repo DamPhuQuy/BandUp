@@ -1,11 +1,11 @@
-import { AppError } from '../../../shared/errors.js';
+import { AppError } from '#shared/errors.js';
 import type {
   AccessTokenService,
   IamRepository,
   PasswordHasher,
   TokenService,
-} from '../ports/iam-ports.js';
-import type { User } from '../../../shared/domain/types.js';
+} from '#features/iam/ports/iam-ports.js';
+import type { User } from '#shared/domain/types.js';
 
 const ACCESS_TOKEN_TTL_SECONDS = 15 * 60;
 

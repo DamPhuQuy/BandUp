@@ -1,5 +1,5 @@
-import type { Account, User } from '../../../shared/domain/types.js';
-import type { Awaitable } from '../../../shared/async.js';
+import type { Account, User } from '#shared/domain/types.js';
+import type { Awaitable } from '#shared/async.js';
 
 export interface RefreshTokenRecord {
   userId: string;
