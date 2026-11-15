@@ -2,24 +2,24 @@ import { Hono } from 'hono';
 import {
   CryptoTokenService,
   ScryptPasswordHasher,
-} from '../../features/iam/adapters/node/security.js';
-import { HonoJwtTokenService } from '../../features/iam/adapters/jwt/hono-jwt-token-service.js';
-import { AuthService } from '../../features/iam/use-cases/auth-service.js';
-import { PracticeService } from '../../features/practice/use-cases/practice-service.js';
-import { FileSignatureUploadValidator } from '../../features/uploads/adapters/upload-validation.js';
-import { R2StorageAdapter } from '../../features/uploads/adapters/cloudflare/r2-storage.js';
+} from '#features/iam/adapters/node/security.js';
+import { HonoJwtTokenService } from '#features/iam/adapters/jwt/hono-jwt-token-service.js';
+import { AuthService } from '#features/iam/use-cases/auth-service.js';
+import { PracticeService } from '#features/practice/use-cases/practice-service.js';
+import { FileSignatureUploadValidator } from '#features/uploads/adapters/upload-validation.js';
+import { R2StorageAdapter } from '#features/uploads/adapters/cloudflare/r2-storage.js';
 import {
   GeminiExtractionStrategy,
-} from '../../features/uploads/adapters/providers/gemini-exam-extractor.js';
-import { LlmAnalyzer } from '../../features/uploads/adapters/providers/llm-analyzer.js';
+} from '#features/uploads/adapters/providers/gemini-exam-extractor.js';
+import { LlmAnalyzer } from '#features/uploads/adapters/providers/llm-analyzer.js';
 import {
   OpenAIExtractionStrategy,
-} from '../../features/uploads/adapters/providers/openai-exam-extractor.js';
-import { UploadAnalysisService } from '../../features/uploads/use-cases/upload-analysis-service.js';
-import { UploadService } from '../../features/uploads/use-cases/upload-service.js';
-import { createHttpApplication } from '../../http/routes.js';
-import type { HttpAppEnv } from '../../http/http-context.js';
-import { CONTENT_SECURITY_POLICY, handleApiError } from '../../http/http-helpers.js';
+} from '#features/uploads/adapters/providers/openai-exam-extractor.js';
+import { UploadAnalysisService } from '#features/uploads/use-cases/upload-analysis-service.js';
+import { UploadService } from '#features/uploads/use-cases/upload-service.js';
+import { createHttpApplication } from '#http/routes.js';
+import type { HttpAppEnv } from '#http/http-context.js';
+import { CONTENT_SECURITY_POLICY, handleApiError } from '#http/http-helpers.js';
 import { D1PlatformRepository } from './adapters/d1-platform-repository.js';
 import { CloudflareAnalysisQueue } from './adapters/analysis-queue.js';
 import type { AnalysisMessage, CloudflareEnv, QueueBatch } from './bindings.js';
