@@ -24,6 +24,7 @@ RUN chmod 0755 /usr/local/bin/docker-entrypoint.sh
 COPY --from=build --chown=studywell:studywell /app/package.json ./package.json
 COPY --from=build --chown=studywell:studywell /app/node_modules ./node_modules
 COPY --from=build --chown=studywell:studywell /app/backend/dist ./backend/dist
+COPY --from=build --chown=studywell:studywell /app/backend/migrations ./backend/migrations
 COPY --from=build --chown=studywell:studywell /app/frontend/dist ./frontend/dist
 USER root
 VOLUME ["/data"]

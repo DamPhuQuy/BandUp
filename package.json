@@ -3,6 +3,24 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "imports": {
+    "#shared/*": {
+      "types": "./backend/src/shared/*",
+      "default": "./backend/dist/shared/*"
+    },
+    "#features/*": {
+      "types": "./backend/src/features/*",
+      "default": "./backend/dist/features/*"
+    },
+    "#http/*": {
+      "types": "./backend/src/http/*",
+      "default": "./backend/dist/http/*"
+    },
+    "#runtime/*": {
+      "types": "./backend/src/runtime/*",
+      "default": "./backend/dist/runtime/*"
+    }
+  },
   "engines": {
     "node": ">=26 <27",
     "npm": ">=10"
