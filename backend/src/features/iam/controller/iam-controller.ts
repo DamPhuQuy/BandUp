@@ -1,20 +1,20 @@
 import { Hono } from 'hono';
 import { getCookie } from 'hono/cookie';
-import { AppError } from '../../../shared/errors.js';
-import type { Settings } from '../../../shared/settings.js';
-import type { HttpAppEnv } from '../../../http/http-context.js';
+import { AppError } from '#shared/errors.js';
+import type { Settings } from '#shared/settings.js';
+import type { HttpAppEnv } from '#http/http-context.js';
 import {
   clearRefreshTokenCookie,
   limitedBody,
   readJson,
   setRefreshTokenCookie,
-} from '../../../http/http-helpers.js';
+} from '#http/http-helpers.js';
 import {
   requireAuthentication,
   requireCsrf,
   requireSameOrigin,
-} from '../../../http/request-security.js';
-import type { AuthResult, AuthService } from '../use-cases/auth-service.js';
+} from '#http/request-security.js';
+import type { AuthResult, AuthService } from '#features/iam/use-cases/auth-service.js';
 
 const REFRESH_COOKIE = 'lp_refresh_token';
 
