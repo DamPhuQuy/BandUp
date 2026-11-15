@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import type { UploadIdentityPort } from '../../ports/upload-ports.js';
+import type { UploadIdentityPort } from '#features/uploads/ports/upload-ports.js';
 
 export class NodeUploadIdentity implements UploadIdentityPort {
   create(): string {

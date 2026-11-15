@@ -1,6 +1,6 @@
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { unzipSync } from 'fflate';
-import { ProviderFailure } from '../../../../shared/errors.js';
+import { ProviderFailure } from '#shared/errors.js';
 
 const MAX_ENTRIES = 1_000;
 const MAX_EXPANDED_BYTES = 40 * 1024 * 1024;
