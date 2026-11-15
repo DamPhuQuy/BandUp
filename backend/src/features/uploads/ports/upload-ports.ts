@@ -3,8 +3,8 @@ import type {
   Extraction,
   ReviewInput,
   UploadRecord,
-} from '../../../shared/domain/types.js';
-import type { Awaitable } from '../../../shared/async.js';
+} from '#shared/domain/types.js';
+import type { Awaitable } from '#shared/async.js';
 
 export interface NewUpload {
   id: string;

@@ -1,5 +1,5 @@
 import { unzipSync } from 'fflate';
-import type { UploadValidation, UploadValidator } from '../ports/upload-ports.js';
+import type { UploadValidation, UploadValidator } from '#features/uploads/ports/upload-ports.js';
 
 const DOCX_MEDIA_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
