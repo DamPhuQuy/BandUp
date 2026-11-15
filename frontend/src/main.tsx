@@ -26,7 +26,7 @@ function AppRoutes() {
     <Route path="/practice"><Protected><PracticePage /></Protected></Route>
     <Route path="/practice/session/:id">{(params) => <Protected><PracticeSessionPage id={params.id} /></Protected>}</Route>
     <Route path="/history"><Protected><HistoryPage /></Protected></Route>
-    <Route><Protected><section className="panel empty-panel"><div className="empty-icon">!</div><h1>Không tìm thấy trang</h1><p>Đường dẫn này không tồn tại.</p></section></Protected></Route>
+    <Route><Protected><section className="panel empty-panel"><h1>Không tìm thấy trang</h1><p>Đường dẫn này không tồn tại.</p></section></Protected></Route>
   </Switch>;
 }
 
