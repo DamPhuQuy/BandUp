@@ -1,5 +1,5 @@
-import type { DocumentAnalyzer } from '../../ports/upload-ports.js';
-import { ProviderFailure } from '../../../../shared/errors.js';
+import type { DocumentAnalyzer } from '#features/uploads/ports/upload-ports.js';
+import { ProviderFailure } from '#shared/errors.js';
 import type { ExtractionStrategy } from './extraction-strategy.js';
 
 export class LlmAnalyzer implements DocumentAnalyzer {

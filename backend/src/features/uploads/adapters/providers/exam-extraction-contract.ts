@@ -1,6 +1,6 @@
-import { ProviderFailure } from '../../../../shared/errors.js';
-import { validateExtraction } from '../../../../shared/domain/extraction.js';
-import type { Extraction } from '../../../../shared/domain/types.js';
+import { ProviderFailure } from '#shared/errors.js';
+import { validateExtraction } from '#shared/domain/extraction.js';
+import type { Extraction } from '#shared/domain/types.js';
 
 export const MAX_OUTPUT_TOKENS = 16_000;
 
