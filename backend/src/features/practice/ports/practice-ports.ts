@@ -1,5 +1,5 @@
-import type { PracticeData, PracticeOutcome } from '../../../shared/domain/types.js';
-import type { Awaitable } from '../../../shared/async.js';
+import type { PracticeData, PracticeOutcome } from '#shared/domain/types.js';
+import type { Awaitable } from '#shared/async.js';
 
 export interface PracticeRepository {
   listReadyUploads(

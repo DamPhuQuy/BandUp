@@ -1,6 +1,6 @@
-import { AppError } from '../../../shared/errors.js';
-import type { PracticeRepository } from '../ports/practice-ports.js';
-import type { ItemRecord, PracticeData, User } from '../../../shared/domain/types.js';
+import { AppError } from '#shared/errors.js';
+import type { PracticeRepository } from '#features/practice/ports/practice-ports.js';
+import type { ItemRecord, PracticeData, User } from '#shared/domain/types.js';
 
 const UUID_PATTERN = /^[0-9a-fA-F-]{36}$/;
 const SKILLS = new Set(['unknown', 'reading', 'listening', 'writing', 'speaking']);
