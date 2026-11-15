@@ -1,10 +1,10 @@
 import type {
   AnalysisQueuePort,
   UploadRepository,
-} from '../../../features/uploads/ports/upload-ports.js';
+} from '#features/uploads/ports/upload-ports.js';
 import type {
   UploadAnalysisService,
-} from '../../../features/uploads/use-cases/upload-analysis-service.js';
+} from '#features/uploads/use-cases/upload-analysis-service.js';
 
 export class NodeAnalysisQueue implements AnalysisQueuePort {
   private readonly pending: Array<{ uploadId: string; attemptId: string }> = [];

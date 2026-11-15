@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { requireJwtSecret, type Settings } from '../../shared/settings.js';
+import { requireJwtSecret, type Settings } from '#shared/settings.js';
 
 const DEFAULT_DATA_DIR = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
