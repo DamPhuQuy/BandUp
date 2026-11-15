@@ -1,11 +1,11 @@
-import { ProviderFailure } from '../../../shared/errors.js';
-import type { PreviewEnvelope } from '../../../shared/domain/types.js';
+import { ProviderFailure } from '#shared/errors.js';
+import type { PreviewEnvelope } from '#shared/domain/types.js';
 import type {
   DocumentAnalyzer,
   StoragePort,
   UploadRepository,
   UploadRow,
-} from '../ports/upload-ports.js';
+} from '#features/uploads/ports/upload-ports.js';
 import { ANALYSIS_VERSION } from './upload-service.js';
 
 const ANALYSIS_LEASE_SECONDS = 15 * 60;
