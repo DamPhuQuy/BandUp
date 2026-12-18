@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1018" width="1440" height="1018" role="img" aria-labelledby="title desc">
+<title id="title">Đăng nhập và xoay refresh token</title><desc id="desc">Mỗi lần đăng nhập tạo một family_id. Khi đổi refresh token, hệ thống giữ nguyên hạn tuyệt đối của phiên đăng nhập.</desc>
+<defs>
+<marker id="a1559aa" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#1559aa"/></marker>
+<marker id="a00766d" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#00766d"/></marker>
+<marker id="aaf4c0a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#af4c0a"/></marker>
+<marker id="a536b80" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#536b80"/></marker>
+<marker id="a102d49" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#102d49"/></marker>
+<pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0H0V24" fill="none" stroke="#e7eff5" stroke-width="1"/></pattern></defs>
+<rect x="0" y="0" width="1440" height="1018" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="22" y="22" width="1396" height="974" rx="0" fill="none" stroke="#102d49" stroke-width="1.5"/>
+<rect x="22" y="22" width="1396" height="55" rx="0" fill="#102d49" stroke="#102d49" stroke-width="1.5"/>
+<text x="53" y="57" fill="white" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="21" text-anchor="start">BANDUP    /    STUDYWELL</text>
+<text x="435" y="57" fill="#b6d7f7" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">TRÌNH TỰ   /   IAM</text>
+<text x="1380" y="57" fill="white" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="19" text-anchor="end">SW-05    /    06</text>
+<text x="55" y="130" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="37" text-anchor="start">Đăng nhập và xoay refresh token</text>
+<text x="55" y="166" fill="#536b80" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="20" text-anchor="start">Mỗi lần đăng nhập tạo một family_id. Khi đổi refresh token, hệ thống giữ nguyên hạn tuyệt đối của phiên đăng nhập.</text>
+<rect x="44" y="195" width="1352" height="747" rx="0" fill="url(#grid)" stroke="#dce7f0" stroke-width="1"/>
+<polyline points="22,950 1418,950" stroke="#102d49" fill="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="53" y="980" fill="#536b80" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">frontend/src/api/client.ts   ·   JwtAuthenticationFilter   ·   IamService   ·   RefreshTokenRepository</text>
+<text x="1384" y="980" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="16" text-anchor="end">main  /  dedcd16     •     18.12.2026</text>
+<polyline points="186,281 186,783" stroke="#bbcedb" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="86.0" y="216" width="200" height="65" rx="6" fill="#e9f2ff" stroke="#1559aa" stroke-width="1.5"/>
+<text x="186" y="242" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Trình duyệt</text>
+<text x="186" y="265" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle">React + API client</text>
+<polyline points="549,281 549,783" stroke="#bbcedb" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="449.0" y="216" width="200" height="65" rx="6" fill="#e9f2ff" stroke="#1559aa" stroke-width="1.5"/>
+<text x="549" y="242" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="19" text-anchor="middle">HTTP</text>
+<text x="549" y="265" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle">Bộ lọc và controller</text>
+<polyline points="913,281 913,783" stroke="#bbcedb" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="813.0" y="216" width="200" height="65" rx="6" fill="#e9f2ff" stroke="#1559aa" stroke-width="1.5"/>
+<text x="913" y="242" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="19" text-anchor="middle">IAM</text>
+<text x="913" y="265" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle">IamService</text>
+<polyline points="1276,281 1276,783" stroke="#bbcedb" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="1176.0" y="216" width="200" height="65" rx="6" fill="#dff5ef" stroke="#00766d" stroke-width="1.5"/>
+<text x="1276" y="242" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="19" text-anchor="middle">PostgreSQL</text>
+<text x="1276" y="265" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle">users, refresh_tokens</text>
+<text x="72" y="320" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">01</text>
+<polyline points="186,321 549,321" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<rect x="216.5" y="294" width="302" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="367.5" y="312" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">POST /api/auth/login + Origin</text>
+<text x="72" y="361" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">02</text>
+<polyline points="549,362 913,362" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<rect x="638.5" y="335" width="185" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="731.0" y="353" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Email và mật khẩu</text>
+<text x="72" y="401" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">03</text>
+<polyline points="913,402 1276,402" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="933.5" y="375" width="322" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1094.5" y="393" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Đọc hash để IAM kiểm tra scrypt</text>
+<text x="72" y="442" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">04</text>
+<polyline points="913,443 1276,443" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="943.5" y="416" width="302" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1094.5" y="434" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Lưu hash refresh và family_id</text>
+<text x="72" y="483" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">05</text>
+<polyline points="549,484 186,484" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)" stroke-dasharray="7 6"/>
+<rect x="226.0" y="457" width="283" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="367.5" y="475" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">JWT + CSRF, cookie HttpOnly</text>
+<text x="72" y="524" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">06</text>
+<polyline points="186,525 549,525" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<rect x="246.0" y="498" width="243" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="367.5" y="516" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Gọi API bằng JWT hợp lệ</text>
+<text x="72" y="564" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">07</text>
+<polyline points="549,565 1276,565" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="659.0" y="538" width="507" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="912.5" y="556" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Kiểm tra user và family còn refresh token hiệu lực</text>
+<text x="72" y="605" fill="#af4c0a" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">08</text>
+<polyline points="549,606 186,606" stroke="#af4c0a" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#aaf4c0a)" stroke-dasharray="7 6"/>
+<rect x="182.5" y="579" width="370" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="367.5" y="597" fill="#af4c0a" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Lần gọi sau khi JWT hết hạn nhận 401</text>
+<text x="72" y="646" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">09</text>
+<polyline points="186,647 549,647" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<rect x="206.5" y="620" width="322" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="367.5" y="638" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">POST /api/auth/refresh + cookie</text>
+<text x="72" y="687" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">10</text>
+<polyline points="549,688 913,688" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<rect x="638.5" y="661" width="185" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="731.0" y="679" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Đổi refresh token</text>
+<text x="72" y="727" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">11</text>
+<polyline points="913,728 1276,728" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="890.0" y="701" width="409" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1094.5" y="719" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Khóa hash cũ, thay token trong giao dịch</text>
+<text x="72" y="768" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">12</text>
+<polyline points="549,769 186,769" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)" stroke-dasharray="7 6"/>
+<rect x="167.5" y="742" width="400" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="367.5" y="760" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Nhận cặp mới và thử lại yêu cầu một lần</text>
+<rect x="64" y="803" width="424" height="118" rx="5" fill="#e9f2ff" stroke="none" stroke-width="1.5"/>
+<text x="81" y="832" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">VỊ TRÍ LƯU</text>
+<text x="81" y="860" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Access token và CSRF ở bộ nhớ JS.</text>
+<text x="81" y="884" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Cookie lp_refresh_token có đường dẫn</text>
+<text x="81" y="908" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">/api/auth và SameSite=Strict.</text>
+<rect x="508" y="803" width="424" height="118" rx="5" fill="#fff0de" stroke="none" stroke-width="1.5"/>
+<text x="525" y="832" fill="#af4c0a" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">DÙNG LẠI TOKEN CŨ</text>
+<text x="525" y="860" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Nếu hash đã biết nhưng mất hiệu lực,</text>
+<text x="525" y="884" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">IAM thu hồi cả family. Các family khác</text>
+<text x="525" y="908" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">của cùng tài khoản vẫn độc lập.</text>
+<rect x="952" y="803" width="424" height="118" rx="5" fill="#dff5ef" stroke="none" stroke-width="1.5"/>
+<text x="969" y="832" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">ĐĂNG XUẤT</text>
+<text x="969" y="860" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">POST /api/auth/logout gửi Bearer</text>
+<text x="969" y="884" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">và X-CSRF-Token. IAM thu hồi family</text>
+<text x="969" y="908" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">trong JWT và xóa cookie.</text>
+</svg>

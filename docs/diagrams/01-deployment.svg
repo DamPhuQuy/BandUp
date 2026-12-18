@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1018" width="1440" height="1018" role="img" aria-labelledby="title desc">
+<title id="title">Một API, một worker, cùng tiến trình Java</title><desc id="desc">Trình duyệt chỉ kết nối tới Nginx. Spring Boot xử lý HTTP và chạy các luồng phân tích nền trong service web.</desc>
+<defs>
+<marker id="a1559aa" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#1559aa"/></marker>
+<marker id="a00766d" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#00766d"/></marker>
+<marker id="aaf4c0a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#af4c0a"/></marker>
+<marker id="a536b80" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#536b80"/></marker>
+<marker id="a102d49" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#102d49"/></marker>
+<pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0H0V24" fill="none" stroke="#e7eff5" stroke-width="1"/></pattern></defs>
+<rect x="0" y="0" width="1440" height="1018" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="22" y="22" width="1396" height="974" rx="0" fill="none" stroke="#102d49" stroke-width="1.5"/>
+<rect x="22" y="22" width="1396" height="55" rx="0" fill="#102d49" stroke="#102d49" stroke-width="1.5"/>
+<text x="53" y="57" fill="white" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="21" text-anchor="start">BANDUP    /    STUDYWELL</text>
+<text x="435" y="57" fill="#b6d7f7" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">TRIỂN KHAI   /   DOCKER COMPOSE</text>
+<text x="1380" y="57" fill="white" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="19" text-anchor="end">SW-01    /    06</text>
+<text x="55" y="130" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="37" text-anchor="start">Một API, một worker, cùng tiến trình Java</text>
+<text x="55" y="166" fill="#536b80" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="20" text-anchor="start">Trình duyệt chỉ kết nối tới Nginx. Spring Boot xử lý HTTP và chạy các luồng phân tích nền trong service web.</text>
+<rect x="44" y="195" width="1352" height="747" rx="0" fill="url(#grid)" stroke="#dce7f0" stroke-width="1"/>
+<polyline points="22,950 1418,950" stroke="#102d49" fill="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="53" y="980" fill="#536b80" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">config/compose.yaml   ·   frontend/nginx.conf   ·   application.yaml</text>
+<text x="1384" y="980" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="16" text-anchor="end">main  /  dedcd16     •     18.12.2026</text>
+<rect x="385" y="223" width="698" height="670" rx="12" fill="#f6faff" stroke="#bbcedb" stroke-width="1.5"/>
+<text x="410" y="259" fill="#536b80" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">MẠNG NỘI BỘ COMPOSE</text>
+<rect x="70" y="295" width="264" height="112" rx="8" fill="white" stroke="#1559aa" stroke-width="1.5"/>
+<rect x="70" y="295" width="6" height="112" rx="2" fill="#1559aa" stroke="none" stroke-width="1.5"/>
+<text x="90" y="328" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start">Trình duyệt</text>
+<text x="90" y="358" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">React + Wouter</text>
+<text x="90" y="383" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Bearer trong bộ nhớ</text>
+<rect x="445" y="295" width="575" height="112" rx="8" fill="white" stroke="#1559aa" stroke-width="1.5"/>
+<rect x="445" y="295" width="6" height="112" rx="2" fill="#1559aa" stroke="none" stroke-width="1.5"/>
+<text x="465" y="328" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start">nginx   /   cổng 80</text>
+<text x="465" y="358" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Phục vụ frontend/dist và chuyển tiếp API</text>
+<text x="465" y="383" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Cổng máy chủ mặc định 127.0.0.1:8000</text>
+<rect x="1111" y="462" width="260" height="112" rx="8" fill="white" stroke="#af4c0a" stroke-width="1.5"/>
+<rect x="1111" y="462" width="6" height="112" rx="2" fill="#af4c0a" stroke="none" stroke-width="1.5"/>
+<text x="1131" y="495" fill="#af4c0a" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start">OpenAI</text>
+<text x="1131" y="525" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Responses API</text>
+<text x="1131" y="550" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Ưu tiên khi có khóa</text>
+<rect x="1111" y="667" width="260" height="112" rx="8" fill="white" stroke="#af4c0a" stroke-width="1.5"/>
+<rect x="1111" y="667" width="6" height="112" rx="2" fill="#af4c0a" stroke="none" stroke-width="1.5"/>
+<text x="1131" y="700" fill="#af4c0a" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start">Gemini</text>
+<text x="1131" y="730" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Generate Content</text>
+<text x="1131" y="755" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Dự phòng</text>
+<rect x="410" y="480" width="648" height="186" rx="8" fill="white" stroke="#1559aa" stroke-width="1.5"/>
+<text x="431" y="513" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="21" text-anchor="start">web   /   Spring Boot 4.2   •   Java 25   •   cổng 8000</text>
+<rect x="430" y="536" width="279" height="107" rx="8" fill="white" stroke="#102d49" stroke-width="1.5"/>
+<rect x="430" y="536" width="6" height="107" rx="2" fill="#102d49" stroke="none" stroke-width="1.5"/>
+<text x="450" y="569" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start">HTTP API</text>
+<text x="450" y="599" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">IAM, uploads, practice</text>
+<text x="450" y="624" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Health và cấu hình</text>
+<rect x="759" y="536" width="279" height="107" rx="8" fill="white" stroke="#102d49" stroke-width="1.5"/>
+<rect x="759" y="536" width="6" height="107" rx="2" fill="#102d49" stroke="none" stroke-width="1.5"/>
+<text x="779" y="569" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start">Worker</text>
+<text x="779" y="599" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Redis consumer group</text>
+<text x="779" y="624" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">4 luồng mặc định</text>
+<rect x="411" y="755" width="303" height="112" rx="8" fill="white" stroke="#00766d" stroke-width="1.5"/>
+<rect x="411" y="755" width="6" height="112" rx="2" fill="#00766d" stroke="none" stroke-width="1.5"/>
+<text x="431" y="788" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start">PostgreSQL 16</text>
+<text x="431" y="818" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Cổng 5432  /  JPA</text>
+<text x="431" y="843" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">studywell-pgdata</text>
+<rect x="758" y="755" width="301" height="112" rx="8" fill="white" stroke="#00766d" stroke-width="1.5"/>
+<rect x="758" y="755" width="6" height="112" rx="2" fill="#00766d" stroke="none" stroke-width="1.5"/>
+<text x="778" y="788" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start">Redis 7</text>
+<text x="778" y="818" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Cổng 6379  /  AOF</text>
+<text x="778" y="843" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">studywell-redisdata</text>
+<rect x="70" y="535" width="264" height="112" rx="8" fill="white" stroke="#00766d" stroke-width="1.5"/>
+<rect x="70" y="535" width="6" height="112" rx="2" fill="#00766d" stroke="none" stroke-width="1.5"/>
+<text x="90" y="568" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start">Volume /data</text>
+<text x="90" y="598" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">uploads/ và previews/</text>
+<text x="90" y="623" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">studywell-data</text>
+<polyline points="334,354 445,354" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<rect x="359.0" y="320" width="60" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="389" y="338" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="middle">HTTP</text>
+<polyline points="571,407 571,480" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<text x="589" y="450" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">/api/*   +   /health</text>
+<polyline points="410,588 334,588" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<polyline points="553,666 553,755" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="528.0" y="699" width="50" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="553" y="717" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="middle">JPA</text>
+<polyline points="907,666 907,755" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="861.0" y="699" width="92" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="907" y="717" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Streams</text>
+<polyline points="1058,548 1111,548" stroke="#af4c0a" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#aaf4c0a)"/>
+<polyline points="1058,620 1084,620 1084,720 1111,720" stroke="#af4c0a" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#aaf4c0a)" stroke-dasharray="7 6"/>
+<rect x="70" y="747" width="264" height="133" rx="5" fill="#e9f2ff" stroke="none" stroke-width="1.5"/>
+<text x="87" y="776" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">KHI CHẠY LOCAL</text>
+<text x="87" y="804" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Vite dùng cổng 5173,</text>
+<text x="87" y="828" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">proxy đến Spring Boot</text>
+<text x="87" y="852" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">mặc định ở cổng 8000.</text>
+<text x="1109" y="324" fill="#af4c0a" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">NHÀ CUNG CẤP AI</text>
+<text x="1110" y="354" fill="#536b80" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Chỉ gửi tài liệu sau khi</text>
+<text x="1110" y="377" fill="#536b80" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">người dùng đồng ý.</text>
+<text x="1110" y="400" fill="#536b80" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Đường nét đứt biểu thị</text>
+<text x="1110" y="423" fill="#536b80" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">phương án dự phòng.</text>
+</svg>

@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1018" width="1440" height="1018" role="img" aria-labelledby="title desc">
+<title id="title">Quan hệ giữa 10 bảng và 14 khóa ngoại</title><desc id="desc">Mũi tên đi từ một bản ghi cha đến 0..n bản ghi con. Mọi khóa ngoại dưới đây đều dùng ON DELETE CASCADE.</desc>
+<defs>
+<marker id="a1559aa" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#1559aa"/></marker>
+<marker id="a00766d" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#00766d"/></marker>
+<marker id="aaf4c0a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#af4c0a"/></marker>
+<marker id="a536b80" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#536b80"/></marker>
+<marker id="a102d49" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#102d49"/></marker>
+<pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0H0V24" fill="none" stroke="#e7eff5" stroke-width="1"/></pattern></defs>
+<rect x="0" y="0" width="1440" height="1018" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="22" y="22" width="1396" height="974" rx="0" fill="none" stroke="#102d49" stroke-width="1.5"/>
+<rect x="22" y="22" width="1396" height="55" rx="0" fill="#102d49" stroke="#102d49" stroke-width="1.5"/>
+<text x="53" y="57" fill="white" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="21" text-anchor="start">BANDUP    /    STUDYWELL</text>
+<text x="435" y="57" fill="#b6d7f7" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">DỮ LIỆU   /   POSTGRESQL</text>
+<text x="1380" y="57" fill="white" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="19" text-anchor="end">SW-02    /    06</text>
+<text x="55" y="130" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="37" text-anchor="start">Quan hệ giữa 10 bảng và 14 khóa ngoại</text>
+<text x="55" y="166" fill="#536b80" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="20" text-anchor="start">Mũi tên đi từ một bản ghi cha đến 0..n bản ghi con. Mọi khóa ngoại dưới đây đều dùng ON DELETE CASCADE.</text>
+<rect x="44" y="195" width="1352" height="747" rx="0" fill="url(#grid)" stroke="#dce7f0" stroke-width="1"/>
+<polyline points="22,950 1418,950" stroke="#102d49" fill="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="53" y="980" fill="#536b80" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">db/changelog/migrations/0001-initial.sql   ·   db.changelog-master.yaml</text>
+<text x="1384" y="980" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="16" text-anchor="end">main  /  dedcd16     •     18.12.2026</text>
+<g id="sessions">
+<rect x="68" y="230" width="263" height="128" rx="8" fill="white" stroke="#536b80" stroke-width="1.5"/>
+<rect x="69" y="231" width="261" height="37" rx="5" fill="#edf2f6" stroke="none" stroke-width="1.5"/>
+<text x="80" y="256" fill="#536b80" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="18" text-anchor="start">sessions</text>
+<text x="80" y="291" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">PK token_hash</text>
+<text x="80" y="316" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">FK user_id</text>
+<text x="80" y="341" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">Bảng cũ</text>
+</g>
+<g id="users">
+<rect x="405" y="230" width="268" height="128" rx="8" fill="white" stroke="#1559aa" stroke-width="1.5"/>
+<rect x="406" y="231" width="266" height="37" rx="5" fill="#e9f2ff" stroke="none" stroke-width="1.5"/>
+<text x="417" y="256" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="18" text-anchor="start">users</text>
+<text x="417" y="291" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">PK id</text>
+<text x="417" y="316" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">UQ email</text>
+<text x="417" y="341" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">   password_hash</text>
+</g>
+<g id="uploads">
+<rect x="756" y="230" width="259" height="128" rx="8" fill="white" stroke="#00766d" stroke-width="1.5"/>
+<rect x="757" y="231" width="257" height="37" rx="5" fill="#dff5ef" stroke="none" stroke-width="1.5"/>
+<text x="768" y="256" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="18" text-anchor="start">uploads</text>
+<text x="768" y="291" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">PK id</text>
+<text x="768" y="316" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">FK user_id</text>
+<text x="768" y="341" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">UQ stored_path</text>
+</g>
+<g id="stimuli">
+<rect x="1094" y="230" width="275" height="128" rx="8" fill="white" stroke="#00766d" stroke-width="1.5"/>
+<rect x="1095" y="231" width="273" height="37" rx="5" fill="#dff5ef" stroke="none" stroke-width="1.5"/>
+<text x="1106" y="256" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="18" text-anchor="start">stimuli</text>
+<text x="1106" y="291" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">PK id</text>
+<text x="1106" y="316" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">FK upload_id</text>
+<text x="1106" y="341" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">   position</text>
+</g>
+<g id="refresh_tokens">
+<rect x="68" y="470" width="263" height="153" rx="8" fill="white" stroke="#1559aa" stroke-width="1.5"/>
+<rect x="69" y="471" width="261" height="37" rx="5" fill="#e9f2ff" stroke="none" stroke-width="1.5"/>
+<text x="80" y="496" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="18" text-anchor="start">refresh_tokens</text>
+<text x="80" y="531" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">PK token_hash</text>
+<text x="80" y="556" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">FK user_id</text>
+<text x="80" y="581" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">   family_id</text>
+<text x="80" y="606" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">   replaced_by_token_hash</text>
+</g>
+<g id="practice_sessions">
+<rect x="405" y="470" width="268" height="153" rx="8" fill="white" stroke="#102d49" stroke-width="1.5"/>
+<rect x="406" y="471" width="266" height="37" rx="5" fill="#e8eef5" stroke="none" stroke-width="1.5"/>
+<text x="417" y="496" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="18" text-anchor="start">practice_sessions</text>
+<text x="417" y="531" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">PK id</text>
+<text x="417" y="556" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">FK user_id</text>
+<text x="417" y="581" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">FK upload_id</text>
+<text x="417" y="606" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">   current_index</text>
+</g>
+<g id="items">
+<rect x="756" y="470" width="259" height="153" rx="8" fill="white" stroke="#00766d" stroke-width="1.5"/>
+<rect x="757" y="471" width="257" height="37" rx="5" fill="#dff5ef" stroke="none" stroke-width="1.5"/>
+<text x="768" y="496" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="18" text-anchor="start">items</text>
+<text x="768" y="531" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">PK id</text>
+<text x="768" y="556" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">FK upload_id</text>
+<text x="768" y="581" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">FK item_set_id</text>
+<text x="768" y="606" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">   review_status</text>
+</g>
+<g id="item_sets">
+<rect x="1094" y="470" width="275" height="153" rx="8" fill="white" stroke="#00766d" stroke-width="1.5"/>
+<rect x="1095" y="471" width="273" height="37" rx="5" fill="#dff5ef" stroke="none" stroke-width="1.5"/>
+<text x="1106" y="496" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="18" text-anchor="start">item_sets</text>
+<text x="1106" y="531" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">PK id</text>
+<text x="1106" y="556" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">FK upload_id</text>
+<text x="1106" y="581" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">FK stimulus_id</text>
+<text x="1106" y="606" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">   position</text>
+</g>
+<g id="practice_session_items">
+<rect x="556" y="666" width="331" height="128" rx="8" fill="white" stroke="#102d49" stroke-width="1.5"/>
+<rect x="557" y="667" width="329" height="37" rx="5" fill="#e8eef5" stroke="none" stroke-width="1.5"/>
+<text x="568" y="692" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="18" text-anchor="start">practice_session_items</text>
+<text x="568" y="727" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">PK + FK session_id</text>
+<text x="568" y="752" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">PK + FK item_id</text>
+<text x="568" y="777" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">UQ session_id, position</text>
+</g>
+<g id="attempts">
+<rect x="556" y="808" width="331" height="128" rx="8" fill="white" stroke="#102d49" stroke-width="1.5"/>
+<rect x="557" y="809" width="329" height="37" rx="5" fill="#e8eef5" stroke="none" stroke-width="1.5"/>
+<text x="568" y="834" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="18" text-anchor="start">attempts</text>
+<text x="568" y="869" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">PK id</text>
+<text x="568" y="894" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">FK session_id, item_id</text>
+<text x="568" y="919" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">UQ session_id, item_id</text>
+</g>
+<g id="fk-users-sessions">
+<polyline points="405,289 331,289" stroke="#536b80" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a536b80)"/>
+</g>
+<g id="fk-users-uploads">
+<polyline points="673,289 756,289" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+</g>
+<g id="fk-users-refresh_tokens">
+<polyline points="465,358 465,407 200,407 200,470" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+</g>
+<g id="fk-users-practice_sessions">
+<polyline points="555,358 555,470" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+</g>
+<g id="fk-uploads-stimuli">
+<polyline points="1015,289 1094,289" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+</g>
+<g id="fk-uploads-practice_sessions">
+<polyline points="794,358 794,409 635,409 635,470" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+</g>
+<g id="fk-uploads-items">
+<polyline points="885,358 885,470" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+</g>
+<g id="fk-uploads-item_sets">
+<polyline points="975,358 975,409 1152,409 1152,470" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+</g>
+<g id="fk-stimuli-item_sets">
+<polyline points="1282,358 1282,470" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+</g>
+<g id="fk-item_sets-items">
+<polyline points="1094,544 1015,544" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+</g>
+<g id="fk-practice_sessions-practice_session_items">
+<polyline points="503,623 503,728 556,728" stroke="#102d49" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a102d49)"/>
+</g>
+<g id="fk-practice_sessions-attempts">
+<polyline points="462,623 462,864 556,864" stroke="#102d49" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a102d49)"/>
+</g>
+<g id="fk-items-practice_session_items">
+<polyline points="939,623 939,728 887,728" stroke="#102d49" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a102d49)"/>
+</g>
+<g id="fk-items-attempts">
+<polyline points="978,623 978,864 887,864" stroke="#102d49" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a102d49)"/>
+</g>
+<rect x="69" y="685" width="351" height="152" rx="5" fill="#e9f2ff" stroke="none" stroke-width="1.5"/>
+<text x="86" y="714" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">KHÓA VÀ CỘT</text>
+<text x="86" y="742" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">PK   Khóa chính</text>
+<text x="86" y="766" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">FK   Khóa ngoại</text>
+<text x="86" y="790" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">UQ   Ràng buộc duy nhất</text>
+<text x="86" y="814" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Chỉ liệt kê các cột chính.</text>
+<rect x="1015" y="681" width="354" height="156" rx="5" fill="#dff5ef" stroke="none" stroke-width="1.5"/>
+<text x="1032" y="710" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">THỨ TỰ CÂU HỎI</text>
+<text x="1032" y="738" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">stimuli, item_sets và items đều</text>
+<text x="1032" y="762" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">có khóa duy nhất ghép upload_id</text>
+<text x="1032" y="786" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">với position. Phiên luyện giữ ID</text>
+<text x="1032" y="810" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">và thứ tự, không sao chép đề.</text>
+</svg>

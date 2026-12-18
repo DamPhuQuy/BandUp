@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1018" width="1440" height="1018" role="img" aria-labelledby="title desc">
+<title id="title">Ghi một đáp án trong một giao dịch</title><desc id="desc">Khóa ghi trên practice_sessions tuần tự hóa hai lượt nộp đồng thời. Câu hiện tại do server xác định bằng current_index.</desc>
+<defs>
+<marker id="a1559aa" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#1559aa"/></marker>
+<marker id="a00766d" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#00766d"/></marker>
+<marker id="aaf4c0a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#af4c0a"/></marker>
+<marker id="a536b80" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#536b80"/></marker>
+<marker id="a102d49" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#102d49"/></marker>
+<pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0H0V24" fill="none" stroke="#e7eff5" stroke-width="1"/></pattern></defs>
+<rect x="0" y="0" width="1440" height="1018" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="22" y="22" width="1396" height="974" rx="0" fill="none" stroke="#102d49" stroke-width="1.5"/>
+<rect x="22" y="22" width="1396" height="55" rx="0" fill="#102d49" stroke="#102d49" stroke-width="1.5"/>
+<text x="53" y="57" fill="white" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="21" text-anchor="start">BANDUP    /    STUDYWELL</text>
+<text x="435" y="57" fill="#b6d7f7" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">TRÌNH TỰ   /   PRACTICE</text>
+<text x="1380" y="57" fill="white" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="19" text-anchor="end">SW-06    /    06</text>
+<text x="55" y="130" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="37" text-anchor="start">Ghi một đáp án trong một giao dịch</text>
+<text x="55" y="166" fill="#536b80" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="20" text-anchor="start">Khóa ghi trên practice_sessions tuần tự hóa hai lượt nộp đồng thời. Câu hiện tại do server xác định bằng current_index.</text>
+<rect x="44" y="195" width="1352" height="747" rx="0" fill="url(#grid)" stroke="#dce7f0" stroke-width="1"/>
+<polyline points="22,950 1418,950" stroke="#102d49" fill="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="53" y="980" fill="#536b80" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">PracticeService   ·   PracticeSessionRepository   ·   JpaPracticeRepository   ·   PracticeQuestion</text>
+<text x="1384" y="980" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="16" text-anchor="end">main  /  dedcd16     •     18.12.2026</text>
+<polyline points="186,281 186,783" stroke="#bbcedb" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="86.0" y="216" width="200" height="65" rx="6" fill="#e9f2ff" stroke="#1559aa" stroke-width="1.5"/>
+<text x="186" y="242" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="19" text-anchor="middle">React</text>
+<text x="186" y="265" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle">Phiên luyện</text>
+<polyline points="549,281 549,783" stroke="#bbcedb" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="449.0" y="216" width="200" height="65" rx="6" fill="#e9f2ff" stroke="#1559aa" stroke-width="1.5"/>
+<text x="549" y="242" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="19" text-anchor="middle">PracticeService</text>
+<text x="549" y="265" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle">Điều phối giao dịch</text>
+<polyline points="913,281 913,783" stroke="#bbcedb" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="813.0" y="216" width="200" height="65" rx="6" fill="#dff5ef" stroke="#00766d" stroke-width="1.5"/>
+<text x="913" y="242" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="19" text-anchor="middle">JPA</text>
+<text x="913" y="265" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle">Repository</text>
+<polyline points="1276,281 1276,783" stroke="#bbcedb" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="1176.0" y="216" width="200" height="65" rx="6" fill="#dff5ef" stroke="#00766d" stroke-width="1.5"/>
+<text x="1276" y="242" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="19" text-anchor="middle">PostgreSQL</text>
+<text x="1276" y="265" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle">Dữ liệu phiên</text>
+<text x="72" y="320" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">01</text>
+<polyline points="186,321 549,321" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<rect x="241.0" y="294" width="253" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="367.5" y="312" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">POST /api/practice/start</text>
+<text x="72" y="365" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">02</text>
+<polyline points="549,366 913,366" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<rect x="536.0" y="339" width="390" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="731.0" y="357" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Lọc chủ sở hữu, đề, skill và task_type</text>
+<text x="72" y="410" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">03</text>
+<polyline points="913,411 1276,411" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="914.0" y="384" width="361" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1094.5" y="402" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Tạo phiên và lưu thứ tự các item_id</text>
+<text x="72" y="454" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">04</text>
+<polyline points="549,455 186,455" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)" stroke-dasharray="7 6"/>
+<rect x="246.0" y="428" width="243" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="367.5" y="446" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">201 + sessionId + count</text>
+<text x="72" y="499" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">05</text>
+<polyline points="186,500 549,500" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<rect x="167.5" y="473" width="400" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="367.5" y="491" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">POST .../answer + item_id + câu trả lời</text>
+<text x="72" y="544" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">06</text>
+<polyline points="549,545 913,545" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="565.5" y="518" width="331" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="731.0" y="536" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Mở giao dịch, yêu cầu khóa phiên</text>
+<text x="72" y="589" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">07</text>
+<polyline points="913,590 1276,590" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="899.5" y="563" width="390" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1094.5" y="581" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Khóa phiên của chủ sở hữu, in_progress</text>
+<text x="72" y="634" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">08</text>
+<polyline points="1276,635 549,635" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)" stroke-dasharray="7 6"/>
+<rect x="678.5" y="608" width="468" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="912.5" y="626" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Đọc item_id và answer_text tại vị trí hiện tại</text>
+<text x="72" y="678" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">09</text>
+<rect x="425" y="652" width="248" height="32" rx="4" fill="#e9f2ff" stroke="#1559aa" stroke-width="1"/>
+<text x="549" y="674" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Đối chiếu ID và chấm</text>
+<text x="72" y="723" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">10</text>
+<polyline points="549,724 1276,724" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="629.5" y="697" width="566" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="912.5" y="715" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Ghi attempt, tăng chỉ số, cập nhật trạng thái rồi commit</text>
+<text x="72" y="768" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">11</text>
+<polyline points="549,769 186,769" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)" stroke-dasharray="7 6"/>
+<rect x="270.0" y="742" width="195" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="367.5" y="760" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Trả data và notice</text>
+<rect x="64" y="803" width="424" height="118" rx="5" fill="#fff0de" stroke="none" stroke-width="1.5"/>
+<text x="81" y="832" fill="#af4c0a" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">NỘP TRÙNG</text>
+<text x="81" y="860" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Nếu sai câu hoặc phiên đã kết thúc,</text>
+<text x="81" y="884" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">trả 409 session_not_available. Khóa</text>
+<text x="81" y="908" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">duy nhất chặn ghi trùng câu trong phiên.</text>
+<rect x="508" y="803" width="424" height="118" rx="5" fill="#e9f2ff" stroke="none" stroke-width="1.5"/>
+<text x="525" y="832" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">KHÔNG CÓ ĐÁP ÁN MẪU</text>
+<text x="525" y="860" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Vẫn lưu câu trả lời với is_correct = NULL.</text>
+<text x="525" y="884" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Lịch sử tính vào answered, bỏ qua khi</text>
+<text x="525" y="908" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">đếm scored và correct.</text>
+<rect x="952" y="803" width="424" height="118" rx="5" fill="#dff5ef" stroke="none" stroke-width="1.5"/>
+<text x="969" y="832" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">KẾT THÚC PHIÊN</text>
+<text x="969" y="860" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Sau câu cuối, trạng thái là complete.</text>
+<text x="969" y="884" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Rollback hủy lượt trả lời và khôi phục</text>
+<text x="969" y="908" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">vị trí câu trong cùng giao dịch.</text>
+</svg>

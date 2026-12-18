@@ -2,6 +2,8 @@
 
 Studywell is a learning platform for user-uploaded exam documents. It stores originals privately, asks an LLM to create a structured preview, and waits for the owner to confirm that preview before writing extracted questions. It does not assign difficulty or IELTS band scores.
 
+[Technical blueprint in Vietnamese](docs/blueprint.md) · [Six A3 system drawings (PDF)](output/pdf/studywell-blueprint.pdf)
+
 ## Upgrading from Node or Cloudflare
 
 Back up the database and original uploads before switching runtimes. The previous Node deployment used SQLite on the data volume. Docker Compose reuses that volume for files and creates a separate PostgreSQL volume. Liquibase can adopt a compatible PostgreSQL schema. It does not import accounts, questions or practice history from SQLite or D1. Migrate those records and verify file paths and ownership before switching traffic.

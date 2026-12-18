@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1018" width="1440" height="1018" role="img" aria-labelledby="title desc">
+<title id="title">Khi nào một đề đủ điều kiện luyện tập?</title><desc id="desc">Cùng trạng thái needs_review có hai ý nghĩa. Cờ preview_pending cho biết người dùng cần xác nhận bản xem trước hay duyệt câu.</desc>
+<defs>
+<marker id="a1559aa" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#1559aa"/></marker>
+<marker id="a00766d" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#00766d"/></marker>
+<marker id="aaf4c0a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#af4c0a"/></marker>
+<marker id="a536b80" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#536b80"/></marker>
+<marker id="a102d49" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#102d49"/></marker>
+<pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0H0V24" fill="none" stroke="#e7eff5" stroke-width="1"/></pattern></defs>
+<rect x="0" y="0" width="1440" height="1018" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="22" y="22" width="1396" height="974" rx="0" fill="none" stroke="#102d49" stroke-width="1.5"/>
+<rect x="22" y="22" width="1396" height="55" rx="0" fill="#102d49" stroke="#102d49" stroke-width="1.5"/>
+<text x="53" y="57" fill="white" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="21" text-anchor="start">BANDUP    /    STUDYWELL</text>
+<text x="435" y="57" fill="#b6d7f7" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">TRẠNG THÁI   /   UPLOADS</text>
+<text x="1380" y="57" fill="white" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="19" text-anchor="end">SW-04    /    06</text>
+<text x="55" y="130" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="37" text-anchor="start">Khi nào một đề đủ điều kiện luyện tập?</text>
+<text x="55" y="166" fill="#536b80" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="20" text-anchor="start">Cùng trạng thái needs_review có hai ý nghĩa. Cờ preview_pending cho biết người dùng cần xác nhận bản xem trước hay duyệt câu.</text>
+<rect x="44" y="195" width="1352" height="747" rx="0" fill="url(#grid)" stroke="#dce7f0" stroke-width="1"/>
+<polyline points="22,950 1418,950" stroke="#102d49" fill="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="53" y="980" fill="#536b80" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">Upload.java   ·   UploadService.java   ·   JpaUploadRepository.java   ·   ExamItemRepository.java</text>
+<text x="1384" y="980" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="16" text-anchor="end">main  /  dedcd16     •     18.12.2026</text>
+<rect x="90" y="284" width="278" height="112" rx="8" fill="white" stroke="#1559aa" stroke-width="1.5"/>
+<rect x="90" y="284" width="6" height="112" rx="2" fill="#1559aa" stroke="none" stroke-width="1.5"/>
+<text x="110" y="317" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start">queued</text>
+<text x="110" y="347" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Đã lưu file gốc</text>
+<text x="110" y="372" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Chờ worker nhận việc</text>
+<rect x="560" y="284" width="306" height="112" rx="8" fill="white" stroke="#1559aa" stroke-width="1.5"/>
+<rect x="560" y="284" width="6" height="112" rx="2" fill="#1559aa" stroke="none" stroke-width="1.5"/>
+<text x="580" y="317" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start">processing</text>
+<text x="580" y="347" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Đã nhận việc</text>
+<text x="580" y="372" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Có hạn giữ quyền xử lý</text>
+<rect x="1043" y="284" width="304" height="112" rx="8" fill="white" stroke="#af4c0a" stroke-width="1.5"/>
+<rect x="1043" y="284" width="6" height="112" rx="2" fill="#af4c0a" stroke="none" stroke-width="1.5"/>
+<text x="1063" y="317" fill="#af4c0a" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start">failed</text>
+<text x="1063" y="347" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Lỗi vĩnh viễn hoặc</text>
+<text x="1063" y="372" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">đã hết lượt thử lại</text>
+<rect x="90" y="563" width="318" height="112" rx="8" fill="white" stroke="#00766d" stroke-width="1.5"/>
+<rect x="90" y="563" width="6" height="112" rx="2" fill="#00766d" stroke="none" stroke-width="1.5"/>
+<text x="110" y="596" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start">complete</text>
+<text x="110" y="626" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Có ít nhất một câu</text>
+<text x="110" y="651" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Tất cả đã approved</text>
+<rect x="560" y="563" width="306" height="112" rx="8" fill="white" stroke="#00766d" stroke-width="1.5"/>
+<rect x="560" y="563" width="6" height="112" rx="2" fill="#00766d" stroke="none" stroke-width="1.5"/>
+<text x="580" y="596" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start">needs_review</text>
+<text x="580" y="626" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">preview_pending = 0</text>
+<text x="580" y="651" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Đã tạo câu, chờ duyệt</text>
+<rect x="1043" y="563" width="304" height="112" rx="8" fill="white" stroke="#00766d" stroke-width="1.5"/>
+<rect x="1043" y="563" width="6" height="112" rx="2" fill="#00766d" stroke="none" stroke-width="1.5"/>
+<text x="1063" y="596" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start">needs_review</text>
+<text x="1063" y="626" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">preview_pending = 1</text>
+<text x="1063" y="651" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start">Chờ xác nhận preview</text>
+<polyline points="368,338 560,338" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<rect x="413.0" y="311" width="102" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="464" y="329" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Nhận job</text>
+<polyline points="866,338 1043,338" stroke="#af4c0a" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#aaf4c0a)"/>
+<rect x="903.0" y="311" width="102" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="954" y="329" fill="#af4c0a" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Thất bại</text>
+<polyline points="1195,284 1195,232 227,232 227,284" stroke="#af4c0a" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#aaf4c0a)"/>
+<rect x="393.5" y="215" width="641" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="714" y="233" fill="#af4c0a" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="middle">POST retry  ·  tạo attempt mới và xóa nội dung trích xuất cũ</text>
+<polyline points="630,396 630,451 291,451 291,396" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<rect x="395.5" y="434" width="143" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="467" y="452" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Lỗi tạm thời</text>
+<polyline points="811,396 811,450 1116,450 1116,563" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="888.0" y="433" width="164" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="970" y="451" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Đã lưu preview</text>
+<polyline points="1276,563 1276,499 173,499 173,396" stroke="#af4c0a" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#aaf4c0a)"/>
+<rect x="391.0" y="482" width="600" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="691" y="500" fill="#af4c0a" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="middle">POST retry-preview  ·  bỏ bản xem trước và phân tích lại</text>
+<polyline points="1043,618 866,618" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="882.5" y="591" width="143" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="954" y="609" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="middle">POST confirm</text>
+<polyline points="560,618 408,618" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="433.0" y="591" width="102" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="484" y="609" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Duyệt đủ</text>
+<polyline points="241,675 241,738 706,738 706,675" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<rect x="351.5" y="721" width="247" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="475" y="739" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Thêm câu hoặc lưu nháp</text>
+<rect x="64" y="795" width="425" height="128" rx="5" fill="#fff0de" stroke="none" stroke-width="1.5"/>
+<text x="81" y="824" fill="#af4c0a" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">PREVIEW KHÔNG ĐỌC ĐƯỢC</text>
+<text x="81" y="852" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">API trả mode = preview_recovery.</text>
+<text x="81" y="876" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Đây là chế độ hiển thị, trạng thái trong</text>
+<text x="81" y="900" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">bảng uploads vẫn là needs_review.</text>
+<rect x="507" y="795" width="425" height="128" rx="5" fill="#e9f2ff" stroke="none" stroke-width="1.5"/>
+<text x="524" y="824" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">THỬ LẠI TỰ ĐỘNG</text>
+<text x="524" y="852" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Mặc định sau 5, 10 và 20 giây.</text>
+<text x="524" y="876" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Nếu hết lease, worker khác có thể</text>
+<text x="524" y="900" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">nhận lại job đang processing.</text>
+<rect x="950" y="795" width="425" height="128" rx="5" fill="#dff5ef" stroke="none" stroke-width="1.5"/>
+<text x="967" y="824" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">KHI TẠO PHIÊN</text>
+<text x="967" y="852" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Lọc theo mã đề, skill và task_type.</text>
+<text x="967" y="876" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Chỉ lấy câu approved thuộc đề complete</text>
+<text x="967" y="900" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">của tài khoản đang đăng nhập.</text>
+</svg>

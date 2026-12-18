@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1018" width="1440" height="1018" role="img" aria-labelledby="title desc">
+<title id="title">Từ file gốc đến bản xem trước</title><desc id="desc">PostgreSQL giữ trạng thái công việc. Redis vận chuyển mã định danh. Worker gọi AI ngoài giao dịch khóa bản ghi.</desc>
+<defs>
+<marker id="a1559aa" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#1559aa"/></marker>
+<marker id="a00766d" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#00766d"/></marker>
+<marker id="aaf4c0a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#af4c0a"/></marker>
+<marker id="a536b80" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#536b80"/></marker>
+<marker id="a102d49" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#102d49"/></marker>
+<pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0H0V24" fill="none" stroke="#e7eff5" stroke-width="1"/></pattern></defs>
+<rect x="0" y="0" width="1440" height="1018" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="22" y="22" width="1396" height="974" rx="0" fill="none" stroke="#102d49" stroke-width="1.5"/>
+<rect x="22" y="22" width="1396" height="55" rx="0" fill="#102d49" stroke="#102d49" stroke-width="1.5"/>
+<text x="53" y="57" fill="white" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="21" text-anchor="start">BANDUP    /    STUDYWELL</text>
+<text x="435" y="57" fill="#b6d7f7" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">TRÌNH TỰ   /   UPLOADS</text>
+<text x="1380" y="57" fill="white" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="19" text-anchor="end">SW-03    /    06</text>
+<text x="55" y="130" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="37" text-anchor="start">Từ file gốc đến bản xem trước</text>
+<text x="55" y="166" fill="#536b80" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="20" text-anchor="start">PostgreSQL giữ trạng thái công việc. Redis vận chuyển mã định danh. Worker gọi AI ngoài giao dịch khóa bản ghi.</text>
+<rect x="44" y="195" width="1352" height="747" rx="0" fill="url(#grid)" stroke="#dce7f0" stroke-width="1"/>
+<polyline points="22,950 1418,950" stroke="#102d49" fill="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="53" y="980" fill="#536b80" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">UploadService   ·   UploadAnalysisQueue   ·   UploadAnalysisProcessor   ·   UploadFileStore</text>
+<text x="1384" y="980" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="16" text-anchor="end">main  /  dedcd16     •     18.12.2026</text>
+<polyline points="158,281 158,783" stroke="#bbcedb" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="72.0" y="216" width="172" height="65" rx="6" fill="#e9f2ff" stroke="#1559aa" stroke-width="1.5"/>
+<text x="158" y="242" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="19" text-anchor="middle">React</text>
+<text x="158" y="265" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle">Trình duyệt</text>
+<polyline points="345,281 345,783" stroke="#bbcedb" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="259.0" y="216" width="172" height="65" rx="6" fill="#e9f2ff" stroke="#1559aa" stroke-width="1.5"/>
+<text x="345" y="242" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="19" text-anchor="middle">API</text>
+<text x="345" y="265" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle">UploadService</text>
+<polyline points="533,281 533,783" stroke="#bbcedb" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="447.0" y="216" width="172" height="65" rx="6" fill="#dff5ef" stroke="#00766d" stroke-width="1.5"/>
+<text x="533" y="242" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="19" text-anchor="middle">PostgreSQL</text>
+<text x="533" y="265" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle">Bảng uploads</text>
+<polyline points="720,281 720,783" stroke="#bbcedb" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="634.0" y="216" width="172" height="65" rx="6" fill="#dff5ef" stroke="#00766d" stroke-width="1.5"/>
+<text x="720" y="242" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Redis</text>
+<text x="720" y="265" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle">Stream</text>
+<polyline points="907,281 907,783" stroke="#bbcedb" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="821.0" y="216" width="172" height="65" rx="6" fill="#e9f2ff" stroke="#1559aa" stroke-width="1.5"/>
+<text x="907" y="242" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Worker</text>
+<text x="907" y="265" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle">Cùng JVM với API</text>
+<polyline points="1095,281 1095,783" stroke="#bbcedb" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="1009.0" y="216" width="172" height="65" rx="6" fill="#dff5ef" stroke="#00766d" stroke-width="1.5"/>
+<text x="1095" y="242" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Tệp riêng</text>
+<text x="1095" y="265" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle">/data</text>
+<polyline points="1282,281 1282,783" stroke="#bbcedb" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="1196.0" y="216" width="172" height="65" rx="6" fill="#fff0de" stroke="#af4c0a" stroke-width="1.5"/>
+<text x="1282" y="242" fill="#af4c0a" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="19" text-anchor="middle">AI</text>
+<text x="1282" y="265" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle">OpenAI / Gemini</text>
+<text x="72" y="320" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">01</text>
+<polyline points="158,321 345,321" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<rect x="159.0" y="294" width="185" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="251.5" y="312" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">POST /api/uploads</text>
+<text x="72" y="357" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">02</text>
+<polyline points="345,358 1095,358" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<rect x="383.5" y="331" width="673" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="720.0" y="349" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Lưu file gốc vào /data/uploads sau khi kiểm tra đồng ý và định dạng</text>
+<text x="72" y="395" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">03</text>
+<polyline points="345,396 533,396" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="380.5" y="369" width="117" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="439.0" y="387" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Lưu queued</text>
+<text x="72" y="432" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">04</text>
+<polyline points="345,433 720,433" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="347.5" y="406" width="370" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="532.5" y="424" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Sau commit, gửi uploadId + attemptId</text>
+<text x="72" y="469" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">05</text>
+<polyline points="345,470 158,470" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)" stroke-dasharray="7 6"/>
+<rect x="203.0" y="443" width="97" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="251.5" y="461" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">201 + id</text>
+<text x="72" y="507" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">06</text>
+<polyline points="720,508 907,508" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<rect x="765.0" y="481" width="97" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="813.5" y="499" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Nhận job</text>
+<text x="72" y="544" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">07</text>
+<polyline points="907,545 533,545" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="583.5" y="518" width="273" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="720.0" y="536" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Khóa, nhận lease và commit</text>
+<text x="72" y="581" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">08</text>
+<polyline points="907,582 1095,582" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="952.5" y="555" width="97" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1001.0" y="573" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Đọc file</text>
+<text x="72" y="619" fill="#af4c0a" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">09</text>
+<polyline points="907,620 1282,620" stroke="#af4c0a" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#aaf4c0a)"/>
+<rect x="958.0" y="593" width="273" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1094.5" y="611" fill="#af4c0a" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Gọi AI và kiểm tra kết quả</text>
+<text x="72" y="656" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">10</text>
+<polyline points="907,657 533,657" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="559.0" y="630" width="322" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="720.0" y="648" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Khóa lại, so attemptId và lease</text>
+<text x="72" y="693" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">11</text>
+<polyline points="907,694 1095,694" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="938.0" y="667" width="126" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1001.0" y="685" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Ghi preview</text>
+<text x="72" y="731" fill="#00766d" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">12</text>
+<polyline points="907,732 533,732" stroke="#00766d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00766d)"/>
+<rect x="549.5" y="705" width="341" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="720.0" y="723" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">needs_review, pending = 1, commit</text>
+<text x="72" y="768" fill="#1559aa" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" text-anchor="middle">13</text>
+<polyline points="907,769 720,769" stroke="#1559aa" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1559aa)"/>
+<rect x="784.5" y="742" width="58" height="24" rx="3" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="813.5" y="760" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">XACK</text>
+<rect x="64" y="803" width="424" height="118" rx="5" fill="#dff5ef" stroke="none" stroke-width="1.5"/>
+<text x="81" y="832" fill="#00766d" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">MẤT TÍN HIỆU REDIS</text>
+<text x="81" y="860" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Worker quét lại các job còn queued</text>
+<text x="81" y="884" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">và các job processing đã hết hạn.</text>
+<rect x="508" y="803" width="424" height="118" rx="5" fill="#fff0de" stroke="none" stroke-width="1.5"/>
+<text x="525" y="832" fill="#af4c0a" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">KẾT QUẢ VỀ MUỘN</text>
+<text x="525" y="860" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Nếu lần chạy hoặc lease đã đổi,</text>
+<text x="525" y="884" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">worker bỏ kết quả trước khi ghi file.</text>
+<rect x="952" y="803" width="424" height="118" rx="5" fill="#e9f2ff" stroke="none" stroke-width="1.5"/>
+<text x="969" y="832" fill="#1559aa" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">TRÌNH DUYỆT</text>
+<text x="969" y="860" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">GET chi tiết theo pollIntervalMs.</text>
+<text x="969" y="884" fill="#102d49" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Người dùng xem và xác nhận preview.</text>
+</svg>
