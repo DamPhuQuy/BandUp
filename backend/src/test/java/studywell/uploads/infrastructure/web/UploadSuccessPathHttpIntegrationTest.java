@@ -262,6 +262,121 @@ class UploadSuccessPathHttpIntegrationTest {
         assertEquals("complete", map(history.getFirst()).get("status"));
     }
 
+    @Test
+    void combinesReviewedPartsAndKeepsSessionOrderAndOwnership() throws Exception {
+        String origin = "http://127.0.0.1:" + port;
+        Auth owner = register(origin, UUID.randomUUID() + "@example.test");
+        Auth other = register(origin, UUID.randomUUID() + "@example.test");
+        String first = importPart(origin, owner, "Reading 1");
+        String second = importPart(origin, owner, "Reading 2");
+        String exams = "/api/exams";
+        assertEquals(401, send("GET", exams, origin, null, null, null).statusCode());
+        assertEquals(List.of(), get(origin, other, exams).get("parts"));
+        var parts = (List<?>) get(origin, owner, exams).get("parts");
+        assertEquals(2, parts.size());
+        var ids = parts.stream().map(p -> map(p).get("id").toString()).sorted().toList();
+        var request = Map.of("title", "Reading", "stimulus_ids", ids);
+        assertEquals(409, post(origin, other, exams, request).statusCode());
+        assertEquals(
+            400,
+            post(
+                origin,
+                owner,
+                exams,
+                Map.of(
+                    "title",
+                    "X",
+                    "stimulus_ids",
+                    List.of(ids.getFirst(), ids.getFirst())
+                )
+            ).statusCode()
+        );
+        assertEquals(
+            400,
+            post(
+                origin,
+                owner,
+                exams,
+                Map.of(
+                    "title",
+                    "X",
+                    "stimulus_ids",
+                    List.of()
+                )
+            ).statusCode()
+        );
+        var response = post(origin, owner, exams, request);
+        assertEquals(201, response.statusCode());
+        String id = readJson(response.body()).get("id").toString();
+        var entry = map(((List<?>) get(origin, owner, exams).get("exams")).getFirst());
+        assertEquals(true, entry.get("ready"));
+        var ordered = (List<?>) entry.get("parts");
+        assertEquals(ids, ordered.stream().map(p -> map(p).get("id")).toList());
+        var start = post(origin, owner, "/api/practice/start", Map.of("exam_id", id));
+        assertEquals(201, start.statusCode());
+        String session = "/api/practice/session/" + readJson(start.body()).get("sessionId");
+        var items = (List<?>) get(origin, owner, session).get("items");
+        assertEquals(
+            ordered.stream().map(p -> map(p).get("upload_id")).toList(),
+            items.stream().map(i -> map(i).get("upload_id")).toList()
+        );
+        assertEquals(404, send("DELETE", exams + "/" + id, origin, other, null, null).statusCode());
+        assertEquals(204, send("DELETE", exams + "/" + id, origin, owner, null, null).statusCode());
+        assertEquals("Reading", map(get(origin, owner, session).get("session")).get("exam_title"));
+        assertEquals(201, post(origin, owner, exams, request).statusCode());
+        assertEquals(
+            200,
+            send("DELETE", "/api/uploads/" + second, origin, owner, null, null).statusCode()
+        );
+        var remaining = get(origin, owner, exams);
+        assertEquals(false, map(((List<?>) remaining.get("exams")).getFirst()).get("ready"));
+        assertEquals(first, map(((List<?>) remaining.get("parts")).getFirst()).get("upload_id"));
+        assertEquals(List.of(), get(origin, owner, "/api/history").get("rows"));
+    }
+
+    private String importPart(String origin, Auth auth, String title) throws Exception {
+        byte[] png = {(byte) 0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 4, 5, 6};
+        var response = send(
+            "POST",
+            "/api/uploads",
+            origin,
+            auth,
+            multipart(png),
+            "multipart/form-data; boundary=StudyWellBoundary"
+        );
+        String id = readJson(response.body()).get("id").toString();
+        awaitPreview(origin, auth, id);
+        String path = "/api/uploads/" + id;
+        assertEquals(
+            200,
+            post(
+                origin,
+                auth,
+                path + "/confirm",
+                Map.of(
+                    "confirmed",
+                    true,
+                    "parts",
+                    List.of(Map.of("index", 0, "title", title))
+                )
+            ).statusCode()
+        );
+        var result = post(origin, auth, path + "/approve-bulk", Map.of());
+        assertEquals(1, readJson(result.body()).get("approved"));
+        return id;
+    }
+
+    private Map<String, Object> get(String origin, Auth auth, String path) throws Exception {
+        var response = send("GET", path, origin, auth, null, null);
+        assertEquals(200, response.statusCode());
+        return readJson(response.body());
+    }
+
+    private HttpResponse<byte[]> post(String origin, Auth auth, String path, Object body)
+        throws Exception {
+        return send("POST", path, origin, auth, json.writeValueAsBytes(body), "application/json");
+    }
+
     private Auth register(String origin, String email) throws Exception {
         String body = "{\"email\":\"" + email + "\",\"displayName\":\"Upload Test\","
             + "\"password\":\"correct horse battery staple\"}";
