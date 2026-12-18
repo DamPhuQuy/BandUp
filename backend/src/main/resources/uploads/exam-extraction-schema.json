@@ -1,0 +1,61 @@
+{
+  "type": "object",
+  "properties": {
+    "document_title": { "type": "string" },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "stimuli": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": { "type": "string", "enum": ["instructions", "other", "passage", "transcript"] },
+          "title": { "type": "string" },
+          "content": { "type": "string" },
+          "source_ref": { "$ref": "#/$defs/source_ref" },
+          "groups": { "type": "array", "items": { "$ref": "#/$defs/group" } }
+        },
+        "required": ["kind", "title", "content", "source_ref", "groups"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["document_title", "warnings", "stimuli"],
+  "additionalProperties": false,
+  "$defs": {
+    "source_ref": {
+      "type": "object",
+      "properties": {
+        "page": { "type": "string" }, "line": { "type": "string" },
+        "excerpt": { "type": "string" }
+      },
+      "required": ["page", "line", "excerpt"], "additionalProperties": false
+    },
+    "option": {
+      "type": "object", "properties": { "key": { "type": "string" }, "text": { "type": "string" } },
+      "required": ["key", "text"], "additionalProperties": false
+    },
+    "question": {
+      "type": "object",
+      "properties": {
+        "number": { "type": "string" }, "prompt": { "type": "string" },
+        "options": { "type": "array", "items": { "$ref": "#/$defs/option" } },
+        "answer_text": { "type": "string" }, "source_ref": { "$ref": "#/$defs/source_ref" },
+        "answer_source_ref": { "$ref": "#/$defs/source_ref" }
+      },
+      "required": ["number", "prompt", "options", "answer_text", "source_ref", "answer_source_ref"],
+      "additionalProperties": false
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "instructions": { "type": "string" },
+        "skill": { "type": "string", "enum": ["listening", "reading", "speaking", "unknown", "writing"] },
+        "task_type": { "type": "string", "enum": ["matching", "multiple_choice_multi", "multiple_choice_single", "sentence_completion", "short_answer", "true_false_not_given", "unknown", "yes_no_not_given"] },
+        "source_ref": { "$ref": "#/$defs/source_ref" },
+        "questions": { "type": "array", "items": { "$ref": "#/$defs/question" } }
+      },
+      "required": ["instructions", "skill", "task_type", "source_ref", "questions"],
+      "additionalProperties": false
+    }
+  }
+}
