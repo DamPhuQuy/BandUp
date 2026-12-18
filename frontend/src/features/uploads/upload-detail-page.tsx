@@ -138,10 +138,7 @@ export function UploadDetailPage({ id }: { id: string }) {
             <ConfirmButton
               className="button button-danger"
               message="Xoá đề này và toàn bộ nội dung đã phân tích?"
-              onConfirm={async () => {
-                await action(`/api/uploads/${id}`, 'DELETE');
-                navigate('/');
-              }}
+              onConfirm={() => action(`/api/uploads/${id}`, 'DELETE')}
             >
               Xoá đề
             </ConfirmButton>
