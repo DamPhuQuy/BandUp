@@ -17,6 +17,8 @@ public class PracticeSession {
     private String id;
     private String userId;
     private String uploadId;
+    private String examId;
+    private String scopeTitle;
     private String skill;
     private String taskType;
     private int currentIndex;
@@ -28,6 +30,8 @@ public class PracticeSession {
         String id,
         String userId,
         String uploadId,
+        String examId,
+        String scopeTitle,
         String skill,
         String taskType,
         String createdAt
@@ -35,6 +39,8 @@ public class PracticeSession {
         this.id = id;
         this.userId = userId;
         this.uploadId = uploadId;
+        this.examId = examId;
+        this.scopeTitle = scopeTitle;
         this.skill = skill;
         this.taskType = taskType;
         this.createdAt = createdAt;

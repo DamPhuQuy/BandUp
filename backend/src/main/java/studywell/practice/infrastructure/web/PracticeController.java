@@ -26,6 +26,7 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 import studywell.practice.application.dto.PracticeView;
 import studywell.practice.application.dto.PracticeView.History;
 import studywell.practice.application.dto.PracticeView.Options;
+import studywell.practice.application.dto.PracticeView.StartRequest;
 import studywell.practice.application.dto.PracticeView.Started;
 import studywell.practice.application.dto.PracticeView.Submission;
 import studywell.practice.application.usecase.PracticeUseCase;
@@ -52,8 +53,7 @@ public class PracticeController {
         @RequestBody
         StartRequest body
     ) {
-        return practice
-            .start(principal.getName(), body.upload_id(), body.skill(), body.task_type());
+        return practice.start(principal.getName(), body);
     }
 
     @GetMapping("/practice/session/{id}")
@@ -80,9 +80,6 @@ public class PracticeController {
     @GetMapping("/history")
     public History history(Principal principal) {
         return practice.history(principal.getName());
-    }
-
-    public record StartRequest(String upload_id, String skill, String task_type) {
     }
 
     public record AnswerRequest(

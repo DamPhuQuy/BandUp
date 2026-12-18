@@ -23,6 +23,7 @@ import tools.jackson.databind.json.JsonMapper;
 import studywell.JpaIntegrationTest;
 import studywell.bootstrap.GlobalErrorHandler;
 import studywell.practice.application.dto.PracticeView.Item;
+import studywell.practice.application.dto.PracticeView.StartRequest;
 import studywell.practice.application.service.PracticeService;
 import studywell.practice.infrastructure.web.PracticeController;
 import studywell.shared.exception.DomainException;
@@ -44,6 +45,123 @@ class PracticeServiceTest extends JpaIntegrationTest {
         seedOwner(OWNER, UPLOAD, ITEM, "approved");
         seedOwner(OTHER, OTHER_UPLOAD, OTHER_ITEM, "approved");
         seedItem(UPLOAD, UNAPPROVED, "needs_review");
+    }
+
+    @Test
+    void startRejectsAmbiguousAndIncompleteScopes() throws Exception {
+        var mvc = MockMvcBuilders.standaloneSetup(new PracticeController(practice))
+            .setControllerAdvice(new GlobalErrorHandler()).build();
+        String upload = "\"upload_id\":\"" + UPLOAD + "\"";
+        for (String invalid : List.of(
+            upload,
+            upload + ",\"scope\":\"invalid\"",
+            upload + ",\"scope\":\"all\",\"skill\":\"reading\"",
+            upload + ",\"scope\":\"all\",\"stimulus_id\":\"" + UPLOAD + "\"",
+            "\"exam_id\":\"" + UPLOAD + "\",\"scope\":\"all\"",
+            "\"stimulus_id\":\"------------------------------------\""
+        )) {
+            mvc.perform(
+                post("/api/practice/start").principal(() -> OWNER)
+                    .contentType("application/json").content("{" + invalid + "}")
+            )
+                .andExpect(status().isBadRequest());
+        }
+        mvc.perform(
+            post("/api/practice/start").principal(() -> OWNER)
+                .contentType("application/json").content("{" + upload + ",\"scope\":\"all\"}")
+        )
+            .andExpect(status().isCreated());
+    }
+
+    @Test
+    void singlePassageAndWholeUploadUseOnlyApprovedQuestions() {
+        jdbc.update(
+            "insert into stimuli values ('second',?,1,'passage','Second','Text','{}')",
+            UPLOAD
+        );
+        jdbc.update("insert into item_sets values ('set',?,'second',1,'','{}')", UPLOAD);
+        String secondItem = java.util.UUID.randomUUID().toString();
+        insertItem(secondItem, UPLOAD, "set", "approved", 2);
+        jdbc.update("update items set skill='listening' where id=?", secondItem);
+        String stimulus = jdbc.queryForObject(
+            "select id from stimuli where upload_id=? and position=0",
+            String.class,
+            UPLOAD
+        );
+        var part = new StartRequest(null, null, null, stimulus, null, null);
+        assertThrows(DomainException.class, () -> practice.start(OTHER, part));
+        String id = practice.start(OWNER, part).sessionId();
+        jdbc.update("update stimuli set title='Updated' where id=?", stimulus);
+        var view = practice.get(OWNER, id);
+        assertEquals("Text", view.session().exam_title());
+        assertEquals("all", view.session().task_type());
+        assertEquals(List.of(ITEM), view.items().stream().map(Item::id).toList());
+        assertEquals(
+            2,
+            practice.start(OWNER, new StartRequest(UPLOAD, null, null, null, null, "all")).count()
+        );
+    }
+
+    @Test
+    void oversizedSelectionCannotCreateATruncatedSession() {
+        jdbc.update("""
+            insert into items
+            select gen_random_uuid()::text, upload_id, item_set_id, number, n, prompt,
+                options_json, answer_text, skill, task_type, review_status, source_ref_json
+            from items cross join generate_series(2,2001) n where id=?
+            """, ITEM);
+        var request = new StartRequest(UPLOAD, null, null, null, null, "all");
+        var error = assertThrows(DomainException.class, () -> practice.start(OWNER, request));
+        assertEquals("too_many_questions", error.code());
+        assertTrue(practice.history(OWNER).rows().isEmpty());
+    }
+
+    @Test
+    void examRequiresEveryPartAndKeepsOrderAndHistoryAfterDeletion() {
+        String exam = java.util.UUID.randomUUID().toString();
+        jdbc.update(
+            "insert into exams(id,user_id,title,part_count,created_at) "
+                + "values (?,?,'Mixed',2,'now')",
+            exam,
+            OWNER
+        );
+        jdbc.update(
+            """
+                insert into exam_parts(id,exam_id,stimulus_id,position)
+                select id, ?, id, case when upload_id=? then 0 else 1 end
+                from stimuli where upload_id in (?,?)
+                """,
+            exam,
+            OTHER_UPLOAD,
+            UPLOAD,
+            OTHER_UPLOAD
+        );
+        var request = new StartRequest(null, null, null, null, exam, null);
+        assertThrows(DomainException.class, () -> practice.start(OWNER, request));
+        jdbc.update(
+            "update uploads set user_id=?, status='failed' where id=?",
+            OWNER,
+            OTHER_UPLOAD
+        );
+        assertThrows(DomainException.class, () -> practice.start(OWNER, request));
+        jdbc.update("update uploads set status='complete' where id=?", OTHER_UPLOAD);
+        jdbc.update("update items set review_status='needs_review' where id=?", OTHER_ITEM);
+        assertThrows(DomainException.class, () -> practice.start(OWNER, request));
+        jdbc.update("update items set review_status='approved' where id=?", OTHER_ITEM);
+        assertThrows(DomainException.class, () -> practice.start(OTHER, request));
+        var id = practice.start(OWNER, request).sessionId();
+        jdbc.update("delete from exam_parts where exam_id=? and position=0", exam);
+        assertThrows(DomainException.class, () -> practice.start(OWNER, request));
+        jdbc.update("delete from exams where id=?", exam);
+        var view = practice.get(OWNER, id);
+        assertEquals("Mixed", view.session().exam_title());
+        assertEquals("all", view.session().skill());
+        assertEquals(List.of(OTHER_ITEM, ITEM), view.items().stream().map(Item::id).toList());
+        practice.submit(OWNER, id, OTHER_ITEM, "A");
+        var history = practice.history(OWNER).rows();
+        assertEquals(1, history.size());
+        assertEquals("Mixed", history.getFirst().exam_title());
+        assertEquals(1, history.getFirst().correct());
     }
 
     @Test

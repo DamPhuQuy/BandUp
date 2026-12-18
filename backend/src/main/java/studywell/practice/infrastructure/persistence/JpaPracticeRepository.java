@@ -1,5 +1,7 @@
 package studywell.practice.infrastructure.persistence;
 
+import static studywell.shared.model.QuestionMetadata.MAX_QUESTIONS;
+
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
@@ -7,6 +9,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -19,6 +22,7 @@ import studywell.practice.application.dto.PracticeView.HistoryRow;
 import studywell.practice.application.dto.PracticeView.Item;
 import studywell.practice.application.dto.PracticeView.Options;
 import studywell.practice.application.dto.PracticeView.Session;
+import studywell.practice.application.dto.PracticeView.StartRequest;
 import studywell.practice.application.dto.PracticeView.Upload;
 import studywell.practice.application.port.PracticeRepository;
 import studywell.practice.domain.model.PracticeAttempt;
@@ -51,29 +55,79 @@ public class JpaPracticeRepository implements PracticeRepository {
     }
 
     @Override
-    public List<String> approvedItems(
-        String userId,
-        String uploadId,
-        String skill,
-        String taskType
-    ) {
-        return sessions.approvedItems(userId, uploadId, skill, taskType);
+    public List<ApprovedItem> approvedItems(String userId, StartRequest request) {
+        var items = entities
+            .createQuery(
+                """
+                    select i.id, u.id, s.id,
+                        case when e.id is not null then e.title
+                            when s.id = :stimulus then
+                        coalesce(nullif(s.title,''), nullif(u.displayTitle,''), u.originalName)
+                        end, e.partCount
+                    from Upload u join Stimulus s on s.uploadId = u.id
+                    join ItemSet g on g.stimulusId = s.id and g.uploadId = u.id
+                    join ExamItem i on i.itemSetId = g.id and i.uploadId = u.id
+                    left join ExamPart p on p.stimulusId = s.id and p.examId = :exam
+                    left join Exam e on e.id = p.examId and e.userId = :user
+                    where u.userId = :user and u.status = 'complete' and i.reviewStatus = 'approved'
+                        and (u.id = :upload or s.id = :stimulus or e.id is not null)
+                        and (:skill is null or (i.skill = :skill and i.taskType = :task))
+                    order by p.position, i.position, i.id
+                    """,
+                ApprovedItem.class
+            )
+            .setParameter("user", userId)
+            .setParameter("upload", request.upload_id())
+            .setParameter("stimulus", request.stimulus_id())
+            .setParameter("exam", request.exam_id())
+            .setParameter("skill", request.skill())
+            .setParameter("task", request.task_type())
+            .setMaxResults(MAX_QUESTIONS + 1)
+            .getResultList();
+        if (items.isEmpty() || items.size() > MAX_QUESTIONS)
+            return items;
+
+        // Serialize session creation with source deletion, locking uploads in a stable order.
+        var ids = items.stream().map(ApprovedItem::uploadId).distinct().toList();
+        var sources = entities.createQuery("""
+            from Upload u where u.id in :ids and u.userId = :user and u.status = 'complete'
+            order by u.id
+            """, Object.class).setParameter("ids", ids).setParameter("user", userId)
+            .setLockMode(LockModeType.PESSIMISTIC_READ).getResultList();
+        if (sources.size() != ids.size())
+            return List.of();
+        if (request.exam_id() != null && entities.createQuery("""
+            from Exam e where e.id = :id and e.userId = :user
+            """, Object.class).setParameter("id", request.exam_id()).setParameter("user", userId)
+            .setLockMode(LockModeType.PESSIMISTIC_READ).getResultList().isEmpty())
+            return List.of();
+        return items;
     }
 
     @Override
     public void create(
         String sessionId,
         String userId,
-        String uploadId,
-        String skill,
-        String taskType,
-        List<String> items
+        StartRequest request,
+        List<ApprovedItem> items
     ) {
-        entities
-            .persist(new PracticeSession(sessionId, userId, uploadId, skill, taskType, nowIso()));
+        var first = items.getFirst();
+        entities.persist(
+            new PracticeSession(
+                sessionId,
+                userId,
+                request.exam_id() == null ? first.uploadId() : null,
+                request.exam_id(),
+                first.scopeTitle(),
+                request.skill() == null ? "all" : request.skill(),
+                request.task_type() == null ? "all" : request.task_type(),
+                nowIso()
+            )
+        );
         for (int index = 0; index < items.size(); index++) {
-            entities
-                .persist(new SessionItem(new SessionItem.Key(sessionId, items.get(index)), index));
+            entities.persist(
+                new SessionItem(new SessionItem.Key(sessionId, items.get(index).id()), index)
+            );
         }
     }
 
@@ -82,8 +136,8 @@ public class JpaPracticeRepository implements PracticeRepository {
         var session = entities.createQuery("""
             select s.id, s.userId, s.uploadId, s.skill, s.taskType, s.currentIndex,
                 s.status, s.createdAt, s.completedAt,
-                coalesce(nullif(u.displayTitle,''),u.originalName)
-            from PracticeSession s join Upload u on u.id = s.uploadId
+                coalesce(s.scopeTitle,nullif(u.displayTitle,''),u.originalName)
+            from PracticeSession s left join Upload u on u.id = s.uploadId
             where s.id = :id and s.userId = :user
             """, Session.class).setParameter("id", sessionId).setParameter("user", userId)
             .getSingleResultOrNull();
@@ -144,9 +198,9 @@ public class JpaPracticeRepository implements PracticeRepository {
             entities.createQuery("""
                 select s.id, s.userId, s.uploadId, s.skill, s.taskType, s.currentIndex,
                     s.status, s.createdAt, s.completedAt,
-                    coalesce(nullif(u.displayTitle,''),u.originalName),
+                    coalesce(s.scopeTitle,nullif(u.displayTitle,''),u.originalName),
                     count(a.id), count(a.id) filter (where a.isCorrect = 1), count(a.isCorrect)
-                from PracticeSession s join Upload u on u.id = s.uploadId
+                from PracticeSession s left join Upload u on u.id = s.uploadId
                 left join PracticeAttempt a on a.sessionId = s.id where s.userId = :user
                 group by s.id, u.displayTitle, u.originalName order by s.createdAt desc
                 """, HistoryRow.class).setParameter("user", userId).setMaxResults(limit)

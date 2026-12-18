@@ -12,6 +12,7 @@ import jakarta.persistence.EntityManager;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
 
 import studywell.uploads.application.dto.UploadView;
@@ -57,7 +58,16 @@ public class JpaUploadRepository implements UploadRepository {
     }
 
     @Override
+    @Transactional
     public void delete(String userId, String uploadId) {
+        if (uploads.lockOwned(uploadId, userId).isEmpty())
+            return;
+        // Composite sessions have no single upload FK. Losing some items would break their cursor.
+        entities.createQuery("""
+            delete from PracticeSession s where s.userId = :user and s.uploadId is null
+            and s.id in (select si.key.sessionId from SessionItem si
+                join ExamItem i on i.id = si.key.itemId where i.uploadId = :id)
+            """).setParameter("user", userId).setParameter("id", uploadId).executeUpdate();
         uploads.deleteOwned(uploadId, userId);
     }
 

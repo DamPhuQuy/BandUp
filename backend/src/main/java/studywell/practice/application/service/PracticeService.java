@@ -1,10 +1,12 @@
 package studywell.practice.application.service;
 
+import static studywell.shared.model.QuestionMetadata.MAX_QUESTIONS;
 import static studywell.shared.model.QuestionMetadata.SKILLS;
 import static studywell.shared.model.QuestionMetadata.TASK_TYPES;
 
-import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
+import java.util.stream.Stream;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -13,6 +15,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 import studywell.practice.application.dto.PracticeView;
 import studywell.practice.application.dto.PracticeView.History;
 import studywell.practice.application.dto.PracticeView.Options;
+import studywell.practice.application.dto.PracticeView.StartRequest;
 import studywell.practice.application.dto.PracticeView.Started;
 import studywell.practice.application.dto.PracticeView.Submission;
 import studywell.practice.application.port.PracticeRepository;
@@ -23,7 +26,7 @@ import studywell.shared.exception.DomainException.Kind;
 @Service
 public class PracticeService implements PracticeUseCase {
     private static final java.util.regex.Pattern UUID_PATTERN = java.util.regex.Pattern.compile(
-        "^[0-9a-fA-F-]{36}$"
+        "(?i)[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}"
     );
 
     private final PracticeRepository repository;
@@ -50,30 +53,45 @@ public class PracticeService implements PracticeUseCase {
     }
 
     @Override
-    public Started start(
-        String userId,
-        String uploadId,
-        String skill,
-        String taskType
-    ) {
-        if (uploadId == null || skill == null || taskType == null ||
-            !UUID_PATTERN.matcher(uploadId).matches() ||
-            !SKILLS.contains(skill) ||
-            !TASK_TYPES.contains(taskType)) {
+    public Started start(String userId, StartRequest request) {
+        if (!valid(request)) {
             throw new DomainException(
                 Kind.INVALID,
                 "invalid_practice_filter",
-                "Chọn lại đề, skill và dạng câu hỏi."
+                "Chọn lại đề, phần luyện hoặc dạng câu hỏi."
             );
         }
         return transactions.execute(status -> {
-            List<String> items = repository.approvedItems(userId, uploadId, skill, taskType);
+            var items = repository.approvedItems(userId, request);
             if (items.isEmpty())
                 throw noQuestions();
+            if (items.size() > MAX_QUESTIONS)
+                throw new DomainException(
+                    Kind.CONFLICT,
+                    "too_many_questions",
+                    "Một phiên luyện tối đa 2.000 câu."
+                );
+            if (request.exam_id() != null && items.stream().map(item -> item.stimulusId())
+                .distinct().count() != items.getFirst().partCount())
+                throw noQuestions();
             String sessionId = UUID.randomUUID().toString();
-            repository.create(sessionId, userId, uploadId, skill, taskType, items);
+            repository.create(sessionId, userId, request, items);
             return new Started(sessionId, items.size());
         });
+    }
+
+    private static boolean valid(StartRequest request) {
+        var ids = Stream.of(request.upload_id(), request.stimulus_id(), request.exam_id())
+            .filter(Objects::nonNull).toList();
+        if (ids.size() != 1 || !UUID_PATTERN.matcher(ids.getFirst()).matches())
+            return false;
+        if (request.upload_id() != null && request.scope() == null)
+            return request.skill() != null && SKILLS.contains(request.skill())
+                && request.task_type() != null && TASK_TYPES.contains(request.task_type());
+        return request.skill() == null && request.task_type() == null
+            && (request.upload_id() == null
+                ? request.scope() == null
+                : "all".equals(request.scope()));
     }
 
     @Override

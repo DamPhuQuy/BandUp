@@ -54,6 +54,15 @@ public record PracticeView(Session session, List<Item> items, List<Attempt> atte
     }
     public record Options(List<Upload> uploads, List<Filter> filters) {
     }
+    public record StartRequest(
+        String upload_id,
+        String skill,
+        String task_type,
+        String stimulus_id,
+        String exam_id,
+        String scope
+    ) {
+    }
     public record Started(String sessionId, int count) {
     }
     public record Submission(PracticeView data, String notice) {

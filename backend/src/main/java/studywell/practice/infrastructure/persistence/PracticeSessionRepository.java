@@ -1,6 +1,5 @@
 package studywell.practice.infrastructure.persistence;
 
-import java.util.List;
 import java.util.Optional;
 
 import jakarta.persistence.LockModeType;
@@ -19,14 +18,6 @@ interface PracticeSessionRepository extends JpaRepository<PracticeSession, Strin
         where s.id = :id and s.userId = :userId and s.status = 'in_progress'
         """)
     Optional<PracticeSession> lockActive(String userId, String id);
-
-    @Query("""
-        select i.id from ExamItem i join Upload u on u.id = i.uploadId
-        where u.userId = :userId and u.id = :uploadId and u.status = 'complete'
-            and i.reviewStatus = 'approved' and i.skill = :skill and i.taskType = :taskType
-        order by i.position
-        """)
-    List<String> approvedItems(String userId, String uploadId, String skill, String taskType);
 
     @Query("""
         select i.id, i.answerText from SessionItem si
