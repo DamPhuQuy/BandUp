@@ -17,7 +17,7 @@ import studywell.uploads.application.port.DocumentAnalyzer;
 
 @SpringBootTest(
     properties = {
-        "spring.config.import=classpath:defaults.env[.properties]",
+        "spring.config.import=",
         "studywell.jwt-secret=test-only-signing-key-32-bytes-long",
         "studywell.upload-stream.key=test:jpa:analysis",
         "studywell.upload-stream.dlq-key=test:jpa:dlq",

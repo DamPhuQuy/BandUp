@@ -34,7 +34,7 @@ import tools.jackson.databind.ObjectMapper;
 
 import studywell.TestContainersSupport;
 
-@TestPropertySource(properties = "spring.config.import=classpath:defaults.env[.properties]")
+@TestPropertySource(properties = "spring.config.import=")
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class UploadSuccessPathHttpIntegrationTest {
     private static final String DATA_DIR = System.getProperty("java.io.tmpdir")

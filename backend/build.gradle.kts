@@ -55,10 +55,6 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
-tasks.processResources {
-    from("../config/defaults.env")
-}
-
 tasks.bootRun {
     workingDir = projectDir.parentFile
 }

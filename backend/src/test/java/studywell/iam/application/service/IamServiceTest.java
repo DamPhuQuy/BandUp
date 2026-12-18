@@ -27,7 +27,7 @@ import studywell.shared.exception.DomainException;
 
 @SpringBootTest(
     properties = {
-        "spring.config.import=classpath:defaults.env[.properties]",
+        "spring.config.import=",
         "studywell.jwt-secret=test-only-signing-key-32-bytes-long",
         "studywell.data-dir=${java.io.tmpdir}/studywell-iam-service-${random.uuid}"
     })

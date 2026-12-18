@@ -1,6 +1,5 @@
 FROM eclipse-temurin:25-jdk AS backend-build
 WORKDIR /app/backend
-COPY config/defaults.env /app/config/defaults.env
 COPY backend ./
 RUN --mount=type=cache,target=/root/.gradle ./gradlew --no-daemon bootJar
 

@@ -35,7 +35,7 @@ import tools.jackson.databind.ObjectMapper;
 import studywell.TestContainersSupport;
 import studywell.iam.application.usecase.IamUseCase;
 
-@TestPropertySource(properties = "spring.config.import=classpath:defaults.env[.properties]")
+@TestPropertySource(properties = "spring.config.import=")
 @SpringBootTest(properties = "SWAGGER_ENABLED=true")
 @AutoConfigureMockMvc
 class IamHttpTest {

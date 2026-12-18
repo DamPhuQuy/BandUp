@@ -3,9 +3,7 @@ spring:
     virtual:
       enabled: ${VIRTUAL_THREADS_ENABLED:true}
   config:
-    import:
-      - "classpath:defaults.env[.properties]"
-      - "optional:file:./.env[.properties]"
+    import: "optional:file:./.env[.properties]"
   application:
     name: "${APP_NAME:studywell}"
   jpa:
@@ -36,7 +34,6 @@ server:
     include-message: never
 
 studywell:
-  # Shared values come from defaults.env; internal tuning defaults live here (overridable via env/.env).
   max-upload-mb: "${MAX_UPLOAD_MB:20}"
   max-request-mb: "${MAX_REQUEST_MB:21}"
   status-poll-ms: "${STATUS_POLL_MS:2200}"
@@ -52,10 +49,10 @@ studywell:
   job-stale-sec: "${JOB_STALE_SEC:60}"
   ai:
     openai-api-key: "${OPENAI_API_KEY:}"
-    openai-model: "${OPENAI_MODEL:}"
+    openai-model: "${OPENAI_MODEL:gpt-6-luna}"
     openai-base-url: "${OPENAI_BASE_URL:https://api.openai.com/v1}"
     gemini-api-key: "${GEMINI_API_KEY:}"
-    gemini-model: "${GEMINI_MODEL:}"
+    gemini-model: "${GEMINI_MODEL:gemini-3.8-flash}"
     gemini-base-url: "${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}"
     connect-seconds: "${AI_CONNECT_SEC:20}"
     timeout-seconds: "${AI_TIMEOUT_SEC:150}"
