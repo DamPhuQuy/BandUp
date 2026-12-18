@@ -1,4 +1,5 @@
 .env*
+**/.env*
 .git
 node_modules
 **/node_modules
@@ -18,3 +19,4 @@ backend/dist
 backend/target
 backend/.gradle
 backend/build
+backend/src/test

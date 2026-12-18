@@ -17,6 +17,8 @@ services:
     extends:
       file: docker-compose.yml
       service: web
+    build:
+      target: dev
     profiles: [dev]
     environment:
       SPRING_PROFILES_ACTIVE: dev

@@ -33,7 +33,10 @@ services:
     restart: unless-stopped
 
   web:
-    build: .
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: runtime
     depends_on:
       postgres:
         condition: service_healthy
