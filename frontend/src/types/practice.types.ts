@@ -15,7 +15,6 @@ export interface PracticeItem {
   number: string;
   prompt: string;
   options_json: string;
-  answer_text: string | null;
   task_type: string;
   stimulus_title?: string;
   stimulus_content?: string;
@@ -29,7 +28,7 @@ export interface Attempt {
   created_at: string;
 }
 
-export interface PracticeSessionInfo {
+interface PracticeSessionInfo {
   id: string;
   exam_title: string;
   skill: string;

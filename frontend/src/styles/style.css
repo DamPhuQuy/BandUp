@@ -189,10 +189,6 @@ button, a {
   font-weight: 700;
 }
 
-.inline-form {
-  display: inline;
-}
-
 .text-button {
   border: 0;
   background: transparent;
@@ -760,17 +756,6 @@ input:focus, select:focus, textarea:focus {
   font-size: 13px;
   line-height: 1.7;
   max-width: 340px;
-}
-
-.auth-note {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 32px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  color: #94a3b8;
-  font-size: 11px;
 }
 
 .auth-card {
@@ -1426,20 +1411,6 @@ input:focus, select:focus, textarea:focus {
   box-shadow: var(--shadow-lg);
 }
 
-.completion-mark {
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  margin: 0 auto 16px;
-  color: var(--success);
-  background: var(--success-soft);
-  border: 1px solid var(--success-border);
-  border-radius: 50%;
-  font-size: 22px;
-  font-weight: 700;
-}
-
 .completion-card h1 {
   font-size: 28px;
   margin-bottom: 6px;
@@ -1641,9 +1612,6 @@ input:focus, select:focus, textarea:focus {
   }
   .auth-aside p {
     font-size: 12px;
-  }
-  .auth-note {
-    margin-top: 18px;
   }
   .auth-card {
     padding: 28px 20px 32px;

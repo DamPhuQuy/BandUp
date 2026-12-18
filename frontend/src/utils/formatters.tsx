@@ -9,22 +9,15 @@ export function parsedJson<T>(value: string, fallback: T): T {
 }
 
 export function decodeOptions(value: string): Choice[] {
-  try {
-    const parsed: unknown = JSON.parse(value);
-    return Array.isArray(parsed)
-      ? parsed.filter(
-          (item): item is Choice =>
-            Boolean(
-              item &&
-                typeof item === 'object' &&
-                typeof item.key === 'string' &&
-                typeof item.text === 'string',
-            ),
-        )
-      : [];
-  } catch {
-    return [];
-  }
+  const parsed = parsedJson<unknown>(value, []);
+  if (!Array.isArray(parsed)) return [];
+  return parsed.filter(
+    (item): item is Choice =>
+      item !== null &&
+      typeof item === 'object' &&
+      typeof item.key === 'string' &&
+      typeof item.text === 'string',
+  );
 }
 
 export function providerName(provider: string): string {

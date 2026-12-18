@@ -52,7 +52,7 @@ export const ITEM_TYPES: Record<string, string> = {
   yes_no_not_given: 'Yes / No / Not Given', short_answer: 'Short answer',
   sentence_completion: 'Sentence completion', matching: 'Matching',
 };
-export const UPLOAD_STATES: Record<string, string> = {
+const UPLOAD_STATES: Record<string, string> = {
   queued: 'Đang chờ phân tích', processing: 'Đang phân tích', needs_review: 'Cần bạn rà soát',
   complete: 'Sẵn sàng luyện tập', failed: 'Phân tích chưa thành công',
 };

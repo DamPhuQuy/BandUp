@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { api, messageOf } from '../../../api/client';
 import { ErrorAlert, ITEM_TYPES, SKILL_NAMES } from '../../../components/layout';
-import type { Choice, SourceRef } from '../../../types/common.types';
+import type { SourceRef } from '../../../types/common.types';
 import type { ItemRecord } from '../../../types/exam.types';
-import { locationNote, parsedJson } from '../../../utils/formatters';
+import { decodeOptions, locationNote, parsedJson } from '../../../utils/formatters';
 
 export function QuestionReviewCard({
   item,
@@ -22,7 +22,7 @@ export function QuestionReviewCard({
   );
   const questionSource = source.question ?? source;
   const answerSource = source.answer;
-  const options = parsedJson<Choice[]>(item.options_json, []);
+  const options = decodeOptions(item.options_json);
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

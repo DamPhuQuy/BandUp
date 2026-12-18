@@ -1,6 +1,6 @@
 import type { Choice, SourceRef } from './common.types';
 
-export interface PreviewQuestion {
+interface PreviewQuestion {
   number: string;
   prompt: string;
   options: Choice[];
@@ -9,7 +9,7 @@ export interface PreviewQuestion {
   answer_source_ref: SourceRef;
 }
 
-export interface PreviewGroup {
+interface PreviewGroup {
   instructions: string;
   skill: string;
   task_type: string;
@@ -17,7 +17,7 @@ export interface PreviewGroup {
   questions: PreviewQuestion[];
 }
 
-export interface PreviewStimulus {
+interface PreviewStimulus {
   kind: string;
   title: string;
   content: string;
@@ -25,7 +25,7 @@ export interface PreviewStimulus {
   groups: PreviewGroup[];
 }
 
-export interface PreviewExtraction {
+interface PreviewExtraction {
   document_title: string;
   warnings: string[];
   stimuli: PreviewStimulus[];
