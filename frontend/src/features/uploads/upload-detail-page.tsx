@@ -12,6 +12,7 @@ import { PreviewRecovery } from './components/preview-recovery';
 import { PreviewView } from './components/preview-view';
 import { QuestionReviewCard } from './components/question-review-card';
 import { StimulusSection } from './components/stimulus-section';
+import { SourceDownloadButton } from './components/source-download-button';
 
 export function UploadDetailPage({ id }: { id: string }) {
   const [, navigate] = useLocation();
@@ -133,9 +134,7 @@ export function UploadDetailPage({ id }: { id: string }) {
                 Thử phân tích lại
               </ConfirmButton>
             ) : null}
-            <a className="button button-secondary" href={`/api/uploads/${id}/source`}>
-              Tải file gốc
-            </a>
+            <SourceDownloadButton upload={upload} />
             <ConfirmButton
               className="button button-danger"
               message="Xoá đề này và toàn bộ nội dung đã phân tích?"

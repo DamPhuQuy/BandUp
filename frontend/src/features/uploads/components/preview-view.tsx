@@ -3,6 +3,7 @@ import { ConfirmButton, ITEM_TYPES, SKILL_NAMES, StatusBadge } from '../../../co
 import type { Detail } from '../../../types/upload.types';
 import type { Preview } from '../../../types/exam.types';
 import { locationNote, providerName } from '../../../utils/formatters';
+import { SourceDownloadButton } from './source-download-button';
 
 export function PreviewView({
   detail,
@@ -55,9 +56,7 @@ export function PreviewView({
       </section>
 
       <div className="detail-actions">
-        <a className="button button-secondary" href={`/api/uploads/${upload.id}/source`}>
-          Tải file gốc
-        </a>
+        <SourceDownloadButton upload={upload} />
         <ConfirmButton
           className="button button-danger"
           message="Xoá đề này và preview hiện tại?"
