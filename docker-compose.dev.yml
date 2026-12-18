@@ -1,0 +1,60 @@
+name: bandup-dev
+
+services:
+  postgres:
+    extends:
+      file: docker-compose.yml
+      service: postgres
+    profiles: [dev]
+
+  redis:
+    extends:
+      file: docker-compose.yml
+      service: redis
+    profiles: [dev]
+
+  web:
+    extends:
+      file: docker-compose.yml
+      service: web
+    profiles: [dev]
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      # Keep migrations on the dev database even if .env sets an external DB_URL.
+      DB_URL: jdbc:postgresql://postgres:${DB_PORT:-5432}/${DB_NAME:-studywell}
+    develop:
+      watch:
+        - action: rebuild
+          path: ./backend/src/main
+        - action: rebuild
+          path: ./backend/build.gradle.kts
+
+  frontend:
+    profiles: [dev]
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      target: frontend-dev
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      DEV_HOST: 0.0.0.0
+      DEV_PORT: ${DEV_PORT:-5173}
+      DEV_PROXY_URL: http://web:${APP_PORT:-8000}
+    ports:
+      - "${DEV_HOST:-127.0.0.1}:${DEV_PORT:-5173}:${DEV_PORT:-5173}"
+    healthcheck:
+      test: ["CMD-SHELL", 'wget -q --spider "http://127.0.0.1:$$DEV_PORT/health"']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    volumes:
+      - ./frontend/src:/app/frontend/src:ro
+      - ./frontend/index.html:/app/frontend/index.html:ro
+      - ./vite.config.ts:/app/vite.config.ts:ro
+
+volumes:
+  studywell-data:
+  studywell-pgdata:
+  studywell-redisdata:
