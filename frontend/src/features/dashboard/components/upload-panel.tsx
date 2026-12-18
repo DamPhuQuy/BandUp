@@ -5,7 +5,7 @@ export function UploadPanel({
   busy,
   onUpload,
 }: {
-  maxMb: number;
+  maxMb: number | null;
   busy: boolean;
   onUpload: (event: FormEvent<HTMLFormElement>) => Promise<void>;
 }) {
@@ -23,7 +23,7 @@ export function UploadPanel({
       <form className="upload-form" onSubmit={(event) => void onUpload(event)}>
         <label className="dropzone" htmlFor="exam-file">
           <strong>{selectedFileName || 'Chọn một file để tải lên'}</strong>
-          <span>PDF, DOCX, PNG hoặc JPEG · tối đa {maxMb} MB</span>
+          <span>PDF, DOCX, PNG hoặc JPEG{maxMb !== null && ` · tối đa ${maxMb} MB`}</span>
           <input
             id="exam-file"
             type="file"

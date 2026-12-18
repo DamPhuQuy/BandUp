@@ -19,16 +19,12 @@ export function UploadDetailPage({ id }: { id: string }) {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(true);
-  const [refreshKey, setRefreshKey] = useState(0);
 
   const load = useCallback(async () => {
     try {
       const result = await api<Detail>(`/api/uploads/${encodeURIComponent(id)}`);
       setDetail(result);
       setError('');
-      if (['queued', 'processing'].includes(result.upload.status)) {
-        window.setTimeout(() => setRefreshKey((value) => value + 1), 2200);
-      }
     } catch (reason) {
       setError(messageOf(reason));
     } finally {
@@ -38,7 +34,13 @@ export function UploadDetailPage({ id }: { id: string }) {
 
   useEffect(() => {
     void load();
-  }, [load, refreshKey]);
+  }, [load]);
+
+  useEffect(() => {
+    if (!detail?.pollIntervalMs || !['queued', 'processing'].includes(detail.upload.status)) return;
+    const timeout = window.setTimeout(() => void load(), detail.pollIntervalMs);
+    return () => window.clearTimeout(timeout);
+  }, [detail, load]);
 
   async function action(path: string, method = 'POST', body?: unknown) {
     setError('');

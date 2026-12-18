@@ -27,6 +27,7 @@ export interface UploadSummary {
 
 export interface Detail {
   upload: UploadRecord;
+  pollIntervalMs?: number;
   mode: 'preview' | 'preview_recovery' | 'review';
   preview?: Preview;
   recoveryReason?: string;

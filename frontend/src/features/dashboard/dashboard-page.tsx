@@ -12,7 +12,7 @@ export function DashboardPage() {
   const { user } = useAuth();
   const [, navigate] = useLocation();
   const [uploads, setUploads] = useState<UploadSummary[]>([]);
-  const [maxMb, setMaxMb] = useState(20);
+  const [maxMb, setMaxMb] = useState<number | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [loaded, setLoaded] = useState(false);
