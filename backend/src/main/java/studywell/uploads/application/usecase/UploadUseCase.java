@@ -28,7 +28,8 @@ public interface UploadUseCase {
     void confirmPreview(
         String userId,
         String uploadId,
-        boolean confirmed
+        boolean confirmed,
+        List<?> parts
     ) throws IOException;
 
     void retry(String userId, String uploadId, boolean previewRetry) throws IOException;

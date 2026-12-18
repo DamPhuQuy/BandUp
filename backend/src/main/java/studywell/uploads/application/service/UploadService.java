@@ -207,7 +207,8 @@ public class UploadService implements UploadUseCase {
     public void confirmPreview(
         String userId,
         String uploadId,
-        boolean confirmed
+        boolean confirmed,
+        List<?> parts
     ) throws IOException {
         requireId(uploadId, "Đề không tồn tại.");
         if (!confirmed)
@@ -234,6 +235,18 @@ public class UploadService implements UploadUseCase {
                 "preview_invalid",
                 "Chạy lại phân tích để tạo preview mới."
             );
+        }
+        if (parts != null) {
+            var extraction = ExamExtraction.map(preview.get("extraction"));
+            try {
+                ExamExtraction.selectParts(extraction, parts);
+            } catch (IllegalArgumentException ex) {
+                throw UploadErrors.badRequest(
+                    "invalid_preview_selection",
+                    "Chọn phần và nhóm câu hỏi hợp lệ trong bản xem trước."
+                );
+            }
+            preview.put("extraction", extraction);
         }
         repository.materialize(upload, preview);
         TransactionSynchronizationManager.registerSynchronization(

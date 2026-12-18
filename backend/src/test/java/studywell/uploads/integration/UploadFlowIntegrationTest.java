@@ -27,6 +27,7 @@ import studywell.shared.exception.DomainException;
 import studywell.uploads.application.dto.ReviewItem;
 import studywell.uploads.application.service.UploadAnalysisProcessor;
 import studywell.uploads.application.service.UploadService;
+import studywell.uploads.domain.model.ExamExtraction;
 import studywell.uploads.infrastructure.analysis.UploadAnalysisQueue;
 import studywell.uploads.infrastructure.analysis.UploadStreamSettings;
 import studywell.uploads.infrastructure.storage.UploadFileStore;
@@ -97,9 +98,9 @@ class UploadFlowIntegrationTest extends JpaIntegrationTest {
         assertThrows(DomainException.class, () -> uploads.source(OTHER, uploadId));
         assertThrows(
             DomainException.class,
-            () -> uploads.confirmPreview(OWNER, uploadId, false)
+            () -> uploads.confirmPreview(OWNER, uploadId, false, null)
         );
-        uploads.confirmPreview(OWNER, uploadId, true);
+        uploads.confirmPreview(OWNER, uploadId, true, null);
         assertEquals(
             1,
             jdbc.queryForObject(
@@ -110,7 +111,7 @@ class UploadFlowIntegrationTest extends JpaIntegrationTest {
         );
         assertThrows(
             DomainException.class,
-            () -> uploads.confirmPreview(OWNER, uploadId, true)
+            () -> uploads.confirmPreview(OWNER, uploadId, true, null)
         );
 
         String itemId = jdbc.queryForObject(
@@ -339,6 +340,84 @@ class UploadFlowIntegrationTest extends JpaIntegrationTest {
         uploads.delete(OWNER, id);
         assertTrue(uploads.list(OWNER).isEmpty());
         assertEquals(0, jdbc.queryForObject("select count(*) from items", Integer.class));
+    }
+
+    @Test
+    void selectionUsesOnlyValidatedStoredQuestions() throws Exception {
+        String id = UUID.randomUUID().toString();
+        seedQueued(id, UUID.randomUUID().toString());
+        jdbc.update("UPDATE uploads SET status='needs_review',preview_pending=1 WHERE id=?", id);
+        var preview = ExamExtraction.map(extractionResult());
+        preview.put("analysis_version", ExamExtraction.VERSION);
+        var extraction = ExamExtraction.map(preview.get("extraction"));
+        preview.put("extraction", extraction);
+        var first = ExamExtraction.map(ExamExtraction.list(extraction.get("stimuli")).getFirst());
+        var second = ExamExtraction.map(first);
+        second.put("content", "Second passage");
+        var group = ExamExtraction.map(ExamExtraction.list(first.get("groups")).getFirst());
+        var selected = ExamExtraction.map(group);
+        var question = ExamExtraction.map(ExamExtraction.list(group.get("questions")).getFirst());
+        question.put("number", "14");
+        selected.put("questions", List.of(question));
+        var empty = ExamExtraction.map(group);
+        empty.put("questions", List.of());
+        second.put("groups", List.of(group, selected, empty));
+        extraction.put("stimuli", List.of(first, second));
+        files.writePreview(OWNER, id, json.writeValueAsBytes(preview));
+
+        var part = Map.of("index", 1);
+        for (List<?> invalid : List.of(
+            List.of(),
+            List.of(part, part),
+            List.of(Map.of("index", 2)),
+            List.of(Map.of("index", 1.5)),
+            List.of(Map.of("index", -1)),
+            List.of(Map.of("index", 1, "content", "forged")),
+            List.of(Map.of("index", 1, "title", "x".repeat(121))),
+            List.of(Map.of("index", 1, "group_indices", List.of())),
+            List.of(Map.of("index", 1, "group_indices", List.of(1, 1))),
+            List.of(Map.of("index", 1, "group_indices", List.of(3))),
+            List.of(Map.of("index", 1, "group_indices", List.of(2)))
+        )) {
+            var error = assertThrows(
+                DomainException.class,
+                () -> uploads.confirmPreview(OWNER, id, true, invalid)
+            );
+            assertEquals("invalid_preview_selection", error.code());
+        }
+
+        uploads.confirmPreview(
+            OWNER,
+            id,
+            true,
+            List.of(
+                Map.of("index", 1, "title", "Reading Passage 2", "group_indices", List.of(1))
+            )
+        );
+        assertEquals(
+            "Reading Passage 2",
+            jdbc.queryForObject(
+                "SELECT title FROM stimuli WHERE upload_id=?",
+                String.class,
+                id
+            )
+        );
+        assertEquals(
+            "Second passage",
+            jdbc.queryForObject(
+                "SELECT content FROM stimuli WHERE upload_id=?",
+                String.class,
+                id
+            )
+        );
+        assertEquals(
+            "14",
+            jdbc.queryForObject(
+                "SELECT number FROM items WHERE upload_id=?",
+                String.class,
+                id
+            )
+        );
     }
 
     private void seedQueued(String uploadId, String attemptId) throws Exception {

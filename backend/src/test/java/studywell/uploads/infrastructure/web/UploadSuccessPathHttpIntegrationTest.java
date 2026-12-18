@@ -168,6 +168,20 @@ class UploadSuccessPathHttpIntegrationTest {
             );
         }
 
+        for (String parts : List.of("null", "[{\"index\":4}]")) {
+            String request = "{\"confirmed\":true,\"parts\":" + parts + "}";
+            assertEquals(
+                400,
+                send(
+                    "POST",
+                    "/api/uploads/" + uploadId + "/confirm",
+                    origin,
+                    owner,
+                    request.getBytes(StandardCharsets.UTF_8),
+                    "application/json"
+                ).statusCode()
+            );
+        }
         assertEquals(
             200,
             send(

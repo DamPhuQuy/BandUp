@@ -2,9 +2,12 @@ package studywell.uploads.infrastructure.web;
 
 import java.io.IOException;
 import java.security.Principal;
+import java.util.List;
 import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -32,7 +35,10 @@ import studywell.uploads.domain.exception.UploadErrors;
 @RequestMapping("/api")
 public class UploadController {
 
-    public record ConfirmRequest(Object confirmed) {
+    public static final class ConfirmRequest {
+        public Object confirmed;
+        @JsonSetter(nulls = Nulls.FAIL)
+        public List<?> parts;
     }
     public record ReviewRequest(
         String action,
@@ -145,7 +151,12 @@ public class UploadController {
         @RequestBody
         ConfirmRequest body
     ) throws IOException {
-        uploads.confirmPreview(principal.getName(), id, Boolean.TRUE.equals(body.confirmed()));
+        uploads.confirmPreview(
+            principal.getName(),
+            id,
+            Boolean.TRUE.equals(body.confirmed),
+            body.parts
+        );
         return Map.of("ok", true);
     }
 

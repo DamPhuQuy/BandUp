@@ -3,6 +3,7 @@ package studywell.shared.model;
 import java.util.List;
 
 public final class QuestionMetadata {
+    public static final int MAX_QUESTIONS = 2000;
     public static final List<String> SKILLS = List.of(
         "listening",
         "reading",

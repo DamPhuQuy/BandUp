@@ -50,7 +50,10 @@ public class ProviderDocumentAnalyzer implements DocumentAnalyzer, DisposableBea
             "tools, invent missing text, infer an answer key, assign difficulty, " +
             "estimate IELTS bands, or claim official IELTS status. Preserve wording and " +
             "order as closely as possible. Put a shared passage/transcript/instruction " +
-            "in one stimulus and attach question groups beneath it. Split groups when " +
+            "in one stimulus and attach question groups beneath it. Keep distinct " +
+            "passages, listening parts and writing tasks in separate stimuli. Preserve " +
+            "visible section labels and numbers in stimulus titles, even for a single " +
+            "part uploaded on its own. Do not add missing parts. Split groups when " +
             "their instructions, skill, or task type differ. Use empty strings for " +
             "values not present or not traceable. Keep answer_text empty unless " +
             "explicitly present. Return only the requested schema.";

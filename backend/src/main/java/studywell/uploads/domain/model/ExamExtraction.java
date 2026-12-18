@@ -1,9 +1,12 @@
 package studywell.uploads.domain.model;
 
+import static studywell.shared.model.QuestionMetadata.MAX_QUESTIONS;
 import static studywell.shared.model.QuestionMetadata.SKILLS;
 import static studywell.shared.model.QuestionMetadata.TASK_TYPES;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -47,7 +50,7 @@ public final class ExamExtraction {
                 choice(group.get("task_type"), TASK_TYPES);
                 source(group.get("source_ref"));
                 List<?> questions = list(group.get("questions"));
-                if (questions.size() > 500 || (itemCount += questions.size()) > 2000) {
+                if (questions.size() > 500 || (itemCount += questions.size()) > MAX_QUESTIONS) {
                     throw new IllegalArgumentException("questions");
                 }
                 for (Object questionValue : questions) {
@@ -78,6 +81,49 @@ public final class ExamExtraction {
                 }
             }
         }
+    }
+
+    public static void selectParts(Map<String, Object> extraction, List<?> parts) {
+        var stimuli = list(extraction.get("stimuli"));
+        if (parts.isEmpty() || parts.size() > stimuli.size())
+            throw new IllegalArgumentException("parts");
+        var selected = new ArrayList<Map<String, Object>>();
+        var seen = new HashSet<Integer>();
+        for (Object value : parts) {
+            var part = map(value);
+            if (!Set.of("index", "title", "group_indices").containsAll(part.keySet()))
+                throw new IllegalArgumentException("part");
+            var stimulus = map(selectedAt(stimuli, part.get("index"), seen));
+            if (part.containsKey("title")) {
+                text(part.get("title"), 120);
+                String title = ((String) part.get("title")).strip();
+                if (title.isBlank() || title.indexOf(0) >= 0)
+                    throw new IllegalArgumentException("title");
+                stimulus.put("title", title);
+            } else if (((String) stimulus.get("title")).isBlank()) {
+                stimulus.put("title", "Phần " + ((int) part.get("index") + 1));
+            }
+            var groups = list(stimulus.get("groups"));
+            if (part.containsKey("group_indices")) {
+                var indices = list(part.get("group_indices"));
+                var used = new HashSet<Integer>();
+                var chosen = new ArrayList<>();
+                for (Object index : indices)
+                    chosen.add(selectedAt(groups, index, used));
+                groups = chosen;
+                stimulus.put("groups", groups);
+            }
+            if (groups.stream().allMatch(g -> list(map(g).get("questions")).isEmpty()))
+                throw new IllegalArgumentException("no questions");
+            selected.add(stimulus);
+        }
+        extraction.put("stimuli", selected);
+    }
+
+    private static Object selectedAt(List<?> values, Object index, Set<Integer> seen) {
+        if (!(index instanceof Integer i) || i < 0 || i >= values.size() || !seen.add(i))
+            throw new IllegalArgumentException("index");
+        return values.get(i);
     }
 
     private static void source(Object value) {
