@@ -23,6 +23,10 @@ docker compose up --build
 
 Open the address set by `APP_HOST` and `APP_PORT` (the example uses `http://127.0.0.1:8000`). Nginx serves React and proxies the API and health requests to Spring Boot. Compose uses its service names to connect the containers. PostgreSQL, Redis and uploaded files use separate named volumes.
 
+Both Docker targets in [backend/Dockerfile](backend/Dockerfile) run Java 25 with Compact Object Headers. Run `docker compose build web` to build the backend alone.
+
+The default `runtime` target creates a Project Leyden AOT cache at `/app/app.aot` using the same JRE and extracted application as the final image. Training runs offline with a 512 MiB heap limit and placeholder credentials. JDBC metadata access and migrations are disabled during training. At startup the deployed service uses the normal environment, runs Liquibase and validates the schema. Rebuild the image when changing the application or JRE to regenerate the cache.
+
 ## Run the dev profile in Docker
 
 [docker-compose.dev.yml](docker-compose.dev.yml) reuses the database, Redis and backend services from [docker-compose.yml](docker-compose.yml). Set `DB_PASSWORD` and `JWT_SECRET` in `.env` as above, then run
@@ -33,7 +37,7 @@ docker compose -f docker-compose.dev.yml --profile dev up --build --watch
 
 Open [http://127.0.0.1:5173](http://127.0.0.1:5173) unless you changed `DEV_HOST` or `DEV_PORT`. Vite reloads frontend source changes and proxies `/api` and `/health` to Spring Boot. Compose Watch rebuilds the backend when `backend/src/main` or `backend/build.gradle.kts` changes. For a background run without backend file watching, replace `--watch` with `-d --wait`.
 
-The `bandup-dev` project sets `SPRING_PROFILES_ACTIVE=dev` and has separate PostgreSQL, Redis and upload volumes. It always connects to its own PostgreSQL service, even if `.env` sets `DB_URL`. Only Vite publishes a host port. AI uploads still use any provider keys configured in `.env`.
+The `bandup-dev` project uses the `dev` target to skip AOT training during rebuilds, sets `SPRING_PROFILES_ACTIVE=dev` and has separate PostgreSQL, Redis and upload volumes. It always connects to its own PostgreSQL service, even if `.env` sets `DB_URL`. Only Vite publishes a host port. AI uploads still use any provider keys configured in `.env`.
 
 Stop the dev stack and keep its data with the following command.
 
