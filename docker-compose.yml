@@ -1,23 +1,4 @@
-services:
-  web:
-    build: .
-    ports:
-      - "127.0.0.1:${LP_PORT:-8000}:8000"
-    environment:
-      LP_HOST: 0.0.0.0
-      LP_PORT: "8000"
-      LP_DATA_DIR: /data
-      LP_MAX_UPLOAD_MB: ${LP_MAX_UPLOAD_MB:-20}
-      LP_SESSION_HOURS: ${LP_SESSION_HOURS:-24}
-      LP_SECURE_COOKIES: ${LP_SECURE_COOKIES:-0}
-      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6-luna}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
-    volumes:
-      - studywell-data:/data
-    restart: unless-stopped
-
-volumes:
-  studywell-data:
+include:
+  - path: config/compose.yaml
+    project_directory: .
+    env_file: config/defaults.env

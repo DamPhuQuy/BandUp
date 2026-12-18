@@ -13,4 +13,8 @@ AGENTS.md
 instruction-version.json
 init.sh
 README.md
-
+frontend/dist
+backend/dist
+backend/target
+backend/.gradle
+backend/build

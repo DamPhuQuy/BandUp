@@ -1,0 +1,87 @@
+x-health: &health
+  interval: 5s
+  timeout: 5s
+  retries: 12
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:?}
+      POSTGRES_USER: ${DB_USER:?}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+      PGPORT: ${DB_PORT:?}
+    command: ["postgres", "-p", "${DB_PORT:?}"]
+    volumes:
+      - studywell-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:-}
+      REDIS_PORT: ${REDIS_PORT:?}
+    command: ["sh", "-ec", 'exec docker-entrypoint.sh redis-server --appendonly yes --port "$$REDIS_PORT" --requirepass "$$REDISCLI_AUTH"']
+    volumes:
+      - studywell-redisdata:/data
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", 'redis-cli -p "$$REDIS_PORT" ping | grep -qx PONG']
+    restart: unless-stopped
+
+  web:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      # Container-only wiring; shared non-secret defaults come from config/defaults.env.
+      APP_HOST: 0.0.0.0
+      DATA_DIR: /data
+      DB_URL: ${DB_URL:-jdbc:postgresql://postgres:${DB_PORT:?}/${DB_NAME:?}}
+      DB_USER: ${DB_USER:?}
+      DB_PASSWORD: ${DB_PASSWORD:?}
+      REDIS_HOST: redis
+      REDIS_PORT: ${REDIS_PORT:?}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      APP_PORT: ${APP_PORT:?}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:?}
+      MAX_REQUEST_MB: ${MAX_REQUEST_MB:?}
+      SECURE_COOKIES: ${SECURE_COOKIES:?}
+      JWT_SECRET: ${JWT_SECRET:?}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+    volumes:
+      - studywell-data:/data
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", 'wget -q --spider "http://127.0.0.1:$$APP_PORT/health"']
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      APP_PORT: ${APP_PORT:?}
+      MAX_REQUEST_MB: ${MAX_REQUEST_MB:?}
+      # Substitute uppercase env vars only, leaving Nginx runtime $vars intact.
+      NGINX_ENVSUBST_FILTER: '^[A-Z]'
+    ports:
+      - "${APP_HOST:?}:${APP_PORT:?}:80"
+    restart: unless-stopped
+
+volumes:
+  studywell-data:
+  studywell-pgdata:
+  studywell-redisdata:
