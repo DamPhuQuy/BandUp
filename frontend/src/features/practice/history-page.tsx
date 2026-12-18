@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { api, messageOf } from '../api/client';
-import { ErrorAlert, ITEM_TYPES, SKILL_NAMES } from '../components/layout';
-import type { HistoryRow } from '../types/practice.types';
+import { api, messageOf } from '../../api/client';
+import { ErrorAlert, ITEM_TYPES, SKILL_NAMES } from '../../components/layout';
+import type { HistoryRow } from '../../types/practice.types';
 
 export function HistoryPage() {
   const [rows, setRows] = useState<HistoryRow[]>([]);
