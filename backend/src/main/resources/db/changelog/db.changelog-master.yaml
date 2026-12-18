@@ -1,0 +1,50 @@
+databaseChangeLog:
+  # Check before adopting legacy data, including baselines previously marked as run.
+  - preConditions:
+      - onFail: HALT
+      - onFailMessage: Incomplete Studywell schema. Restore the missing tables or columns before migrating.
+      - sqlCheck:
+          expectedResult: "1"
+          sql: |
+            WITH required(table_name, columns) AS (
+              VALUES
+                ('users', ARRAY['id', 'email', 'display_name', 'password_hash', 'created_at']),
+                ('sessions', ARRAY['token_hash', 'user_id', 'csrf_token', 'expires_at',
+                    'created_at']),
+                ('refresh_tokens', ARRAY['token_hash', 'family_id', 'user_id', 'expires_at',
+                    'created_at', 'revoked_at', 'replaced_by_token_hash']),
+                ('uploads', ARRAY['id', 'user_id', 'original_name', 'display_title',
+                    'stored_path', 'media_type', 'size_bytes', 'sha256', 'status',
+                    'analysis_method', 'analysis_version', 'preview_pending', 'error_code',
+                    'analysis_attempt_id', 'analysis_lease_until', 'created_at',
+                    'updated_at']),
+                ('stimuli', ARRAY['id', 'upload_id', 'position', 'kind', 'title', 'content',
+                    'source_ref_json']),
+                ('item_sets', ARRAY['id', 'upload_id', 'stimulus_id', 'position',
+                    'instructions', 'source_ref_json']),
+                ('items', ARRAY['id', 'upload_id', 'item_set_id', 'number', 'position',
+                    'prompt', 'options_json', 'answer_text', 'skill', 'task_type',
+                    'review_status', 'source_ref_json']),
+                ('practice_sessions', ARRAY['id', 'user_id', 'upload_id', 'skill',
+                    'task_type', 'current_index', 'status', 'created_at', 'completed_at']),
+                ('practice_session_items', ARRAY['session_id', 'item_id', 'position']),
+                ('attempts', ARRAY['id', 'session_id', 'item_id', 'submitted_answer',
+                    'is_correct', 'created_at'])
+            ), existing AS (
+              SELECT table_name, array_agg(column_name::text)
+                FILTER (WHERE table_type = 'BASE TABLE') AS columns
+              FROM information_schema.tables
+              LEFT JOIN information_schema.columns USING (table_schema, table_name)
+              WHERE table_schema = current_schema()
+              GROUP BY table_name
+            )
+            SELECT CASE
+              WHEN count(existing.table_name) = 0 AND NOT EXISTS (
+                SELECT 1 FROM databasechangelog WHERE id = '0001-initial' AND author = 'studywell'
+              ) THEN 1
+              WHEN bool_and(required.columns <@ coalesce(existing.columns, '{}')) THEN 1
+              ELSE 0
+            END
+            FROM required LEFT JOIN existing USING (table_name)
+  - include:
+      file: db/changelog/migrations/0001-initial.sql

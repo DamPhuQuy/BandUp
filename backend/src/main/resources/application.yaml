@@ -1,0 +1,97 @@
+spring:
+  threads:
+    virtual:
+      enabled: ${VIRTUAL_THREADS_ENABLED:true}
+  config:
+    import:
+      - "classpath:defaults.env[.properties]"
+      - "optional:file:./.env[.properties]"
+  application:
+    name: "${APP_NAME:studywell}"
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  datasource:
+    url: "${DB_URL:jdbc:postgresql://${DB_HOST:127.0.0.1}:${DB_PORT:5432}/${DB_NAME:studywell}}"
+    username: "${DB_USER:studywell}"
+    password: "${DB_PASSWORD}"
+    hikari:
+      maximum-pool-size: "${DB_POOL_SIZE:10}"
+  data:
+    redis:
+      host: "${REDIS_HOST:127.0.0.1}"
+      port: "${REDIS_PORT:6379}"
+      password: "${REDIS_PASSWORD:}"
+
+server:
+  port: "${APP_PORT:8000}"
+  address: "${APP_HOST:127.0.0.1}"
+  tomcat:
+    max-swallow-size: "${MAX_REQUEST_MB:21}MB"
+  error:
+    include-message: never
+
+studywell:
+  # Shared values come from defaults.env; internal tuning defaults live here (overridable via env/.env).
+  max-upload-mb: "${MAX_UPLOAD_MB:20}"
+  max-request-mb: "${MAX_REQUEST_MB:21}"
+  status-poll-ms: "${STATUS_POLL_MS:2200}"
+  history-limit: "${HISTORY_LIMIT:50}"
+  data-dir: "${DATA_DIR:./var/learning-platform}"
+  refresh-token-hours: "${REFRESH_TOKEN_HOURS:24}"
+  access-token-sec: "${ACCESS_TOKEN_SEC:900}"
+  jwt-issuer: "${JWT_ISSUER:studywell}"
+  jwt-audience: "${JWT_AUDIENCE:studywell-web}"
+  secure-cookies: "${SECURE_COOKIES:false}"
+  jwt-secret: "${JWT_SECRET}"
+  job-lease-sec: "${JOB_LEASE_SEC:900}"
+  job-stale-sec: "${JOB_STALE_SEC:60}"
+  ai:
+    openai-api-key: "${OPENAI_API_KEY:}"
+    openai-model: "${OPENAI_MODEL:}"
+    openai-base-url: "${OPENAI_BASE_URL:https://api.openai.com/v1}"
+    gemini-api-key: "${GEMINI_API_KEY:}"
+    gemini-model: "${GEMINI_MODEL:}"
+    gemini-base-url: "${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}"
+    connect-seconds: "${AI_CONNECT_SEC:20}"
+    timeout-seconds: "${AI_TIMEOUT_SEC:150}"
+    max-tokens: "${AI_MAX_TOKENS:16000}"
+    gemini-temperature: "${GEMINI_TEMPERATURE:0.1}"
+  upload-stream:
+    key: "${QUEUE_KEY:studywell:upload-analysis}"
+    group: "${QUEUE_GROUP:upload-analyzers}"
+    dlq-key: "${FAILED_QUEUE_KEY:studywell:upload-analysis:dlq}"
+    concurrency: "${QUEUE_WORKERS:4}"
+    max-retries: "${QUEUE_RETRIES:3}"
+    retry-delay-ms: "${QUEUE_RETRY_DELAY_MS:5000}"
+    claim-idle-seconds: "${QUEUE_RECLAIM_IDLE_SEC:180}"
+    max-length: "${QUEUE_MAX_JOBS:10000}"
+    dlq-max-length: "${FAILED_QUEUE_MAX_JOBS:1000}"
+    poll-ms: "${QUEUE_POLL_MS:200}"
+    recovery-seconds: "${QUEUE_SCAN_SEC:30}"
+    shutdown-seconds: "${WORKER_STOP_WAIT_SEC:30}"
+    claim-batch: "${QUEUE_RECLAIM_BATCH:50}"
+
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:false}
+    version: OPENAPI_3_0
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:false}
+    path: /api-docs
+  packages-to-scan: studywell
+  paths-to-match: /api/**
+  override-with-generic-response: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

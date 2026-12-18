@@ -8,6 +8,9 @@ process/
 node_modules/
 frontend/dist/
 backend/dist/
+backend/target/
 AGENTS.md
 instruction-version.json
 init.sh
+backend/.gradle/
+backend/build/
