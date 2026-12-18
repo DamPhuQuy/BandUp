@@ -50,6 +50,16 @@ The API reports the effective file limit to React. Set `MAX_REQUEST_MB` above `M
 
 The model output is a human-review preview. Schema validation does not establish that every question, answer, or source reference is correct. Review it against the original file before confirming.
 
+## Importing a passage and building a practice exam
+
+Upload a single passage or a full document. In the preview, use **Chỉ chọn phần này** for one passage or check the parts and question groups you want, optionally rename a part (for example, “Reading Passage 2”), then confirm and review the saved questions. Selection applies to the extracted questions. The AI provider still receives the uploaded document and the private original remains intact. Confirming discards the preview. To import a skipped part later, upload the source again.
+
+Under **Luyện tập → Cách luyện**, choose **Một phần**, the whole reviewed document, a question type, or **Đề ghép**. A composed exam references up to 300 distinct parts and 2,000 questions in the order you choose. Deleting a composed exam preserves its sources and sessions. Deleting a source removes practice sessions containing its questions and makes linked exams unavailable.
+
+- `POST /api/uploads/{id}/confirm` accepts `{"confirmed":true,"parts":[{"index":1,"title":"Reading Passage 2","group_indices":[0,1]}]}`. Indices refer to the zero-based preview arrays. Omit `group_indices` for every group in the part, or omit `parts` for full import.
+- `GET /api/exams` lists available parts from completed uploads and saved exams for the current account. Use `POST /api/exams` with `{"title":"Reading","stimulus_ids":["…","…"]}` to save an order, or `DELETE /api/exams/{id}` to remove it.
+- `POST /api/practice/start` accepts one of `{"stimulus_id":"…"}`, `{"exam_id":"…"}`, `{"upload_id":"…","scope":"all"}`, or the existing upload, skill and task type filter.
+
 ## Backend structure and checks
 
 The backend follows the [GDSC Spring Boot module layout](https://github.com/dscdut/java-spring-boilerplate/tree/3e1eebd). The Gradle wrapper runs with Java 25. Tests require Docker for temporary PostgreSQL and Redis containers. From the repository root, run:
@@ -65,7 +75,7 @@ Production code lives in `backend/src/main/java/studywell`.
 
 - `bootstrap` wires Spring Security and translates application errors to the existing HTTP contract. `shared` contains common configuration, headers and exception types.
 - `iam` handles accounts, JWTs and refresh rotation. Spring Data JPA maps users and refresh tokens to the existing tables. MapStruct maps accounts to public user records.
-- `uploads` owns file storage, provider calls, Redis Streams analysis, preview confirmation and review. `practice` owns sessions, grading and history. Both use Spring Data JPA and Hibernate projections. Pessimistic locks serialize upload review, analysis claims and answer submissions.
+- `uploads` owns file storage, provider calls, Redis Streams analysis, preview confirmation and review. `exams` stores ordered references to reviewed parts. `practice` owns sessions, grading and history. These modules use JPA and Hibernate projections. Pessimistic locks serialize upload review, analysis claims and answer submissions.
 - `platform/infrastructure/web` exposes the existing health and upload configuration endpoints.
 - In each business module, controllers call application use cases. Services use domain rules and ports. Infrastructure adapters implement the ports. Keep queries and HTTP handling in infrastructure. JPA annotations on domain entities describe the existing tables.
 
