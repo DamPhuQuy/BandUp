@@ -48,6 +48,7 @@ public class SecurityConfiguration {
             "/api/auth/me",
             "/api/auth/logout",
             "/api/history",
+            "/api/exams/**",
             "/api/uploads/**",
             "/api/items/",
             "/api/items/*/**",

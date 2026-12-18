@@ -54,8 +54,9 @@ class ArchitectureTest {
     }
 
     @Test
-    void uploadsAndPracticeUseJpaInsteadOfJdbc() {
-        noClasses().that().resideInAnyPackage("studywell.uploads..", "studywell.practice..")
+    void examModulesUseJpaInsteadOfJdbc() {
+        noClasses().that()
+            .resideInAnyPackage("studywell.uploads..", "studywell.practice..", "studywell.exams..")
             .should().dependOnClassesThat().resideInAnyPackage(
                 "org.springframework.jdbc..",
                 "java.sql..",
