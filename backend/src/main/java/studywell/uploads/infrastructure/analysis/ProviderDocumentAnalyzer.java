@@ -15,21 +15,9 @@ import java.util.Base64;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
-import com.openai.client.OpenAIClient;
-import com.openai.client.okhttp.OpenAIOkHttpClient;
-import com.openai.core.JsonValue;
-import com.openai.core.Timeout;
-import com.openai.models.responses.ResponseCreateParams;
-import com.openai.models.responses.ResponseFormatTextJsonSchemaConfig;
-import com.openai.models.responses.ResponseInputFile;
-import com.openai.models.responses.ResponseInputImage;
-import com.openai.models.responses.ResponseInputItem;
-import com.openai.models.responses.ResponseOutputItem;
-import com.openai.models.responses.ResponseTextConfig;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
@@ -73,7 +61,6 @@ public class ProviderDocumentAnalyzer implements DocumentAnalyzer, DisposableBea
     private final String geminiModel;
     private final String geminiBaseUrl;
     private final Map<String, Object> schema;
-    private final OpenAIClient openAiClient;
     private final HttpClient http;
     private final Duration timeout;
     private final int outputTokens;
@@ -120,15 +107,6 @@ public class ProviderDocumentAnalyzer implements DocumentAnalyzer, DisposableBea
         this.geminiKey = geminiKey.trim();
         this.geminiModel = geminiModel.trim();
         this.geminiBaseUrl = geminiBaseUrl.replaceAll("/$", "");
-        this.openAiClient =
-            !this.openAiKey.isBlank() && !this.openAiModel.isBlank()
-                ? OpenAIOkHttpClient.builder()
-                    .apiKey(this.openAiKey)
-                    .baseUrl(this.openAiBaseUrl)
-                    .timeout(Timeout.builder().connect(connectTimeout).request(timeout).build())
-                    .maxRetries(0)
-                    .build()
-                : null;
         Map<String, Object> source = json.readValue(
             new ClassPathResource("uploads/exam-extraction-schema.json").getInputStream(),
             new TypeReference<>() {
@@ -178,69 +156,68 @@ public class ProviderDocumentAnalyzer implements DocumentAnalyzer, DisposableBea
 
     private Map<String, Object> callOpenAi(byte[] bytes, String filename, String mediaType) {
         String data = "data:" + mediaType + ";base64," + Base64.getEncoder().encodeToString(bytes);
-        ResponseInputItem.Message.Builder user = ResponseInputItem.Message.builder()
-            .role(ResponseInputItem.Message.Role.USER)
-            .addInputTextContent(USER);
+        Map<String, String> document;
         if (mediaType.startsWith("image/")) {
-            user.addContent(
-                ResponseInputImage.builder()
-                    .imageUrl(data)
-                    .detail(ResponseInputImage.Detail.HIGH)
-                    .build()
-            );
+            document = Map.of("type", "input_image", "image_url", data, "detail", "high");
         } else {
-            ResponseInputFile.Builder file = ResponseInputFile.builder()
-                .fileData(data)
-                .filename(filename);
+            document = new HashMap<>(
+                Map.of("type", "input_file", "filename", filename, "file_data", data)
+            );
             if ("application/pdf".equals(mediaType))
-                file.detail(ResponseInputFile.Detail.HIGH);
-            user.addContent(file.build());
+                document.put("detail", "high");
         }
-        ResponseInputItem.Message developer = ResponseInputItem.Message.builder()
-            .role(ResponseInputItem.Message.Role.DEVELOPER)
-            .addInputTextContent(SYSTEM)
-            .build();
-        ResponseFormatTextJsonSchemaConfig format = ResponseFormatTextJsonSchemaConfig.builder()
-            .name("exam_extraction")
-            .strict(true)
-            .schema(
-                ResponseFormatTextJsonSchemaConfig.Schema.builder()
-                    .putAdditionalProperty("type", JsonValue.from("object"))
-                    .putAdditionalProperty("properties", JsonValue.from(schema.get("properties")))
-                    .putAdditionalProperty("required", JsonValue.from(schema.get("required")))
-                    .putAdditionalProperty("additionalProperties", JsonValue.from(false))
-                    .build()
+        var format = Map.of(
+            "type",
+            "json_schema",
+            "name",
+            "exam_extraction",
+            "strict",
+            true,
+            "schema",
+            schema
+        );
+        var input = List.of(
+            Map.of("role", "developer", "content", SYSTEM),
+            Map.of(
+                "role",
+                "user",
+                "content",
+                List.of(Map.of("type", "input_text", "text", USER), document)
             )
+        );
+        var body = Map.of(
+            "model",
+            openAiModel,
+            "store",
+            false,
+            "max_output_tokens",
+            outputTokens,
+            "input",
+            input,
+            "text",
+            Map.of("format", format)
+        );
+        var request = HttpRequest.newBuilder(URI.create(openAiBaseUrl + "/responses"))
+            .timeout(timeout)
+            .header("Content-Type", "application/json")
+            .header("Authorization", "Bearer " + openAiKey)
+            .POST(HttpRequest.BodyPublishers.ofByteArray(write(body)))
             .build();
-        ResponseCreateParams params = ResponseCreateParams.builder()
-            .model(openAiModel)
-            .store(false)
-            .maxOutputTokens(outputTokens)
-            .input(
-                ResponseCreateParams.Input.ofResponse(
-                    List.of(
-                        ResponseInputItem.ofMessage(developer),
-                        ResponseInputItem.ofMessage(user.build())
-                    )
-                )
-            )
-            .text(ResponseTextConfig.builder().format(format).build())
-            .build();
-        var response = openAiClient.responses().create(params);
-        if (response.status().isPresent() &&
-            "incomplete".equalsIgnoreCase(response.status().get().toString())) {
+        var response = post(request);
+        if ("incomplete".equals(response.get("status")))
             throw failure("incomplete_response");
-        }
         StringBuilder output = new StringBuilder();
-        for (ResponseOutputItem item : response.output()) {
-            Optional<?> maybeMessage = item.message();
-            if (maybeMessage.isEmpty())
+        for (Object item : list(response.get("output"))) {
+            var message = map(item);
+            if (!"message".equals(message.get("type")))
                 continue;
-            var message = (com.openai.models.responses.ResponseOutputMessage) maybeMessage.get();
-            for (var content : message.content()) {
-                if (content.refusal().isPresent())
+            for (Object value : list(message.get("content"))) {
+                var content = map(value);
+                if ("refusal".equals(content.get("type")))
                     throw failure("refusal");
-                content.outputText().ifPresent(text -> output.append(text.text()));
+                if ("output_text".equals(content.get("type"))
+                    && content.get("text") instanceof String text)
+                    output.append(text);
             }
         }
         return parseExtraction(output.toString());
@@ -290,7 +267,7 @@ public class ProviderDocumentAnalyzer implements DocumentAnalyzer, DisposableBea
             .header("x-goog-api-key", geminiKey)
             .POST(HttpRequest.BodyPublishers.ofByteArray(write(body)))
             .build();
-        Map<String, Object> response = post(request, "gemini");
+        Map<String, Object> response = post(request);
         List<?> candidates = list(response.get("candidates"));
         if (candidates.isEmpty())
             throw failure("empty_response");
@@ -309,7 +286,7 @@ public class ProviderDocumentAnalyzer implements DocumentAnalyzer, DisposableBea
         return parseExtraction(output.toString());
     }
 
-    private Map<String, Object> post(HttpRequest request, String provider) {
+    private Map<String, Object> post(HttpRequest request) {
         try {
             HttpResponse<byte[]> response = http.send(
                 request,
@@ -459,7 +436,6 @@ public class ProviderDocumentAnalyzer implements DocumentAnalyzer, DisposableBea
 
     @Override
     public void destroy() {
-        if (openAiClient != null)
-            openAiClient.close();
+        http.close();
     }
 }

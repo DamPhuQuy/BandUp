@@ -44,7 +44,6 @@ dependencies {
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
     implementation("com.auth0:java-jwt:4.6.2")
     implementation("org.bouncycastle:bcprov-jdk18on:1.81")
-    implementation("com.openai:openai-java:4.114.0")
     runtimeOnly("org.postgresql:postgresql")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")

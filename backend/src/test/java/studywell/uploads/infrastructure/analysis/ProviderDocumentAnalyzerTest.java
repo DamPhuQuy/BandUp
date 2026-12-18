@@ -19,9 +19,11 @@ class ProviderDocumentAnalyzerTest {
     void usesPrivateStrictResponsesRequestAndDisablesRetries() throws Exception {
         AtomicInteger requests = new AtomicInteger();
         AtomicReferenceBody body = new AtomicReferenceBody();
+        AtomicReferenceBody authorization = new AtomicReferenceBody();
         HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/v1/responses", exchange -> {
             requests.incrementAndGet();
+            authorization.value = exchange.getRequestHeaders().getFirst("Authorization");
             body.value =
                 new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
             exchange.sendResponseHeaders(500, 0);
@@ -48,6 +50,7 @@ class ProviderDocumentAnalyzerTest {
                 () -> analyzer.analyze(new byte[]{1, 2, 3}, "scan.png", "image/png")
             );
             assertEquals(1, requests.get());
+            assertEquals("Bearer test-key", authorization.value);
             var json = new ObjectMapper();
             var request = json.readTree(body.value);
             assertEquals(false, request.get("store").asBoolean());
@@ -65,6 +68,33 @@ class ProviderDocumentAnalyzerTest {
             String serialized = body.value;
             assertTrue(serialized.contains("data:image/png;base64,AQID"));
             assertTrue(serialized.contains("exam_extraction"));
+            assertEquals("input_image", request.at("/input/1/content/1/type").asString());
+            assertEquals("high", request.at("/input/1/content/1/detail").asString());
+
+            server.removeContext("/v1/responses");
+            server.createContext("/v1/responses", exchange -> {
+                body.value = new String(
+                    exchange.getRequestBody().readAllBytes(),
+                    StandardCharsets.UTF_8
+                );
+                byte[] result = """
+                    {"status":"completed","output":[{"type":"message",
+                    "content":[{"type":"refusal","refusal":"declined"}]}]}
+                    """.getBytes(StandardCharsets.UTF_8);
+                exchange.sendResponseHeaders(200, result.length);
+                exchange.getResponseBody().write(result);
+                exchange.close();
+            });
+            var error = assertThrows(
+                UploadAnalysisQueue.UploadAnalysisException.class,
+                () -> analyzer.analyze(new byte[]{1, 2, 3}, "paper.pdf", "application/pdf")
+            );
+            assertTrue(error.code().contains("openai:refusal"));
+            var file = json.readTree(body.value).at("/input/1/content/1");
+            assertEquals("input_file", file.get("type").asString());
+            assertEquals("paper.pdf", file.get("filename").asString());
+            assertEquals("data:application/pdf;base64,AQID", file.get("file_data").asString());
+            assertEquals("high", file.get("detail").asString());
         } finally {
             server.stop(0);
         }
