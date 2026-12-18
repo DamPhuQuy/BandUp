@@ -8,7 +8,7 @@ BandUp là tên repository. Ứng dụng dùng tên Studywell trên giao diện 
 
 | Cần tìm hiểu | Bản vẽ SVG | Điểm bắt đầu trong mã nguồn |
 |---|---|---|
-| Tiến trình, mạng, volume | [SW-01](diagrams/01-deployment.svg) | [Compose](../config/compose.yaml), [Nginx](../frontend/nginx.conf) |
+| Tiến trình, mạng, volume | [SW-01](diagrams/01-deployment.svg) | [Compose](../docker-compose.yml), [Nginx](../frontend/nginx.conf) |
 | Bảng và khóa ngoại | [SW-02](diagrams/02-data-model.svg) | [DDL PostgreSQL](../backend/src/main/resources/db/changelog/migrations/0001-initial.sql) |
 | Tải tài liệu và nhận job | [SW-03](diagrams/03-upload-sequence.svg) | [UploadAnalysisProcessor](../backend/src/main/java/studywell/uploads/application/service/UploadAnalysisProcessor.java) |
 | Duyệt, thử lại và hoàn tất | [SW-04](diagrams/04-upload-states.svg) | [Upload](../backend/src/main/java/studywell/uploads/domain/model/Upload.java) |
@@ -156,7 +156,7 @@ Bảng liệt kê 23 route do ứng dụng khai báo. Cột **Quyền** dùng `J
 
 ## 8. Vận hành và kiểm chứng
 
-[config/defaults.env](../config/defaults.env) chứa giá trị dùng chung. [application.yaml](../backend/src/main/resources/application.yaml) chứa các tham số nội bộ. Khi chạy bằng Compose, kiểm tra biến có trong `web.environment` trước khi kỳ vọng việc sửa `.env` tác động đến container. Giữ khóa JWT, mật khẩu và khóa nhà cung cấp ngoài Git.
+Đặt biến môi trường trong `.env` ở thư mục gốc theo [mẫu](../.env.example). [docker-compose.yml](../docker-compose.yml) khai báo giá trị mặc định cho Docker. Khi chạy trực tiếp, Spring Boot và Vite dùng [application.yaml](../backend/src/main/resources/application.yaml) và [vite.config.ts](../vite.config.ts). Khi chạy bằng Compose, kiểm tra biến có trong `web.environment` trước khi kỳ vọng việc sửa `.env` tác động đến container. Giữ khóa JWT, mật khẩu và khóa nhà cung cấp ngoài Git.
 
 | Triệu chứng | Kiểm tra theo thứ tự |
 |---|---|

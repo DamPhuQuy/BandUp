@@ -17,7 +17,7 @@
 <text x="55" y="166" fill="#536b80" font-family="Noto Sans, Arial, sans-serif" font-weight="400" font-size="20" text-anchor="start">Trình duyệt chỉ kết nối tới Nginx. Spring Boot xử lý HTTP và chạy các luồng phân tích nền trong service web.</text>
 <rect x="44" y="195" width="1352" height="747" rx="0" fill="url(#grid)" stroke="#dce7f0" stroke-width="1"/>
 <polyline points="22,950 1418,950" stroke="#102d49" fill="none" stroke-width="1.5" stroke-linejoin="round"/>
-<text x="53" y="980" fill="#536b80" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">config/compose.yaml   ·   frontend/nginx.conf   ·   application.yaml</text>
+<text x="53" y="980" fill="#536b80" font-family="DejaVu Sans Mono, monospace" font-weight="400" font-size="16" text-anchor="start">docker-compose.yml   ·   frontend/nginx.conf   ·   application.yaml</text>
 <text x="1384" y="980" fill="#102d49" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="16" text-anchor="end">main  /  dedcd16     •     18.12.2026</text>
 <rect x="385" y="223" width="698" height="670" rx="12" fill="#f6faff" stroke="#bbcedb" stroke-width="1.5"/>
 <text x="410" y="259" fill="#536b80" font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="start">MẠNG NỘI BỘ COMPOSE</text>

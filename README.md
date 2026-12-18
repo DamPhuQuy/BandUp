@@ -8,13 +8,13 @@ Studywell is a learning platform for user-uploaded exam documents. It stores ori
 
 Back up the database and original uploads before switching runtimes. The previous Node deployment used SQLite on the data volume. Docker Compose reuses that volume for files and creates a separate PostgreSQL volume. Liquibase can adopt a compatible PostgreSQL schema. It does not import accounts, questions or practice history from SQLite or D1. Migrate those records and verify file paths and ownership before switching traffic.
 
-Replace legacy `LP_*` settings with the names in `config/defaults.env` and `.env.example`. For example, use `APP_PORT` for the former `LP_PORT` and `MAX_UPLOAD_MB` for `LP_MAX_UPLOAD_MB`.
+Replace legacy `LP_*` settings with the names in [`.env.example`](.env.example). For example, use `APP_PORT` for the former `LP_PORT` and `MAX_UPLOAD_MB` for `LP_MAX_UPLOAD_MB`.
 
 ## Run with Docker (Spring Boot)
 
 Copy `.env.example` to `.env`. Set `DB_PASSWORD` and generate `JWT_SECRET` with `openssl rand -base64 48`. For an existing installation, keep the current database password and JWT secret. Add an OpenAI or Gemini API key to enable document analysis. The default model for either provider can be overridden in `.env`.
 
-Docker Compose, Spring and the Vite development server use the shared settings in `config/defaults.env`. Exported variables override `.env`, and `.env` overrides the shared defaults. Keep only secrets and overrides in `.env`. Compose forwards the variables listed under `web.environment` in `config/compose.yaml`. Add any other Spring overrides to that mapping before starting the containers.
+Use the root `.env` for secrets and overrides. Exported variables take precedence. [docker-compose.yml](docker-compose.yml) defines the services, their defaults and the variables passed to Spring Boot under `web.environment`. Local runs use the defaults in [application.yaml](backend/src/main/resources/application.yaml) and [vite.config.ts](vite.config.ts).
 
 ```bash
 docker compose config --quiet
@@ -22,6 +22,24 @@ docker compose up --build
 ```
 
 Open the address set by `APP_HOST` and `APP_PORT` (the example uses `http://127.0.0.1:8000`). Nginx serves React and proxies the API and health requests to Spring Boot. Compose uses its service names to connect the containers. PostgreSQL, Redis and uploaded files use separate named volumes.
+
+## Run the dev profile in Docker
+
+[docker-compose.dev.yml](docker-compose.dev.yml) reuses the database, Redis and backend services from [docker-compose.yml](docker-compose.yml). Set `DB_PASSWORD` and `JWT_SECRET` in `.env` as above, then run
+
+```bash
+docker compose -f docker-compose.dev.yml --profile dev up --build --watch
+```
+
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173) unless you changed `DEV_HOST` or `DEV_PORT`. Vite reloads frontend source changes and proxies `/api` and `/health` to Spring Boot. Compose Watch rebuilds the backend when `backend/src/main` or `backend/build.gradle.kts` changes. For a background run without backend file watching, replace `--watch` with `-d --wait`.
+
+The `bandup-dev` project sets `SPRING_PROFILES_ACTIVE=dev` and has separate PostgreSQL, Redis and upload volumes. It always connects to its own PostgreSQL service, even if `.env` sets `DB_URL`. Only Vite publishes a host port. AI uploads still use any provider keys configured in `.env`.
+
+Stop the dev stack and keep its data with the following command.
+
+```bash
+docker compose -f docker-compose.dev.yml --profile dev down
+```
 
 ## Run locally
 
@@ -69,7 +87,7 @@ The backend follows the [GDSC Spring Boot module layout](https://github.com/dscd
 npm run typecheck:frontend
 ```
 
-The JAR is written to `backend/build/libs/app.jar`. The build includes the shared `config/defaults.env`. Run `npm start` from the repository root so Spring can load local overrides. Run `./backend/gradlew -p backend spotlessApply` to format Java. Spotless checks the 100-character limit, and ArchUnit checks the dependency rules.
+The JAR is written to `backend/build/libs/app.jar`. Run `npm start` from the repository root so Spring can load local overrides. Run `./backend/gradlew -p backend spotlessApply` to format Java. Spotless checks the 100-character limit, and ArchUnit checks the dependency rules.
 
 Production code lives in `backend/src/main/java/studywell`.
 
