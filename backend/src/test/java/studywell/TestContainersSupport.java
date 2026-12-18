@@ -65,10 +65,14 @@ public final class TestContainersSupport {
     }
 
     public static void migrate(DataSource dataSource) throws Exception {
+        migrate(dataSource, "classpath:db/changelog/db.changelog-master.yaml");
+    }
+
+    static void migrate(DataSource dataSource, String changeLog) throws Exception {
         SpringLiquibase liquibase = new SpringLiquibase();
         liquibase.setResourceLoader(new DefaultResourceLoader());
         liquibase.setDataSource(dataSource);
-        liquibase.setChangeLog("classpath:db/changelog/db.changelog-master.yaml");
+        liquibase.setChangeLog(changeLog);
         liquibase.afterPropertiesSet();
     }
 }

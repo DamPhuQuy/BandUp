@@ -32,7 +32,7 @@ public class DatabaseMigrationTest {
 
         assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM users", Integer.class));
         assertEquals(
-            1,
+            2,
             jdbc.queryForObject(
                 "SELECT COUNT(*) FROM DATABASECHANGELOG",
                 Integer.class
@@ -77,7 +77,7 @@ public class DatabaseMigrationTest {
             )
         );
         assertEquals(
-            1,
+            2,
             jdbc.queryForObject(
                 "SELECT COUNT(*) FROM DATABASECHANGELOG",
                 Integer.class
@@ -109,7 +109,10 @@ public class DatabaseMigrationTest {
         JdbcTemplate jdbc = new JdbcTemplate(source);
         assertEquals(
             "MARK_RAN",
-            jdbc.queryForObject("SELECT exectype FROM DATABASECHANGELOG", String.class)
+            jdbc.queryForObject(
+                "SELECT exectype FROM DATABASECHANGELOG WHERE id='0001-initial'",
+                String.class
+            )
         );
         jdbc.execute("ALTER TABLE uploads DROP COLUMN analysis_attempt_id");
 
@@ -126,7 +129,8 @@ public class DatabaseMigrationTest {
     }
 
     private void createLegacyDatabase(DataSource dataSource) throws Exception {
-        TestContainersSupport.migrate(dataSource);
+        TestContainersSupport
+            .migrate(dataSource, "classpath:db/changelog/migrations/0001-initial.sql");
         try (var connection = dataSource.getConnection();
             Statement statement = connection.createStatement()) {
             statement.execute("DROP TABLE DATABASECHANGELOG");

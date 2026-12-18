@@ -48,3 +48,5 @@ databaseChangeLog:
             FROM required LEFT JOIN existing USING (table_name)
   - include:
       file: db/changelog/migrations/0001-initial.sql
+  - include:
+      file: db/changelog/migrations/0002-exams.sql
