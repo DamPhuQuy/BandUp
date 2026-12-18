@@ -7,45 +7,28 @@ import {
   useMemo,
   useState,
 } from 'react';
-import { api, clearAuthTokens, setAuthTokens } from '../api/client';
+import { api, clearAuthTokens } from '../api/client';
 
 export interface CurrentUser {
   id: string;
   email: string;
   display_name: string;
 }
+
 interface AuthState {
   user: CurrentUser | null;
-  csrfToken: string;
   loading: boolean;
-  setSession: (
-    value: {
-      user: CurrentUser;
-      csrfToken: string;
-      accessToken?: string;
-    } | null,
-  ) => void;
+  setSession: (user: CurrentUser | null) => void;
 }
+
 const AuthContext = createContext<AuthState | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<CurrentUser | null>(null);
-  const [csrfToken, setCsrf] = useState('');
   const [loading, setLoading] = useState(true);
-  const setSession = useCallback((
-    value: {
-      user: CurrentUser;
-      csrfToken: string;
-      accessToken?: string;
-    } | null,
-  ) => {
-    setUser(value?.user ?? null);
-    setCsrf(value?.csrfToken ?? '');
-    if (!value) {
-      clearAuthTokens();
-    } else if (value.accessToken) {
-      setAuthTokens(value.accessToken, value.csrfToken);
-    }
+  const setSession = useCallback((current: CurrentUser | null) => {
+    setUser(current);
+    if (!current) clearAuthTokens();
   }, []);
 
   useEffect(() => {
@@ -53,9 +36,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const handleExpired = () => setSession(null);
     window.addEventListener('studywell:auth-expired', handleExpired);
 
-    api<{ user: CurrentUser; csrfToken: string }>('/api/auth/me')
+    api<{ user: CurrentUser }>('/api/auth/me')
       .then((current) => {
-        if (alive) setSession(current);
+        if (alive) setSession(current.user);
       })
       .catch(() => {
         if (alive) setSession(null);
@@ -69,9 +52,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [setSession]);
 
-  const value = useMemo(() => ({ user, csrfToken, loading, setSession }), [
+  const value = useMemo(() => ({ user, loading, setSession }), [
     user,
-    csrfToken,
     loading,
     setSession,
   ]);

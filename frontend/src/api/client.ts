@@ -1,4 +1,4 @@
-export interface ApiErrorShape {
+interface ApiErrorShape {
   error?: string;
   code?: string;
 }
@@ -8,7 +8,7 @@ interface AuthTokenResponse {
   csrfToken?: string;
 }
 
-export class ApiError extends Error {
+class ApiError extends Error {
   constructor(
     message: string,
     readonly status: number,
@@ -23,7 +23,7 @@ let accessToken = '';
 let csrfToken = '';
 let refreshRequest: Promise<void> | null = null;
 
-export function setAuthTokens(
+function setAuthTokens(
   nextAccessToken: string,
   nextCsrfToken: string,
 ): void {

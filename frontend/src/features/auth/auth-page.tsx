@@ -1,13 +1,13 @@
 import { type FormEvent, useState } from 'react';
 import { Link, Redirect, useLocation } from 'wouter';
 import { api, messageOf } from '../../api/client';
-import { useAuth } from '../../app/auth-context';
+import { type CurrentUser, useAuth } from '../../app/auth-context';
 import { ErrorAlert, Layout } from '../../components/layout';
 import { AuthAside } from './components/auth-aside';
 
 export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
-  const registering: boolean = mode === 'register';
-  const title: string = registering ? 'Tạo tài khoản' : 'Đăng nhập';
+  const registering = mode === 'register';
+  const title = registering ? 'Tạo tài khoản' : 'Đăng nhập';
   const { user, setSession } = useAuth();
   const [, navigate] = useLocation();
   const [error, setError] = useState('');
@@ -21,11 +21,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
     setBusy(true);
     const form = new FormData(event.currentTarget);
     try {
-      const result = await api<{
-        user: NonNullable<typeof user>;
-        accessToken: string;
-        csrfToken: string;
-      }>(`/api/auth/${mode}`, {
+      const result = await api<{ user: CurrentUser }>(`/api/auth/${mode}`, {
         method: 'POST',
         body: JSON.stringify({
           email: form.get('email'),
@@ -33,7 +29,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           displayName: form.get('display_name'),
         }),
       });
-      setSession(result);
+      setSession(result.user);
       navigate('/');
     } catch (reason) {
       setError(messageOf(reason));
