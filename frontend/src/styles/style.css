@@ -1490,6 +1490,7 @@ input:focus, select:focus, textarea:focus {
 
 .privacy-consent {
   display: flex;
+  flex-direction: row;
   align-items: flex-start;
   gap: 10px;
   color: var(--ink-500);
@@ -1701,4 +1702,32 @@ input:focus, select:focus, textarea:focus {
   .preview-actions .button {
     width: 100%;
   }
+}
+
+.part-fields, .part-check {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.part-fields {
+  margin: 12px 0;
+  gap: 20px;
+}
+
+.part-fields label:last-child {
+  flex: 1 1 220px;
+}
+
+.part-check {
+  flex-wrap: nowrap;
+  cursor: pointer;
+}
+
+.part-check input {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
 }

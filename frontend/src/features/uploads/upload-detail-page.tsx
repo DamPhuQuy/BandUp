@@ -98,7 +98,7 @@ export function UploadDetailPage({ id }: { id: string }) {
       {error ? <ErrorAlert>{error}</ErrorAlert> : null}
 
       {detail.mode === 'preview' && detail.preview ? (
-        <PreviewView detail={detail} preview={detail.preview} onAction={action} />
+        <PreviewView key={upload.id} detail={detail} preview={detail.preview} onAction={action} />
       ) : null}
 
       {detail.mode === 'preview_recovery' ? (

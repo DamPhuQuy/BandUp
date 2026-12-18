@@ -8,7 +8,7 @@
     "npm": ">=10"
   },
   "scripts": {
-    "test": "./backend/gradlew -p backend check && npm run typecheck:frontend",
+    "test": "./backend/gradlew -p backend check && npm run typecheck:frontend && node --test frontend/tests/*.test.mjs",
     "dev:frontend": "vite",
     "dev:backend": "./backend/gradlew -p backend bootRun",
     "build:backend": "./backend/gradlew -p backend check bootJar",
