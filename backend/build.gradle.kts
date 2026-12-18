@@ -14,6 +14,7 @@ java {
 
 spotless {
     java {
+        target("src/main/java/**/*.java", "src/test/java/**/*.java")
         importOrder("java", "javax", "jakarta", "", "studywell", "#")
         eclipse("4.42").configFile("gradle/eclipse-formatter.xml")
         forbidRegex(
