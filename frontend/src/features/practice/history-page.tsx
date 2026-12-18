@@ -34,7 +34,8 @@ export function HistoryPage() {
               <div>
                 <strong>{row.exam_title}</strong>
                 <small>
-                  {SKILL_NAMES[row.skill] ?? 'Skill'} · {ITEM_TYPES[row.task_type] ?? 'Dạng bài'} ·{' '}
+                  {row.task_type === 'all' ? 'Tất cả dạng câu hỏi' :
+                    `${SKILL_NAMES[row.skill] ?? 'Skill'} · ${ITEM_TYPES[row.task_type] ?? 'Dạng bài'}`} ·{' '}
                   {row.created_at.slice(0, 16)}
                 </small>
               </div>

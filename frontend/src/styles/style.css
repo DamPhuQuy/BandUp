@@ -1704,7 +1704,7 @@ input:focus, select:focus, textarea:focus {
   }
 }
 
-.part-fields, .part-check {
+.part-fields, .part-controls, .part-check {
   display: flex;
   flex-flow: row wrap;
   align-items: center;
@@ -1730,4 +1730,28 @@ input:focus, select:focus, textarea:focus {
   height: 16px;
   flex-shrink: 0;
   accent-color: var(--accent);
+}
+
+.exam-builder {
+  min-width: 0;
+  padding: 12px 0 0;
+  margin-inline: 0;
+  border: 0;
+  font-size: 13px;
+}
+
+.exam-parts {
+  margin: 0;
+  padding-left: 24px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.exam-parts li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.part-controls {
+  margin-top: 8px;
 }

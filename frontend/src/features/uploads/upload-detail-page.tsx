@@ -137,7 +137,7 @@ export function UploadDetailPage({ id }: { id: string }) {
             <SourceDownloadButton upload={upload} />
             <ConfirmButton
               className="button button-danger"
-              message="Xoá đề này và toàn bộ nội dung đã phân tích?"
+              message="Xoá đề này, nội dung đã phân tích và mọi phiên luyện có dùng đề này? Các đề ghép liên quan sẽ không còn dùng được."
               onConfirm={() => action(`/api/uploads/${id}`, 'DELETE')}
             >
               Xoá đề

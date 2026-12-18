@@ -90,8 +90,8 @@ export function PracticeSessionPage({ id }: { id: string }) {
       <section className="practice-progress">
         <div>
           <div className="eyebrow">
-            {SKILL_NAMES[session.skill] ?? 'Skill'} ·{' '}
-            {ITEM_TYPES[session.task_type] ?? 'Dạng bài'}
+            {session.task_type === 'all' ? 'Tất cả dạng câu hỏi' :
+              `${SKILL_NAMES[session.skill] ?? 'Skill'} · ${ITEM_TYPES[session.task_type] ?? 'Dạng bài'}`}
           </div>
           <h1>{session.exam_title}</h1>
         </div>

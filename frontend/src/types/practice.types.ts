@@ -54,3 +54,19 @@ export interface HistoryRow {
   scored: number | null;
 }
 
+export interface ExamPart {
+  id: string;
+  upload_id: string;
+  upload_title: string;
+  title: string;
+  position: number;
+  item_count: number;
+  skill: string;
+}
+
+export interface ComposedExam {
+  id: string;
+  title: string;
+  parts: ExamPart[];
+  ready: boolean;
+}
