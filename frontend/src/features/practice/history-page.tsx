@@ -19,7 +19,6 @@ export function HistoryPage() {
     <>
       <section className="section-heading">
         <div>
-          <div className="eyebrow">YOUR PROGRESS</div>
           <h1>Practice history</h1>
           <p>Your answers are saved for each practice session.</p>
         </div>

@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'wouter';
 import { api, messageOf } from '../../api/client';
 import { useAuth } from '../../app/auth-context';
-import { ErrorAlert } from '../../components/layout';
+import { Arrow, ErrorAlert } from '../../components/layout';
 import type { UploadSummary } from '../../types/upload.types';
 import { StatsGrid } from './components/stats-grid';
 import { UploadPanel } from './components/upload-panel';
@@ -60,12 +60,11 @@ export function DashboardPage() {
     <>
       <section className="welcome">
         <div>
-          <div className="eyebrow">YOUR STUDY SPACE</div>
           <h1>Hello, {user?.display_name ?? 'there'}</h1>
           <p>Choose a document or focus on one skill in a short practice session.</p>
         </div>
         <Link className="button button-ghost" href="/practice">
-          Go to practice <span>→</span>
+          Go to practice <Arrow />
         </Link>
       </section>
 

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-480 0 960 224" fill="none">
+  <defs>
+    <path id="wave" d="M-40 0a40 40 0 0 1 80 0M-33 0a33 33 0 0 1 66 0M-26 0a26 26 0 0 1 52 0M-19 0a19 19 0 0 1 38 0M-12 0a12 12 0 0 1 24 0M-5 0a5 5 0 0 1 10 0"/>
+    <g id="row">
+      <use href="#wave"/>
+      <use href="#wave" x="80"/>
+      <use href="#wave" x="160"/>
+      <use href="#wave" x="240"/>
+      <use href="#wave" x="320"/>
+      <use href="#wave" x="400"/>
+      <use href="#wave" x="480"/>
+    </g>
+  </defs>
+  <circle cx="340" cy="80" r="58" fill="#f5f3e8"/>
+  <path stroke="#799acc" stroke-linecap="round" d="M105 56h96m-37 7h98m-188 38h143m-55 7h102m142-55h66m-84 6h53"/>
+  <path stroke="#172b50" stroke-width="3" d="M267 78h66m-30 7h-58m105 19h60m-42 6h76"/>
+  <g id="sea" fill="#172b50" stroke="#5376ab" stroke-width="1.2">
+    <use href="#wave" x="480" y="100"/>
+    <use href="#wave" x="440" y="120"/>
+    <use href="#wave" x="400" y="140"/>
+    <use href="#wave" x="480" y="140"/>
+    <use href="#wave" x="0" y="140"/>
+    <use href="#wave" x="40" y="160"/>
+    <use href="#wave" x="280" y="160"/>
+    <use href="#wave" x="360" y="160"/>
+    <use href="#wave" x="440" y="160"/>
+    <use href="#row" y="180"/>
+    <g fill="#132443" stroke="#426496">
+      <use href="#row" x="-40" y="200"/>
+      <use href="#row" y="220"/>
+    </g>
+    <g fill="#0f1e39" stroke="#34517a">
+      <use href="#row" x="-40" y="240"/>
+      <use href="#row" y="260"/>
+    </g>
+  </g>
+  <use href="#sea" transform="scale(-1 1)"/>
+</svg>

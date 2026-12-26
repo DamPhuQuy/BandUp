@@ -1,7 +1,6 @@
 export function AuthAside() {
   return (
     <div className="auth-aside">
-      <div className="eyebrow">PERSONAL PRACTICE</div>
       <h1>
         Your exams.<br />
         <em>Your pace.</em>

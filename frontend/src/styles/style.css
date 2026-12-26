@@ -8,20 +8,19 @@
   --font-serif: "Newsreader Variable", "Georgia", "Cambria", serif;
   --font-mono: "JetBrains Mono Variable", Menlo, Consolas, monospace;
 
-  /* Architectural Academic Palette */
-  --canvas: #f8f9fa;
+  --canvas: #f8f8f5;
   --surface: #ffffff;
   --surface-subtle: #f3f4f6;
   --surface-muted: #f9fafb;
 
-  --line: #e2e5eb;
-  --line-subtle: #edf0f5;
-  --line-dark: #cbd5e1;
+  --line: #dadddf;
+  --line-subtle: #e8ebed;
+  --line-dark: #afb9c6;
 
   --ink-900: #0f172a;
   --ink-700: #334155;
-  --ink-500: #64748b;
-  --ink-400: #94a3b8;
+  --ink-500: #52637a;
+  --ink-400: #606e80;
 
   /* Oxford Blue Academic Accent */
   --accent: #1e3a8a;
@@ -46,17 +45,11 @@
   --info-soft: #eef2ff;
   --info-border: #c7d2fe;
 
-  /* Elevations */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
-  --shadow-lg: 0 14px 28px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
-
-  /* Precise Radii */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
 
   font-family: var(--font-ui);
   color: var(--ink-900);
@@ -116,14 +109,12 @@ button, a {
   justify-content: space-between;
   gap: 24px;
   padding: 0 clamp(20px, 4.5vw, 64px);
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
   z-index: 50;
   white-space: nowrap;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
 .brand {
@@ -145,15 +136,17 @@ button, a {
 .brand-mark {
   width: 28px;
   height: 28px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   display: grid;
   place-items: center;
+  padding-top: 3px;
   color: #ffffff;
   background: var(--accent);
   font-family: var(--font-serif);
   font-size: 17px;
   font-weight: 700;
-  box-shadow: 0 2px 4px rgba(30, 58, 138, 0.25);
+  outline: 1px solid var(--accent-border);
+  outline-offset: -4px;
 }
 
 .brand-dot {
@@ -171,13 +164,17 @@ button, a {
 }
 
 .nav-links a {
-  padding: 6px 4px;
-  position: relative;
+  padding: 12px 4px;
   transition: color 0.15s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover, .nav-links a[aria-current] {
   color: var(--accent);
+}
+
+.nav-links a[aria-current] {
+  text-decoration: underline 2px;
+  text-underline-offset: 8px;
 }
 
 .profile {
@@ -222,7 +219,8 @@ button, a {
 }
 
 .text-button:hover {
-  color: var(--danger);
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 /* ==========================================================================
@@ -242,7 +240,7 @@ button, a {
   gap: 20px;
   padding: 18px clamp(20px, 4.5vw, 64px);
   color: var(--ink-400);
-  font-size: 11px;
+  font-size: 12px;
   border-top: 1px solid var(--line);
   background: #ffffff;
 }
@@ -258,7 +256,7 @@ h1, h2, h3, p {
 h1, h2, h3 {
   font-family: var(--font-serif);
   color: var(--ink-900);
-  letter-spacing: -0.4px;
+  letter-spacing: -0.02em;
   font-weight: 600;
 }
 
@@ -269,20 +267,9 @@ h1 {
 }
 
 h2 {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.3;
   margin: 4px 0 0;
-}
-
-.eyebrow {
-  display: inline-block;
-  color: var(--ink-500);
-  font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  margin-bottom: 8px;
 }
 
 .muted {
@@ -292,7 +279,7 @@ h2 {
 
 .fine-print {
   color: var(--ink-400);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
   margin: 12px 0 0;
 }
@@ -309,7 +296,7 @@ h2 {
    ========================================================================== */
 
 .button {
-  min-height: 40px;
+  min-height: 44px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   display: inline-flex;
@@ -318,7 +305,7 @@ h2 {
   gap: 8px;
   padding: 0 16px;
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.2px;
   cursor: pointer;
@@ -335,7 +322,6 @@ h2 {
   background: var(--accent);
   color: #ffffff;
   border-color: var(--accent);
-  box-shadow: 0 1px 3px rgba(30, 58, 138, 0.2);
 }
 
 .button-primary:hover:not(:disabled) {
@@ -345,9 +331,8 @@ h2 {
 
 .button-secondary, .button-ghost {
   background: #ffffff;
-  border-color: var(--line);
+  border-color: var(--line-dark);
   color: var(--ink-700);
-  box-shadow: var(--shadow-sm);
 }
 
 .button-secondary:hover:not(:disabled), .button-ghost:hover:not(:disabled) {
@@ -380,9 +365,7 @@ h2 {
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 28px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
 }
 
 .welcome h1 {
@@ -392,55 +375,51 @@ h2 {
 
 .welcome p, .section-heading p {
   color: var(--ink-500);
-  font-size: 13px;
+  font-size: 14px;
   margin-bottom: 0;
   line-height: 1.6;
 }
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 28px;
+  border-block: 1px solid var(--line-dark);
+  padding-block: 18px;
 }
 
 .stat-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 20px 22px;
-  position: relative;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s ease;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 16px;
+  align-content: center;
+  padding-inline: 24px;
 }
 
-.stat-card:hover {
-  border-color: var(--line-dark);
+.stat-card + .stat-card {
+  border-left: 1px solid var(--line);
 }
 
 .stat-label {
-  display: block;
-  color: var(--ink-500);
-  font-size: 10px;
-  letter-spacing: 0.8px;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .stat-card strong {
-  display: block;
-  font-family: var(--font-ui);
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  color: var(--ink-900);
-  margin: 6px 0 2px;
+  grid-area: 1 / 1 / 3;
+  align-self: center;
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 1;
+  padding-top: 5px;
+  font-weight: 500;
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
 .stat-foot {
   color: var(--ink-400);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .dashboard-grid {
@@ -455,13 +434,12 @@ h2 {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 24px;
-  box-shadow: var(--shadow-sm);
 }
 
 .panel-heading {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 16px;
   margin-bottom: 20px;
 }
@@ -473,8 +451,8 @@ h2 {
 }
 
 .dropzone {
-  min-height: 140px;
-  border: 1.5px dashed var(--line-dark);
+  min-height: 120px;
+  border: 1px dashed var(--ink-400);
   border-radius: var(--radius-md);
   background: var(--surface-muted);
   display: flex;
@@ -484,8 +462,12 @@ h2 {
   gap: 6px;
   cursor: pointer;
   text-align: center;
-  padding: 20px 16px;
+  padding: 16px;
   transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.dropzone svg {
+  color: var(--accent);
 }
 
 .dropzone:hover, .dropzone:focus-within {
@@ -508,7 +490,7 @@ h2 {
 
 .dropzone span:last-of-type {
   color: var(--ink-400);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .title-field, label {
@@ -527,8 +509,8 @@ input:not([type]),
 select,
 textarea {
   width: 100%;
-  min-height: 38px;
-  border: 1px solid var(--line);
+  min-height: 42px;
+  border: 1px solid var(--line-dark);
   border-radius: var(--radius-sm);
   padding: 8px 12px;
   outline: 0;
@@ -542,6 +524,15 @@ textarea {
 textarea {
   resize: vertical;
   line-height: 1.6;
+}
+
+select {
+  text-overflow: ellipsis;
+}
+
+::placeholder {
+  color: var(--ink-400);
+  opacity: 1;
 }
 
 input:focus, select:focus, textarea:focus {
@@ -559,11 +550,10 @@ input:focus, select:focus, textarea:focus {
   display: flex;
   gap: 12px;
   align-items: center;
-  min-height: 60px;
+  min-height: 68px;
   border-bottom: 1px solid var(--line-subtle);
   padding: 10px 4px;
   transition: background-color 0.15s ease;
-  border-radius: var(--radius-sm);
 }
 
 .upload-row:last-child {
@@ -612,7 +602,7 @@ input:focus, select:focus, textarea:focus {
 
 .upload-main small {
   color: var(--ink-400);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* ==========================================================================
@@ -655,20 +645,22 @@ input:focus, select:focus, textarea:focus {
   border-color: var(--danger-border);
 }
 
-.row-arrow {
+.upload-row svg {
   color: var(--ink-400);
-  font-size: 13px;
   transition: transform 0.15s ease, color 0.15s ease;
 }
 
-.upload-row:hover .row-arrow {
+.upload-row:hover svg {
   transform: translateX(2px);
   color: var(--accent);
 }
 
 .small-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--accent);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   transition: color 0.15s ease;
@@ -708,20 +700,12 @@ input:focus, select:focus, textarea:focus {
 }
 
 .notice-strip {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   margin-top: 20px;
-  border: 1px solid var(--line);
-  background: var(--surface);
   color: var(--ink-500);
-  border-radius: var(--radius-md);
-  padding: 12px 16px;
-  box-shadow: var(--shadow-sm);
 }
 
 .notice-strip p {
-  font-size: 11px;
+  font-size: 12px;
   margin: 0;
   line-height: 1.6;
 }
@@ -738,32 +722,25 @@ input:focus, select:focus, textarea:focus {
   grid-template-columns: 1fr 1fr;
   border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
   background: #ffffff;
-  border: 1px solid var(--line);
+  box-shadow: 0 8px 32px -8px rgb(15 23 42 / 12%);
 }
 
 .auth-aside {
-  padding: clamp(36px, 5vw, 64px);
+  padding: 52px 52px 216px;
   color: #ffffff;
-  background: #0f172a;
-  background-image: radial-gradient(circle at 100% 0%, rgba(30, 58, 138, 0.4), transparent 50%),
-                    radial-gradient(circle at 0% 100%, rgba(15, 23, 42, 0.9), transparent 60%);
+  background: #172b50 url('./moon-waves.svg') right bottom / auto 210px no-repeat;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.auth-aside .eyebrow {
-  color: var(--accent-border);
 }
 
 .auth-aside h1 {
   color: #ffffff;
-  margin: 12px 0 16px;
-  font-size: clamp(32px, 3.8vw, 44px);
-  line-height: 1.15;
+  margin: 0 0 20px;
+  font-size: 3.125rem;
+  font-weight: 500;
+  line-height: 1.08;
 }
 
 .auth-aside h1 em {
@@ -773,10 +750,12 @@ input:focus, select:focus, textarea:focus {
 }
 
 .auth-aside p {
-  color: #cbd5e1;
-  font-size: 13px;
+  color: #d7e3f4;
+  font-size: 14px;
   line-height: 1.7;
   max-width: 340px;
+  text-wrap: pretty;
+  margin-bottom: 0;
 }
 
 .auth-card {
@@ -785,28 +764,24 @@ input:focus, select:focus, textarea:focus {
 }
 
 .auth-card h2 {
-  font-size: 24px;
-  margin: 4px 0 20px;
+  font-size: 2rem;
+  margin: 0 0 24px;
 }
 
 .stack-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
 .stack-form label {
   color: var(--ink-700);
-  font-size: 12px;
-}
-
-.stack-form input {
-  min-height: 42px;
+  font-size: 13px;
 }
 
 .auth-switch {
   color: var(--ink-500);
-  font-size: 12px;
+  font-size: 13px;
   margin: 16px 0 0;
   text-align: center;
 }
@@ -962,7 +937,7 @@ input:focus, select:focus, textarea:focus {
   white-space: pre-wrap;
   color: var(--ink-700);
   font-family: var(--font-serif);
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.75;
   margin: 12px 0 0;
   padding-top: 12px;
@@ -1033,7 +1008,6 @@ input:focus, select:focus, textarea:focus {
   border-radius: var(--radius-lg);
   padding: 20px;
   margin: 14px 0;
-  box-shadow: var(--shadow-sm);
   transition: border-color 0.15s ease;
 }
 
@@ -1063,6 +1037,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .question-number {
+  display: inline-block;
   color: var(--accent);
   letter-spacing: 0.5px;
   font-size: 10px;
@@ -1118,10 +1093,6 @@ input:focus, select:focus, textarea:focus {
 
 .preview-stimulus > pre {
   max-height: 440px;
-  overflow: auto;
-  font-family: var(--font-serif);
-  font-size: 13px;
-  line-height: 1.8;
   color: var(--ink-900);
 }
 
@@ -1278,6 +1249,12 @@ input:focus, select:focus, textarea:focus {
   margin: 0;
 }
 
+.practice-progress p {
+  color: var(--ink-500);
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
 .progress-count {
   white-space: nowrap;
   color: var(--accent);
@@ -1314,7 +1291,6 @@ input:focus, select:focus, textarea:focus {
   max-width: 760px;
   margin: 0 auto;
   padding: clamp(24px, 5vw, 40px);
-  box-shadow: var(--shadow-md);
 }
 
 .practice-context {
@@ -1324,7 +1300,6 @@ input:focus, select:focus, textarea:focus {
   border-radius: var(--radius-md);
   background: var(--surface);
   padding: 14px 18px;
-  box-shadow: var(--shadow-sm);
 }
 
 .practice-context summary {
@@ -1341,8 +1316,8 @@ input:focus, select:focus, textarea:focus {
   white-space: pre-wrap;
   color: var(--ink-900);
   font-family: var(--font-serif);
-  font-size: 14px;
-  line-height: 1.85;
+  font-size: 17px;
+  line-height: 1.7;
   border-top: 1px solid var(--line-subtle);
   margin: 12px 0 0;
   padding-top: 12px;
@@ -1432,7 +1407,6 @@ input:focus, select:focus, textarea:focus {
   background: var(--surface);
   border-radius: var(--radius-xl);
   padding: 48px 24px;
-  box-shadow: var(--shadow-lg);
 }
 
 .completion-card h1 {
@@ -1546,15 +1520,24 @@ input:focus, select:focus, textarea:focus {
    ========================================================================== */
 
 @media (max-width: 850px) {
+  .stat-card {
+    padding-inline: 12px;
+    column-gap: 10px;
+  }
   .dashboard-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .auth-wrap {
+    max-width: 540px;
     grid-template-columns: 1fr;
   }
   .auth-aside {
-    border-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 32px 36px 136px;
+    background-size: auto 128px;
+  }
+  .auth-aside h1 {
+    font-size: 2.25rem;
+    margin-bottom: 12px;
   }
   .nav-links {
     gap: 16px;
@@ -1565,6 +1548,13 @@ input:focus, select:focus, textarea:focus {
 }
 
 @media (max-width: 620px) {
+  input:is([type=text], [type=email], [type=password]), input:not([type]), select, textarea {
+    font-size: 16px;
+  }
+  select {
+    padding-inline: 6px;
+    font-weight: 500;
+  }
   .topbar {
     height: 60px;
     padding: 0 16px;
@@ -1589,6 +1579,7 @@ input:focus, select:focus, textarea:focus {
   }
   .text-button {
     font-size: 11px;
+    min-height: 40px;
   }
   .page {
     width: min(100% - 24px, 540px);
@@ -1596,6 +1587,7 @@ input:focus, select:focus, textarea:focus {
   }
   .footer {
     flex-direction: column;
+    gap: 6px;
     padding: 16px;
     line-height: 1.5;
   }
@@ -1603,6 +1595,7 @@ input:focus, select:focus, textarea:focus {
     align-items: flex-start;
     flex-direction: column;
     gap: 16px;
+    margin-bottom: 18px;
   }
   .welcome h1 {
     font-size: 28px;
@@ -1612,10 +1605,20 @@ input:focus, select:focus, textarea:focus {
   }
   .stats-grid {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 12px;
+    padding-block: 14px;
+    margin-bottom: 18px;
   }
   .stat-card {
-    padding: 16px 18px;
+    grid-template-columns: 1fr auto;
+    padding-inline: 6px;
+  }
+  .stat-card + .stat-card {
+    border: 0;
+  }
+  .stat-card strong {
+    grid-column: 2;
+    font-size: 28px;
   }
   .dashboard-grid {
     gap: 14px;
@@ -1624,11 +1627,20 @@ input:focus, select:focus, textarea:focus {
     padding: 18px;
   }
   .upload-row {
-    gap: 8px;
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    gap: 6px 10px;
+    padding-inline: 0;
   }
   .upload-row .status {
-    font-size: 9px;
-    padding: 2px 6px;
+    grid-column: 2;
+    justify-self: start;
+  }
+  .upload-main strong {
+    white-space: normal;
+  }
+  .upload-row svg {
+    grid-area: 1 / 3 / 3;
   }
   .auth-wrap {
     display: block;
@@ -1636,14 +1648,13 @@ input:focus, select:focus, textarea:focus {
     margin: 0 auto;
   }
   .auth-aside {
-    min-height: 220px;
-    padding: 28px 24px;
+    padding: 24px 24px 136px;
   }
   .auth-aside h1 {
     font-size: 30px;
   }
   .auth-aside p {
-    font-size: 12px;
+    font-size: 13px;
   }
   .auth-card {
     padding: 28px 20px 32px;
@@ -1822,7 +1833,7 @@ input:focus, select:focus, textarea:focus {
   *, *::before, *::after {
     transition: none !important;
   }
-  .upload-row:hover .row-arrow {
+  .upload-row:hover svg {
     transform: none;
   }
 }

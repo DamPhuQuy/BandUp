@@ -1,5 +1,5 @@
 import { Link } from 'wouter';
-import { ErrorAlert, StatusBadge } from '../../../components/layout';
+import { Arrow, ErrorAlert, StatusBadge } from '../../../components/layout';
 import type { UploadSummary } from '../../../types/upload.types';
 import { countLabel } from '../../../utils/formatters';
 
@@ -19,12 +19,9 @@ export function LibraryPanel({
   return (
     <section className="panel library-panel">
       <div className="panel-heading">
-        <div>
-          <div className="eyebrow">PRIVATE LIBRARY</div>
-          <h2>Your documents</h2>
-        </div>
+        <h2>Your documents</h2>
         <Link className="small-link" href="/history">
-          Practice history →
+          Practice history <Arrow />
         </Link>
       </div>
 
@@ -42,7 +39,7 @@ export function LibraryPanel({
                 </small>
               </span>
               <StatusBadge status={item.status} />
-              <span className="row-arrow">→</span>
+              <Arrow />
             </Link>
           ))
         ) : (
@@ -55,7 +52,7 @@ export function LibraryPanel({
 
       {hasReady ? (
         <Link className="button button-secondary button-wide" href="/practice">
-          Choose a skill to practice <span>→</span>
+          Choose a skill to practice <Arrow />
         </Link>
       ) : null}
     </section>

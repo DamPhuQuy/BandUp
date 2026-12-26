@@ -5,10 +5,7 @@ export function StimulusSection({ stimuli }: { stimuli?: StimulusRecord[] }) {
   return (
     <section className="panel source-panel">
       <div className="panel-heading">
-        <div>
-          <div className="eyebrow">EXTRACTED CONTENT</div>
-          <h2>Passages and instructions</h2>
-        </div>
+        <h2>Passages and instructions</h2>
         <span className="count-pill">{countLabel(stimuli?.length ?? 0, 'part')}</span>
       </div>
 

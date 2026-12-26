@@ -45,7 +45,6 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
       <section className="auth-wrap">
         <AuthAside />
         <div className="auth-card">
-          <div className="eyebrow">STUDYWELL</div>
           <h2>{title}</h2>
           {error ? <ErrorAlert>{error}</ErrorAlert> : null}
           <form className="stack-form" onSubmit={(event) => void submit(event)}>
@@ -86,7 +85,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
               type="submit"
               disabled={loading || busy}
             >
-              {busy ? 'Please wait…' : title} <span aria-hidden="true">→</span>
+              {busy ? 'Please wait…' : title}
             </button>
           </form>
           {registering ? (

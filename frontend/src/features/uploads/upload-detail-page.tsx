@@ -143,7 +143,6 @@ export function UploadDetailPage({ id }: { id: string }) {
         <>
           <section className="detail-hero">
             <div>
-              <div className="eyebrow">YOUR DOCUMENT</div>
               <h1>{title}</h1>
               <p>
                 {upload.original_name} · {Math.floor(upload.size_bytes / 1024)} KB ·{' '}
@@ -193,7 +192,6 @@ export function UploadDetailPage({ id }: { id: string }) {
           {!processing && <section className="review-section">
             <div className="section-heading">
               <div>
-                <div className="eyebrow">REVIEW BEFORE PRACTICE</div>
                 <h2>
                   Questions <span className="muted">({detail.items?.length ?? 0})</span>
                 </h2>

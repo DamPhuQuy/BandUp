@@ -87,11 +87,11 @@ export function PracticeSessionPage({ id }: { id: string }) {
 
       <section className="practice-progress">
         <div>
-          <div className="eyebrow">
+          <h1>{session.exam_title}</h1>
+          <p>
             {session.task_type === 'all' ? 'All question types' :
               `${SKILL_NAMES[session.skill] ?? 'Unspecified'} · ${ITEM_TYPES[session.task_type] ?? 'Unclassified'}`}
-          </div>
-          <h1>{session.exam_title}</h1>
+          </p>
         </div>
         <span className="progress-count">
           {currentIndex + 1} / {items.length}

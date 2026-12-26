@@ -128,7 +128,7 @@ export function PracticeSetupPage() {
           <p>Upload a document and approve its questions to start practicing.</p>
         </>}
         <Link className="button button-primary" href="/">
-          Go to Library <span>→</span>
+          Go to Library
         </Link>
       </section>
     );
@@ -263,7 +263,7 @@ export function PracticeSetupPage() {
             type="submit"
             disabled={busy || !canStart}
           >
-            {busy ? 'Working…' : 'Start practice session →'}
+            {busy ? 'Working…' : 'Start practice session'}
           </button>
         </form>
       )}

@@ -71,7 +71,6 @@ export function PreviewView({
 
       <section className="detail-hero">
         <div>
-          <div className="eyebrow">AI PREVIEW · QUESTIONS NOT YET SAVED</div>
           <h1>{upload.display_title || upload.original_name}</h1>
           <p>
             {upload.original_name} · {providerName(preview.provider)} /{' '}
@@ -97,6 +96,7 @@ export function PreviewView({
       </div>
 
       <div className="alert alert-info">
+        <strong>AI preview · Questions not yet saved</strong><br />
         Select the parts and question groups to save. After you confirm, review and approve the questions before you practice.
         To import anything you skip, you’ll need to upload the file again.
       </div>
@@ -193,7 +193,7 @@ export function PreviewView({
               `I’ve checked my selection and want to save ${countLabel(body.parts?.length ?? selection.length, 'part')} (${countLabel(questionCount, 'question')}) to my Library.`}</span>
           </label>
           <button className="button button-primary" type="submit" disabled={!confirmed || saving}>
-            {actionPath === confirmPath ? 'Saving…' : 'Confirm and save'} <span aria-hidden="true">→</span>
+            {actionPath === confirmPath ? 'Saving…' : 'Confirm and save'}
           </button>
         </form>
 

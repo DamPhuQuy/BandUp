@@ -14,9 +14,8 @@ export function PreviewRecovery({
 }) {
   return (
     <section className="panel">
-      <div className="eyebrow">NEW PREVIEW REQUIRED</div>
       <h1>Preview unavailable</h1>
-      <p>{reason}</p>
+      <p>{reason} A new preview is required.</p>
       <div className="detail-actions">
         <ConfirmButton
           disabled={busy}

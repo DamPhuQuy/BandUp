@@ -5,7 +5,7 @@ import { useAuth } from '../app/auth-context';
 
 export function Layout({ children }: { children: ReactNode }) {
   const { user, setSession } = useAuth();
-  const [, navigate] = useLocation();
+  const [path, navigate] = useLocation();
   async function logout() {
     try {
       await api('/api/auth/logout', { method: 'POST', body: JSON.stringify({}) });
@@ -25,7 +25,9 @@ export function Layout({ children }: { children: ReactNode }) {
         </Link>
         {user ? <>
           <nav className="nav-links" aria-label="Main navigation">
-            <Link href="/">Library</Link><Link href="/practice">Practice</Link><Link href="/history">History</Link>
+            <Link href="/" aria-current={path === '/' ? 'page' : path.startsWith('/uploads/') ? 'location' : undefined}>Library</Link>
+            <Link href="/practice" aria-current={path === '/practice' ? 'page' : path.startsWith('/practice/') ? 'location' : undefined}>Practice</Link>
+            <Link href="/history" aria-current={path === '/history' ? 'page' : undefined}>History</Link>
           </nav>
           <div className="profile"><span className="avatar">{user.display_name.slice(0, 1).toUpperCase()}</span><span>{user.display_name}</span>
             <button className="text-button" type="button" onClick={() => void logout()}>Sign out</button>
@@ -42,7 +44,15 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export function LoadingPage() {
-  return <Layout><section className="panel empty-panel"><div className="eyebrow">STUDYWELL</div><h1>Loading your workspace…</h1></section></Layout>;
+  return <Layout><section className="panel empty-panel"><h1>Loading your workspace…</h1></section></Layout>;
+}
+
+export function Arrow() {
+  return (
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4">
+      <path d="M1 8h13m-5-5 5 5-5 5" />
+    </svg>
+  );
 }
 
 export function ErrorAlert({ children, kind = 'error' }: { children: ReactNode; kind?: 'error' | 'success' | 'info' }) {

@@ -1,6 +1,6 @@
 # Blueprint kỹ thuật BandUp / Studywell
 
-**Mốc triển khai** · [dedcd16](https://github.com/DamPhuQuy/BandUp/tree/dedcd16fa614c6114693f38a6c2776d3b0189fe2) · 18/12/2026 · [Bộ 6 bản vẽ A3, PDF](../output/pdf/studywell-blueprint.pdf)
+**Mốc triển khai** · [dedcd16](https://github.com/DamPhuQuy/BandUp/tree/dedcd16fa614c6114693f38a6c2776d3b0189fe2) · 18/12/2026 · [6 bản vẽ SVG](diagrams/) · [Cách tạo PDF A3](#cập-nhật-bản-vẽ)
 
 BandUp là tên repository. Ứng dụng dùng tên Studywell trên giao diện và trong package Java. Tài liệu mô tả cấu hình Docker Compose đi kèm mã nguồn. Các cổng, giới hạn và thời gian bên dưới là giá trị mặc định.
 

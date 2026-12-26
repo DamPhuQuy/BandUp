@@ -1,27 +1,43 @@
 # Studywell — upload, review, and practice
 
-Studywell is a learning platform for user-uploaded exam documents. It stores originals privately, asks an LLM to create a structured preview, and waits for the owner to confirm that preview before writing extracted questions. It does not assign difficulty or IELTS band scores.
+Studywell helps independent English learners, including IELTS candidates, practice with their own materials. Upload a passage or a full exam, check the questions extracted by AI, then reuse them for short drills or combine parts from several documents into a custom exam.
 
-[Technical blueprint in Vietnamese](docs/blueprint.md) · [Six A3 system drawings (PDF)](output/pdf/studywell-blueprint.pdf)
+[Product guide](PRODUCT.md) · [Technical blueprint in Vietnamese](docs/blueprint.md) · [Six system diagrams (SVG)](docs/diagrams/) · [Build the A3 PDF](docs/blueprint.md#cập-nhật-bản-vẽ)
 
-## Upgrading from Node or Cloudflare
+## From upload to practice
 
-Back up the database and original uploads before switching runtimes. The previous Node deployment used SQLite on the data volume. Docker Compose reuses that volume for files and creates a separate PostgreSQL volume. Liquibase can adopt a compatible PostgreSQL schema. It does not import accounts, questions or practice history from SQLite or D1. Migrate those records and verify file paths and ownership before switching traffic.
+1. In **Library**, choose a PDF, DOCX, PNG, or JPEG. Review [what the AI provider receives](#ai-extraction-and-confirmation-flow), give consent, and select **Upload and analyze**.
+2. Compare the preview with the original. Select the parts and question groups to keep, rename parts if needed, then choose **Confirm and save**. This saves the selected questions for review.
+3. Check the wording, choices, and answer keys. Use **Approve for practice** on each question or **Bulk approve** for eligible questions. Resolve any remaining issues. The document becomes available once all imported questions are approved.
+4. In **Practice**, choose **Single part** or **Entire document**. Use **By question type** to filter by skill and question type, or **Custom exam** to arrange parts from different documents.
+5. Open **History** to compare sessions. Studywell saves answers even when the answer key is missing. Only answers with a key count toward the score. Studywell does not estimate IELTS bands or difficulty.
 
-Replace legacy `LP_*` settings with the names in [`.env.example`](.env.example). For example, use `APP_PORT` for the former `LP_PORT` and `MAX_UPLOAD_MB` for `LP_MAX_UPLOAD_MB`.
+## Getting started
+
+Run commands from the repository root unless indicated otherwise. If you have data from a Node or Cloudflare deployment, [read the migration notes](#upgrading-from-node-or-cloudflare) before starting.
+
+| Setup | What runs on your machine | Default URL |
+| --- | --- | --- |
+| [Docker Compose](#run-with-docker-spring-boot) | Docker serves the built React app through Nginx and runs the API, PostgreSQL, and Redis. | [127.0.0.1:8000](http://127.0.0.1:8000) |
+| [Docker development](#run-the-dev-profile-in-docker) | Vite reloads frontend changes and Compose Watch rebuilds the backend. | [127.0.0.1:5173](http://127.0.0.1:5173) |
+| [Local development](#run-locally) | Run Spring Boot and Vite against your own PostgreSQL and Redis services. | [127.0.0.1:5173](http://127.0.0.1:5173) |
+
+For a new installation, copy [`.env.example`](.env.example) to `.env` in the repository root. Set `DB_PASSWORD` and generate a value for `JWT_SECRET` with `openssl rand -base64 48`. Keep both values unchanged on existing installations. Never commit `.env`.
+
+To analyze documents, set `OPENAI_API_KEY`, `GEMINI_API_KEY`, or both. Override the default models with `OPENAI_MODEL` and `GEMINI_MODEL` if needed.
 
 ## Run with Docker (Spring Boot)
 
-Copy `.env.example` to `.env`. Set `DB_PASSWORD` and generate `JWT_SECRET` with `openssl rand -base64 48`. For an existing installation, keep the current database password and JWT secret. Add an OpenAI or Gemini API key to enable document analysis. The default model for either provider can be overridden in `.env`.
-
-Use the root `.env` for secrets and overrides. Exported variables take precedence. [docker-compose.yml](docker-compose.yml) defines the services, their defaults and the variables passed to Spring Boot under `web.environment`. Local runs use the defaults in [application.yaml](backend/src/main/resources/application.yaml) and [frontend/vite.config.ts](frontend/vite.config.ts).
+Exported variables take precedence over `.env`. [docker-compose.yml](docker-compose.yml) defines the services, their defaults and the variables passed to Spring Boot under `web.environment`.
 
 ```bash
 docker compose config --quiet
-docker compose up --build
+docker compose up --build -d --wait
 ```
 
-Open the address set by `APP_HOST` and `APP_PORT` (the example uses `http://127.0.0.1:8000`). Nginx serves React and proxies the API and health requests to Spring Boot. Compose uses its service names to connect the containers. PostgreSQL, Redis and uploaded files use separate named volumes.
+Open [Studywell](http://127.0.0.1:8000) or check [`/health`](http://127.0.0.1:8000/health) for `"ok": true`. Adjust the address if you changed `APP_HOST` or `APP_PORT`. Nginx proxies API and health requests to Spring Boot.
+
+Run `docker compose down` to stop the stack. PostgreSQL, Redis, and uploaded files remain in separate named volumes.
 
 Both Docker targets in [backend/Dockerfile](backend/Dockerfile) run Java 25 with Compact Object Headers. Run `docker compose build web` to build the backend alone.
 
@@ -47,11 +63,17 @@ docker compose -f docker-compose.dev.yml --profile dev down
 
 ## Run locally
 
-Use Java 25, Node 26, PostgreSQL and Redis. Configure their local addresses and credentials in the same `.env`. Spring reads it as a Java properties file. Use unquoted values as in the sample, or export credentials through the process environment. Run these commands from the repository root in separate terminals.
+Use JDK 25, Node.js 26, and npm 10 or newer. Start PostgreSQL and Redis locally. The Docker setup uses PostgreSQL 16 and Redis 7. Create the database and user specified in `.env` (both default to `studywell`) and give that user permission to create the schema objects.
+
+Configure the service addresses and credentials in the root `.env`. Spring reads it as a Java properties file. Use unquoted values as in the sample, or export credentials through the process environment. See [application.yaml](backend/src/main/resources/application.yaml) and [vite.config.ts](frontend/vite.config.ts) for defaults.
+
+Start the API in one terminal.
 
 ```bash
 ./backend/gradlew -p backend bootRun
 ```
+
+Start Vite in another terminal. The npm manifest, lockfile, TypeScript and Vite configuration, and installed dependencies all live in [frontend/](frontend/).
 
 ```bash
 cd frontend
@@ -59,9 +81,17 @@ npm ci
 npm run dev
 ```
 
-Open the address set by `DEV_HOST` and `DEV_PORT`. Vite forwards same-origin API requests to the configured app host and port. Set `DEV_PROXY_URL` to target another server. Set `DB_URL` to use the same JDBC connection string in either runtime. When it is unset, Spring connects using `DB_HOST`, `DB_PORT`, and `DB_NAME` locally and Compose targets the `postgres` service inside Docker.
+Open the address set by `DEV_HOST` and `DEV_PORT`. Vite forwards `/api` and `/health` to the configured app host and port. Set `DEV_PROXY_URL` to target another server.
 
-The API reports the effective file limit to React. Set `MAX_REQUEST_MB` above `MAX_UPLOAD_MB` to allow room for multipart headers and form fields. Spring and Nginx apply the same request limit.
+Spring connects using `DB_HOST`, `DB_PORT`, and `DB_NAME` locally. The default Compose stack targets its `postgres` service. Set `DB_URL` to override the JDBC connection string in either setup. The Docker dev profile always uses its own database.
+
+`GET /api/config` reports the effective file limit to React. The defaults allow a 20 MiB file in a 21 MiB request. Keep `MAX_REQUEST_MB` above `MAX_UPLOAD_MB` to allow room for multipart headers and form fields. Spring and Nginx apply the same request limit.
+
+## Upgrading from Node or Cloudflare
+
+Back up the database and original uploads before switching runtimes. The previous Node deployment used SQLite on the data volume. Docker Compose reuses that volume for files and creates a separate PostgreSQL volume. Liquibase can adopt a compatible PostgreSQL schema. It does not import accounts, questions or practice history from SQLite or D1. Migrate those records and verify file paths and ownership before switching traffic.
+
+Replace legacy `LP_*` settings with the names in [`.env.example`](.env.example). For example, use `APP_PORT` for the former `LP_PORT` and `MAX_UPLOAD_MB` for `LP_MAX_UPLOAD_MB`.
 
 ## AI extraction and confirmation flow
 
@@ -75,26 +105,27 @@ The model output is a human-review preview. Schema validation does not establish
 
 ## Importing a passage and building a practice exam
 
-Upload a single passage or a full document. In the preview, use **Select only this part** for one passage or check the parts and question groups you want, optionally rename a part (for example, “Reading Passage 2”), then confirm and review the saved questions. Selection applies to the extracted questions. The AI provider still receives the uploaded document and the private original remains intact. Confirming discards the preview. To import a skipped part later, upload the source again.
+Use **Select only this part** to import a single passage. Selection happens after AI analysis and leaves the private original intact. Confirming discards the preview. To import a skipped part later, upload the source again.
 
-Under **Practice → Practice mode**, choose **Single part**, **Entire document**, **By question type**, or **Custom exam**. A custom exam references up to 300 distinct parts and 2,000 questions in the order you choose. Deleting a custom exam preserves its sources and sessions. Deleting a source removes practice sessions containing its questions and makes linked exams unavailable.
+A custom exam references up to 300 distinct parts and 2,000 questions in the order you choose. Deleting a custom exam preserves its sources and sessions. **Deleting a source** removes practice sessions containing its questions and makes linked exams unavailable.
 
 - `POST /api/uploads/{id}/confirm` accepts `{"confirmed":true,"parts":[{"index":1,"title":"Reading Passage 2","group_indices":[0,1]}]}`. Indices refer to the zero-based preview arrays. Omit `group_indices` for every group in the part, or omit `parts` for full import.
 - `GET /api/exams` lists available parts from completed uploads and saved exams for the current account. Use `POST /api/exams` with `{"title":"Reading","stimulus_ids":["…","…"]}` to save an order, or `DELETE /api/exams/{id}` to remove it.
-- `POST /api/practice/start` accepts one of `{"stimulus_id":"…"}`, `{"exam_id":"…"}`, `{"upload_id":"…","scope":"all"}`, or the existing upload, skill and task type filter.
+- `POST /api/practice/start` accepts `{"stimulus_id":"…"}`, `{"exam_id":"…"}`, `{"upload_id":"…","scope":"all"}`, or `{"upload_id":"…","skill":"…","task_type":"…"}`. Use `GET /api/practice/options` to find available filters.
 
 ## Frontend checks
 
-Run these commands in `frontend/` after `npm ci`. `npm test` runs the TypeScript check and the frontend tests. The production build writes to `frontend/dist/`.
+From the repository root, install the locked dependencies, run the TypeScript check and frontend tests, then build the app into `frontend/dist/`.
 
 ```bash
-npm test
-npm run build
+npm --prefix frontend ci
+npm --prefix frontend test
+npm --prefix frontend run build
 ```
 
 ## Backend structure and checks
 
-The backend follows the [GDSC Spring Boot module layout](https://github.com/dscdut/java-spring-boilerplate/tree/3e1eebd). The Gradle wrapper runs with Java 25. Tests require Docker for temporary PostgreSQL and Redis containers. From the repository root, run:
+The backend follows the [GDSC Spring Boot module layout](https://github.com/dscdut/java-spring-boilerplate/tree/3e1eebd). The Gradle wrapper runs with Java 25. Tests require Docker for temporary PostgreSQL and Redis containers.
 
 ```bash
 ./backend/gradlew -p backend clean check bootJar
@@ -116,11 +147,16 @@ The React client continues to receive tokens at the top level and errors as `{er
 
 ## Data and security
 
-Accounts, upload records, confirmed parsed content, refresh-token records, practice sessions, and attempts are stored in PostgreSQL; background document-analysis jobs flow through Redis Streams consumer groups with retries and a dead-letter stream. Original files and pending model previews remain under owner-scoped local directories. Passwords keep the existing scrypt encoding; only refresh-token hashes are stored. Source files require an authenticated owner to download. State-changing requests require same-origin context and a JWT-bound CSRF token. Logout revokes the JWT's login family immediately, including access and refresh tokens. Provider API keys are injected at runtime; do not commit `.env`.
+- PostgreSQL stores accounts, upload records, confirmed content, refresh-token records, practice sessions, and attempts. Passwords use scrypt.
+- Redis Streams consumer groups process document analysis jobs with retries and a dead-letter stream.
+- Original files and pending previews stay in directories scoped to each account. Only the signed-in owner can download a source file.
+- State-changing API requests require a matching `Origin` or `Referer`. Authenticated changes also require the JWT-bound `X-CSRF-Token` header. Registration, login, and refresh use the origin check alone for CSRF protection.
 
 ## Authentication
 
-Access tokens are HS256 JWTs with a lifetime set by `ACCESS_TOKEN_SEC` and signed login-family IDs. The React client keeps them in memory and sends them as bearer tokens; it does not persist them to local storage. A separate random refresh token is kept in an HttpOnly, SameSite=Strict cookie. The database stores only its SHA-256 digest and token-family metadata. Each request checks the family against current database state, so logout and refresh-token reuse revoke that family's access immediately while independent device logins remain active.
+The React client keeps access and CSRF tokens in memory. On reload, `POST /api/auth/refresh` uses an HttpOnly, SameSite=Strict cookie to restore the signed-in user and issue fresh tokens. React sends the access token as a bearer token.
+
+Access tokens are HS256 JWTs with a lifetime set by `ACCESS_TOKEN_SEC` and signed login-family IDs. The database stores only the refresh token's SHA-256 digest and token-family metadata. Each authenticated request checks the family against current database state. Logout and refresh-token reuse revoke that family's access immediately while independent device logins remain active.
 
 Spring Boot requires a cryptographically random `JWT_SECRET` of at least 32 bytes. Docker Compose fails closed if it is missing. Existing opaque session cookies are ignored, so users must sign in again. The old `sessions` table remains for safe migration and is no longer used for authentication.
 

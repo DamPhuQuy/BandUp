@@ -83,7 +83,7 @@ export function PracticeQuestionCard({
           )}
 
           <button className="button button-primary" type="submit" disabled={busy}>
-            {busy ? 'Saving…' : 'Submit answer'} <span>→</span>
+            {busy ? 'Saving…' : 'Submit answer'}
           </button>
         </form>
 

@@ -14,9 +14,8 @@ export function CompletionCard({ attempts }: { attempts: Attempt[] }) {
 
   return (
     <section className="completion-card">
-      <div className="eyebrow">SESSION SAVED</div>
       <h1>Practice session complete</h1>
-      <p>{scoreText}</p>
+      <p>Session saved · {scoreText}</p>
       <div className="completion-actions">
         <Link className="button button-primary" href="/practice">
           Keep practicing

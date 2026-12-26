@@ -14,14 +14,14 @@ export function UploadPanel({
   return (
     <section className="panel upload-panel">
       <div className="panel-heading">
-        <div>
-          <div className="eyebrow">ADD TO YOUR LIBRARY</div>
-          <h2>Upload a document</h2>
-        </div>
+        <h2>Upload a document</h2>
       </div>
 
       <form className="upload-form" onSubmit={(event) => void onUpload(event)}>
         <label className="dropzone" htmlFor="exam-file">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6" />
+          </svg>
           <strong>{selectedFileName || 'Choose a file'}</strong>
           <span>PDF, DOCX, PNG or JPEG{maxMb !== null && ` · up to ${maxMb} MB`}</span>
           <input
@@ -37,7 +37,7 @@ export function UploadPanel({
         </label>
 
         <label className="title-field">
-          Document title <span className="optional">optional</span>
+          <span>Document title <span className="optional">optional</span></span>
           <input
             type="text"
             name="title"
@@ -67,8 +67,7 @@ export function UploadPanel({
         </p>
 
         <button className="button button-primary" type="submit" disabled={busy}>
-          {busy ? 'Uploading…' : 'Upload and analyze'}{' '}
-          <span aria-hidden="true">→</span>
+          {busy ? 'Uploading…' : 'Upload and analyze'}
         </button>
       </form>
     </section>
