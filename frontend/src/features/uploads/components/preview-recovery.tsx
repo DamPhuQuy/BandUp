@@ -3,32 +3,36 @@ import type { UploadRecord } from '../../../types/upload.types';
 
 export function PreviewRecovery({
   upload,
+  busy,
   reason,
   onAction,
 }: {
   upload: UploadRecord;
+  busy: boolean;
   reason: string;
   onAction: (path: string, method?: string) => Promise<void>;
 }) {
   return (
     <section className="panel">
-      <div className="eyebrow">PREVIEW CẦN TẠO LẠI</div>
-      <h1>Preview không khả dụng</h1>
+      <div className="eyebrow">NEW PREVIEW REQUIRED</div>
+      <h1>Preview unavailable</h1>
       <p>{reason}</p>
       <div className="detail-actions">
         <ConfirmButton
+          disabled={busy}
           className="button button-primary"
-          message="Bỏ preview hiện tại và gửi lại tài liệu đến OpenAI; Gemini sẽ được thử nếu OpenAI lỗi?"
+          message="Discard this preview and resend the document to OpenAI or Gemini for analysis?"
           onConfirm={() => onAction(`/api/uploads/${upload.id}/retry-preview`)}
         >
-          Phân tích lại
+          Analyze again
         </ConfirmButton>
         <ConfirmButton
+          disabled={busy}
           className="button button-danger"
-          message="Xoá đề này và preview hiện tại?"
+          message="Delete this document and its preview?"
           onConfirm={() => onAction(`/api/uploads/${upload.id}`, 'DELETE')}
         >
-          Xoá đề
+          Delete document
         </ConfirmButton>
       </div>
     </section>

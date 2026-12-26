@@ -19,23 +19,21 @@ export function HistoryPage() {
     <>
       <section className="section-heading">
         <div>
-          <div className="eyebrow">TIẾN ĐỘ CỦA BẠN</div>
-          <h1>Lịch sử luyện tập</h1>
-          <p>Câu trả lời được lưu theo từng đề và phiên luyện.</p>
+          <div className="eyebrow">YOUR PROGRESS</div>
+          <h1>Practice history</h1>
+          <p>Your answers are saved for each practice session.</p>
         </div>
       </section>
 
-      {error ? <ErrorAlert>{error}</ErrorAlert> : null}
-
       <section className="panel history-panel">
-        {rows.length ? (
+        {error ? <ErrorAlert>{error}</ErrorAlert> : rows.length ? (
           rows.map((row) => (
             <div className="history-row" key={row.id}>
               <div>
                 <strong>{row.exam_title}</strong>
                 <small>
-                  {row.task_type === 'all' ? 'Tất cả dạng câu hỏi' :
-                    `${SKILL_NAMES[row.skill] ?? 'Skill'} · ${ITEM_TYPES[row.task_type] ?? 'Dạng bài'}`} ·{' '}
+                  {row.task_type === 'all' ? 'All question types' :
+                    `${SKILL_NAMES[row.skill] ?? 'Unspecified'} · ${ITEM_TYPES[row.task_type] ?? 'Unclassified'}`} ·{' '}
                   {row.created_at.slice(0, 16)}
                 </small>
               </div>
@@ -44,15 +42,15 @@ export function HistoryPage() {
                   ? `${Number(row.correct ?? 0)} / ${Number(row.scored)}`
                   : '—'}
                 <small>
-                  {Number(row.answered ?? 0)} câu đã lưu · {Number(row.scored ?? 0)} câu tự chấm
+                  {Number(row.answered ?? 0)} saved · {Number(row.scored ?? 0)} automatically scored
                 </small>
               </span>
             </div>
           ))
         ) : (
-          <div className="empty-state">
-            <strong>{loaded ? 'Chưa có phiên luyện' : 'Đang tải lịch sử…'}</strong>
-            <p>Các phiên đã hoàn thành sẽ xuất hiện ở đây.</p>
+          <div className="empty-state" role="status">
+            <strong>{loaded ? 'No practice sessions yet' : 'Loading history…'}</strong>
+            {loaded && <p>Completed sessions will appear here.</p>}
           </div>
         )}
       </section>

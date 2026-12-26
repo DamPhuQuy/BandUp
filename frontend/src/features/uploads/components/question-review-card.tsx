@@ -1,16 +1,16 @@
-import { useState, type FormEvent } from 'react';
+import { memo, useState, type FormEvent } from 'react';
 import { api, messageOf } from '../../../api/client';
 import { ErrorAlert, ITEM_TYPES, SKILL_NAMES } from '../../../components/layout';
 import type { SourceRef } from '../../../types/common.types';
 import type { ItemRecord } from '../../../types/exam.types';
-import { decodeOptions, locationNote, parsedJson } from '../../../utils/formatters';
+import { locationNote } from '../../../utils/formatters';
+import { decodeOptions, parsedJson } from '../../../utils/parse';
 
-export function QuestionReviewCard({
-  item,
+export const QuestionReviewCard = memo(function QuestionReviewCard({
   index,
   onSaved,
-}: {
-  item: ItemRecord;
+  ...item
+}: ItemRecord & {
   index: number;
   onSaved: (notice: string) => Promise<void>;
 }) {
@@ -26,6 +26,7 @@ export function QuestionReviewCard({
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
     const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
     const action = submitter?.value === 'approve' ? 'approve' : 'draft';
     setBusy(true);
@@ -56,16 +57,16 @@ export function QuestionReviewCard({
     <article className="question-card" id={`item-${item.id}`}>
       <div className="question-card-head">
         <div>
-          <span className="question-number">CÂU {item.number || index + 1}</span>
+          <span className="question-number">QUESTION {item.number || index + 1}</span>
           {locationNote(questionSource)}
           {answerSource?.page || answerSource?.line ? (
-            <small>{locationNote(answerSource, 'Đáp án')}</small>
+            <small>{locationNote(answerSource, 'Answer')}</small>
           ) : null}
         </div>
         {item.review_status === 'approved' ? (
-          <span className="status status-complete">Đã duyệt</span>
+          <span className="status status-complete">Approved</span>
         ) : (
-          <span className="status status-needs_review">Cần rà soát</span>
+          <span className="status status-needs_review">Needs review</span>
         )}
       </div>
 
@@ -75,7 +76,7 @@ export function QuestionReviewCard({
         <div className="field-grid">
           <input type="hidden" name="number" value={item.number} />
           <label>
-            Nội dung câu hỏi
+            Question text
             <textarea
               name="prompt"
               rows={3}
@@ -85,7 +86,7 @@ export function QuestionReviewCard({
             />
           </label>
           <label>
-            Lựa chọn <span className="optional">mỗi lựa chọn một dòng: A. ...</span>
+            Answer choices <span className="optional">One per line (A. …, B. …)</span>
             <textarea
               name="options"
               rows={4}
@@ -99,12 +100,12 @@ export function QuestionReviewCard({
 
         <div className="field-grid field-grid-small">
           <label>
-            Đáp án có trong đề
+            Answer from the document
             <input
               name="answer"
               defaultValue={item.answer_text ?? ''}
               maxLength={200}
-              placeholder="Để trống nếu nguồn không có đáp án"
+              placeholder="Leave blank if no answer is given"
             />
           </label>
           <label>
@@ -118,7 +119,7 @@ export function QuestionReviewCard({
             </select>
           </label>
           <label>
-            Dạng câu hỏi
+            Question type
             <select name="task_type" defaultValue={item.task_type}>
               {Object.entries(ITEM_TYPES).map(([value, label]) => (
                 <option value={value} key={value}>
@@ -137,7 +138,7 @@ export function QuestionReviewCard({
             value="draft"
             disabled={busy}
           >
-            Lưu chỉnh sửa
+            Save changes
           </button>
           <button
             className="button button-primary"
@@ -146,10 +147,10 @@ export function QuestionReviewCard({
             value="approve"
             disabled={busy}
           >
-            Duyệt để luyện
+            Approve for practice
           </button>
         </div>
       </form>
     </article>
   );
-}
+});

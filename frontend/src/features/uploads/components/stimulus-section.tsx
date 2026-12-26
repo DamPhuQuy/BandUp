@@ -1,14 +1,15 @@
 import type { StimulusRecord } from '../../../types/exam.types';
+import { countLabel } from '../../../utils/formatters';
 
 export function StimulusSection({ stimuli }: { stimuli?: StimulusRecord[] }) {
   return (
     <section className="panel source-panel">
       <div className="panel-heading">
         <div>
-          <div className="eyebrow">NGỮ CẢNH ĐƯỢC TRÍCH XUẤT</div>
-          <h2>Passage và hướng dẫn</h2>
+          <div className="eyebrow">EXTRACTED CONTENT</div>
+          <h2>Passages and instructions</h2>
         </div>
-        <span className="count-pill">{stimuli?.length ?? 0} phần</span>
+        <span className="count-pill">{countLabel(stimuli?.length ?? 0, 'part')}</span>
       </div>
 
       {(stimuli ?? []).length ? (
@@ -16,13 +17,13 @@ export function StimulusSection({ stimuli }: { stimuli?: StimulusRecord[] }) {
           <details className="source-block" key={stimulus.id}>
             <summary>
               {stimulus.title}
-              <span>{stimulus.content.length} ký tự</span>
+              <span>{countLabel(stimulus.content.length, 'character')}</span>
             </summary>
             <pre>{stimulus.content}</pre>
           </details>
         ))
       ) : (
-        <p className="muted">Chưa trích xuất được nội dung.</p>
+        <p className="muted">No content extracted yet.</p>
       )}
     </section>
   );

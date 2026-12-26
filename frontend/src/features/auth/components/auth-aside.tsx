@@ -1,13 +1,13 @@
 export function AuthAside() {
   return (
     <div className="auth-aside">
-      <div className="eyebrow">HỌC THEO CÁCH CỦA BẠN</div>
+      <div className="eyebrow">PERSONAL PRACTICE</div>
       <h1>
-        Đề của bạn.<br />
-        <em>Lộ trình của bạn.</em>
+        Your exams.<br />
+        <em>Your pace.</em>
       </h1>
       <p>
-        Tải tài liệu lên, rà soát nội dung được trích xuất, rồi luyện tập theo từng kỹ năng và dạng câu hỏi.
+        Upload a document, review the extracted questions, then practice by skill or question type.
       </p>
     </div>
   );

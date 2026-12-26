@@ -88,7 +88,7 @@ public class IamController {
             throw new ApiException(
                 HttpStatus.UNAUTHORIZED,
                 "refresh_token_invalid",
-                "Phiên đăng nhập đã hết hạn. Đăng nhập lại để tiếp tục."
+                "Your session has expired. Sign in again to continue."
             );
         }
         setRefreshCookie(response, tokens);

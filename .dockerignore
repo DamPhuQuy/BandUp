@@ -1,8 +1,6 @@
 .env*
 **/.env*
 .git
-node_modules
-**/node_modules
 var
 **/__pycache__
 *.py[cod]
@@ -14,7 +12,7 @@ AGENTS.md
 instruction-version.json
 init.sh
 README.md
-frontend/dist
+frontend
 backend/dist
 backend/target
 backend/.gradle

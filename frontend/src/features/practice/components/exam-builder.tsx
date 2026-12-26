@@ -2,10 +2,11 @@ import { useState, type FormEvent } from 'react';
 import { api, messageOf } from '../../../api/client';
 import { ErrorAlert, SKILL_NAMES } from '../../../components/layout';
 import type { ComposedExam, ExamPart } from '../../../types/practice.types';
+import { countLabel } from '../../../utils/formatters';
 
 export function partLabel(part: ExamPart) {
-  return [part.title || `Phần ${part.position + 1}`, part.upload_title,
-    SKILL_NAMES[part.skill], `${part.item_count} câu`].filter(Boolean).join(' · ');
+  return [part.title || `Part ${part.position + 1}`, part.upload_title,
+    SKILL_NAMES[part.skill], countLabel(part.item_count, 'question')].filter(Boolean).join(' · ');
 }
 
 export function ExamBuilder({ parts, saving, setSaving, onCreated }: {
@@ -47,17 +48,17 @@ export function ExamBuilder({ parts, saving, setSaving, onCreated }: {
   return (
     <form onSubmit={save}>
       <fieldset className="stack-form exam-builder" disabled={saving}>
-        <legend>Ghép đề mới</legend>
+        <legend>Create custom exam</legend>
         <label>
-          Tên đề ghép
+          Custom exam title
           <input type="text" required maxLength={120} value={title}
             onChange={event => setTitle(event.currentTarget.value)} />
         </label>
         <label>
-          Thêm phần đã duyệt
+          Add an approved part
           <select value="" disabled={!remaining.length || chosen.length >= 300}
             onChange={event => setChosen([...chosen, remaining[Number(event.currentTarget.value)]])}>
-            <option value="" disabled>{remaining.length ? 'Chọn phần để thêm' : 'Đã thêm tất cả các phần'}</option>
+            <option value="" disabled>{remaining.length ? 'Choose a part' : 'All parts added'}</option>
             {remaining.map((part, i) => <option key={part.id} value={i}>{partLabel(part)}</option>)}
           </select>
         </label>
@@ -68,21 +69,21 @@ export function ExamBuilder({ parts, saving, setSaving, onCreated }: {
                 {partLabel(part)}
                 <div className="part-controls">
                   <button type="button" className="button button-secondary" disabled={!i}
-                    aria-label={`Chuyển phần ${i + 1} lên`} onClick={() => move(i, -1)}>↑</button>
+                    aria-label={`Move part ${i + 1} up`} onClick={() => move(i, -1)}>↑</button>
                   <button type="button" className="button button-secondary" disabled={i === chosen.length - 1}
-                    aria-label={`Chuyển phần ${i + 1} xuống`} onClick={() => move(i, 1)}>↓</button>
-                  <button type="button" className="text-button" aria-label={`Bỏ phần ${i + 1}`}
-                    onClick={() => setChosen(chosen.filter(item => item !== part))}>Bỏ</button>
+                    aria-label={`Move part ${i + 1} down`} onClick={() => move(i, 1)}>↓</button>
+                  <button type="button" className="text-button" aria-label={`Remove part ${i + 1}`}
+                    onClick={() => setChosen(chosen.filter(item => item !== part))}>Remove</button>
                 </div>
               </li>
             ))}
           </ol>
         )}
-        <span role="status">{chosen.length}/300 phần · {count}/2000 câu</span>
-        {count > 2000 && <ErrorAlert>Bỏ bớt phần để đề có tối đa 2000 câu.</ErrorAlert>}
+        <span role="status">{chosen.length}/300 parts · {count}/2,000 questions</span>
+        {count > 2000 && <ErrorAlert>Remove some parts to stay within the 2,000-question limit.</ErrorAlert>}
         {error && <ErrorAlert>{error}</ErrorAlert>}
         <button className="button button-primary" disabled={!title.trim() || !chosen.length || count > 2000}>
-          {saving ? 'Đang lưu…' : 'Lưu đề ghép'}
+          {saving ? 'Saving…' : 'Save custom exam'}
         </button>
       </fieldset>
     </form>

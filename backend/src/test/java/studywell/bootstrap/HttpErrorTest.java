@@ -65,6 +65,6 @@ class HttpErrorTest {
         mvc.perform(get("/api/unknown-route"))
             .andExpect(status().isNotFound())
             .andExpect(jsonPath("$.code").value("not_found"))
-            .andExpect(jsonPath("$.error").value("Không tìm thấy đường dẫn."));
+            .andExpect(jsonPath("$.error").value("Page not found."));
     }
 }

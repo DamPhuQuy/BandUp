@@ -7,13 +7,8 @@ import {
   useMemo,
   useState,
 } from 'react';
-import { api, clearAuthTokens } from '../api/client';
-
-export interface CurrentUser {
-  id: string;
-  email: string;
-  display_name: string;
-}
+import { clearAuthTokens, refreshAccessToken } from '../api/client';
+import type { CurrentUser } from '../types/common.types';
 
 interface AuthState {
   user: CurrentUser | null;
@@ -36,9 +31,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const handleExpired = () => setSession(null);
     window.addEventListener('studywell:auth-expired', handleExpired);
 
-    api<{ user: CurrentUser }>('/api/auth/me')
+    refreshAccessToken()
       .then((current) => {
-        if (alive) setSession(current.user);
+        if (alive) setSession(current);
       })
       .catch(() => {
         if (alive) setSession(null);

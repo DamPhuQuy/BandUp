@@ -12,31 +12,37 @@ export function Layout({ children }: { children: ReactNode }) {
       setSession(null);
       navigate('/login');
     } catch (error) {
-      window.alert(error instanceof Error ? error.message : 'Không thể đăng xuất.');
+      window.alert(error instanceof Error ? error.message : 'Could not sign out. Please try again.');
     }
   }
 
   return (
     <>
       <header className="topbar">
-        <Link className="brand" href="/"><span className="brand-mark">S</span><span>studywell<span className="brand-dot">.</span></span></Link>
+        <Link className="brand" href="/" aria-label="Studywell home">
+          <span className="brand-mark">S</span>
+          <span className="brand-name">studywell<span className="brand-dot">.</span></span>
+        </Link>
         {user ? <>
-          <nav className="nav-links" aria-label="Điều hướng chính">
-            <Link href="/">Thư viện</Link><Link href="/practice">Luyện tập</Link><Link href="/history">Lịch sử</Link>
+          <nav className="nav-links" aria-label="Main navigation">
+            <Link href="/">Library</Link><Link href="/practice">Practice</Link><Link href="/history">History</Link>
           </nav>
           <div className="profile"><span className="avatar">{user.display_name.slice(0, 1).toUpperCase()}</span><span>{user.display_name}</span>
-            <button className="text-button" type="button" onClick={() => void logout()}>Đăng xuất</button>
+            <button className="text-button" type="button" onClick={() => void logout()}>Sign out</button>
           </div>
         </> : null}
       </header>
       <main className="page">{children}</main>
-      <footer className="footer"><span>Studywell · Không có điểm band hoặc độ khó được xác nhận trong bản MVP này.</span><span>File gốc và preview được lưu riêng; nội dung chỉ gửi đến AI API khi bạn đồng ý lúc upload.</span></footer>
+      <footer className="footer">
+        <span>Studywell does not estimate IELTS band scores or rate difficulty.</span>
+        <span>Original files and previews are private to your account.</span>
+      </footer>
     </>
   );
 }
 
 export function LoadingPage() {
-  return <Layout><section className="panel empty-panel"><div className="eyebrow">STUDYWELL</div><h1>Đang tải không gian học tập…</h1></section></Layout>;
+  return <Layout><section className="panel empty-panel"><div className="eyebrow">STUDYWELL</div><h1>Loading your workspace…</h1></section></Layout>;
 }
 
 export function ErrorAlert({ children, kind = 'error' }: { children: ReactNode; kind?: 'error' | 'success' | 'info' }) {
@@ -44,29 +50,30 @@ export function ErrorAlert({ children, kind = 'error' }: { children: ReactNode; 
 }
 
 export const SKILL_NAMES: Record<string, string> = {
-  unknown: 'Chưa xác định', reading: 'Reading', listening: 'Listening', writing: 'Writing', speaking: 'Speaking',
+  unknown: 'Unspecified', reading: 'Reading', listening: 'Listening', writing: 'Writing', speaking: 'Speaking',
 };
 export const ITEM_TYPES: Record<string, string> = {
-  unknown: 'Chưa phân loại', multiple_choice_single: 'Multiple choice · một đáp án',
-  multiple_choice_multi: 'Multiple choice · nhiều đáp án', true_false_not_given: 'True / False / Not Given',
+  unknown: 'Unclassified', multiple_choice_single: 'Multiple choice · one answer',
+  multiple_choice_multi: 'Multiple choice · multiple answers', true_false_not_given: 'True / False / Not Given',
   yes_no_not_given: 'Yes / No / Not Given', short_answer: 'Short answer',
   sentence_completion: 'Sentence completion', matching: 'Matching',
 };
 const UPLOAD_STATES: Record<string, string> = {
-  queued: 'Đang chờ phân tích', processing: 'Đang phân tích', needs_review: 'Cần bạn rà soát',
-  complete: 'Sẵn sàng luyện tập', failed: 'Phân tích chưa thành công',
+  queued: 'Queued for analysis', processing: 'Analyzing', needs_review: 'Needs review',
+  complete: 'Ready for practice', failed: 'Analysis failed',
 };
 
 export function StatusBadge({ status }: { status: string }) {
-  return <span className={`status status-${status}`}>{UPLOAD_STATES[status] ?? 'Trạng thái không xác định'}</span>;
+  return <span className={`status status-${status}`}>{UPLOAD_STATES[status] ?? 'Unknown status'}</span>;
 }
 
 export function Breadcrumbs({ children }: { children: ReactNode }) {
-  return <div className="breadcrumbs"><Link href="/">Thư viện</Link><span>/</span>{children}</div>;
+  return <div className="breadcrumbs"><Link href="/">Library</Link><span>/</span>{children}</div>;
 }
 
-export function ConfirmButton({ children, message, onConfirm, className = 'button button-secondary' }: {
+export function ConfirmButton({ children, message, onConfirm, disabled, className = 'button button-secondary' }: {
   children: ReactNode; message: string; onConfirm: () => void | Promise<void>; className?: string;
+  disabled?: boolean;
 }) {
-  return <button type="button" className={className} onClick={() => { if (window.confirm(message)) void onConfirm(); }}>{children}</button>;
+  return <button type="button" className={className} disabled={disabled} onClick={() => { if (window.confirm(message)) void onConfirm(); }}>{children}</button>;
 }

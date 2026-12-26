@@ -42,7 +42,7 @@ public class GlobalErrorHandler {
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     ResponseEntity<Map<String, String>> invalidJson() {
-        return error(HttpStatus.BAD_REQUEST, "invalid_json", "Nội dung request không hợp lệ.");
+        return error(HttpStatus.BAD_REQUEST, "invalid_json", "Invalid request body.");
     }
 
     @ExceptionHandler(MaxUploadSizeExceededException.class)
@@ -50,7 +50,7 @@ public class GlobalErrorHandler {
         return error(
             HttpStatus.CONTENT_TOO_LARGE,
             "request_too_large",
-            "Request vượt giới hạn dung lượng."
+            "The request is too large."
         );
     }
 
@@ -59,20 +59,20 @@ public class GlobalErrorHandler {
         if (exception instanceof ErrorResponse response
             && response.getStatusCode().is4xxClientError()) {
             var body = switch (response.getStatusCode().value()) {
-                case 404 -> Map.of("code", "not_found", "error", "Không tìm thấy đường dẫn.");
+                case 404 -> Map.of("code", "not_found", "error", "Page not found.");
                 case 405 -> Map.of(
                     "code",
                     "method_not_allowed",
                     "error",
-                    "Phương thức HTTP không được hỗ trợ."
+                    "Unsupported HTTP method."
                 );
                 case 415 -> Map.of(
                     "code",
                     "unsupported_media_type",
                     "error",
-                    "Định dạng nội dung không được hỗ trợ."
+                    "Unsupported content type."
                 );
-                default -> Map.of("code", "invalid_request", "error", "Yêu cầu không hợp lệ.");
+                default -> Map.of("code", "invalid_request", "error", "Invalid request.");
             };
             return ResponseEntity.status(response.getStatusCode()).headers(response.getHeaders())
                 .body(body);
@@ -81,7 +81,7 @@ public class GlobalErrorHandler {
         return error(
             HttpStatus.INTERNAL_SERVER_ERROR,
             "internal_error",
-            "Đã xảy ra lỗi. Vui lòng thử lại sau."
+            "Something went wrong. Try again later."
         );
     }
 

@@ -2,15 +2,16 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ command, mode }) => {
-  const config = { root: 'frontend', plugins: [react()] };
-  if (command === 'build') return config;
+  const config = { plugins: [react()] };
+  // Production CSP allows same-origin font files only.
+  if (command === 'build') return { ...config, build: { assetsInlineLimit: 0 } };
 
   const env = {
     DEV_HOST: '127.0.0.1',
     DEV_PORT: '5173',
     APP_HOST: '127.0.0.1',
     APP_PORT: '8000',
-    ...loadEnv(mode, process.cwd(), ['DEV_', 'APP_']),
+    ...loadEnv(mode, '..', ['DEV_', 'APP_']),
   };
   const port = Number(env.DEV_PORT);
   if (!env.DEV_HOST || !Number.isInteger(port) || port < 1 || port > 65535) {

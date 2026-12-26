@@ -29,7 +29,7 @@ public class JpaExamRepository implements ExamRepository {
     @Override
     public List<Part> available(String userId) {
         return entities.createQuery("""
-            select s.id, u.id, coalesce(nullif(trim(s.title), ''), concat('Phần ', s.position + 1)),
+            select s.id, u.id, coalesce(nullif(trim(s.title), ''), concat('Part ', s.position + 1)),
                 coalesce(nullif(u.displayTitle,''), u.originalName), s.position, count(i.id),
                 case when min(i.skill) = max(i.skill) then min(i.skill) else 'unknown' end
             """ + APPROVED + """

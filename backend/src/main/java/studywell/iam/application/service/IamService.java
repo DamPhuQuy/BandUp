@@ -125,7 +125,7 @@ public class IamService implements IamUseCase {
             throw new DomainException(
                 Kind.INTERNAL,
                 "user_missing",
-                "Không thể tạo phiên đăng nhập."
+                "We couldn't sign you in."
             );
         }
         long now = nowSeconds();
@@ -155,7 +155,7 @@ public class IamService implements IamUseCase {
         return new DomainException(
             Kind.UNAUTHORIZED,
             "invalid_credentials",
-            "Email hoặc mật khẩu chưa đúng."
+            "Incorrect email or password."
         );
     }
 

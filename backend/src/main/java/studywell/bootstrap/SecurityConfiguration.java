@@ -127,12 +127,12 @@ public class SecurityConfiguration {
                             ? new ApiException(
                                 HttpStatus.UNAUTHORIZED,
                                 "authentication_required",
-                                "Phiên đăng nhập đã hết hạn."
+                                "Your session has expired. Sign in again."
                             )
                             : new ApiException(
                                 HttpStatus.NOT_FOUND,
                                 "not_found",
-                                "Không tìm thấy đường dẫn."
+                                "Page not found."
                             )
                     )
                 )

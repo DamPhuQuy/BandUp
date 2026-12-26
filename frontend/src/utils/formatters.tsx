@@ -1,23 +1,7 @@
-import type { Choice, SourceRef } from '../types/common.types';
+import type { SourceRef } from '../types/common.types';
 
-export function parsedJson<T>(value: string, fallback: T): T {
-  try {
-    return JSON.parse(value) as T;
-  } catch {
-    return fallback;
-  }
-}
-
-export function decodeOptions(value: string): Choice[] {
-  const parsed = parsedJson<unknown>(value, []);
-  if (!Array.isArray(parsed)) return [];
-  return parsed.filter(
-    (item): item is Choice =>
-      item !== null &&
-      typeof item === 'object' &&
-      typeof item.key === 'string' &&
-      typeof item.text === 'string',
-  );
+export function countLabel(count: number, noun: string) {
+  return `${count} ${noun}${count === 1 ? '' : 's'}`;
 }
 
 export function providerName(provider: string): string {
@@ -31,8 +15,8 @@ export function providerName(provider: string): string {
 export function locationNote(source: SourceRef | undefined, label = '') {
   if (!source) return null;
   const where = [
-    source.page ? `trang ${source.page}` : '',
-    source.line ? `dòng ${source.line}` : '',
+    source.page ? `Page ${source.page}` : '',
+    source.line ? `Line ${source.line}` : '',
   ]
     .filter(Boolean)
     .join(' · ');
@@ -41,7 +25,7 @@ export function locationNote(source: SourceRef | undefined, label = '') {
 
   return (
     <small className="source-location">
-      {label ? `${label}: ` : ''}
+      {label ? `${label} · ` : ''}
       {where}
       {source.excerpt ? (
         <> <span className="source-excerpt">“{source.excerpt}”</span></>

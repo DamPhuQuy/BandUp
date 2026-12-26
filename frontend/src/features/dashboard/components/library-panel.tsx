@@ -1,15 +1,18 @@
 import { Link } from 'wouter';
-import { StatusBadge } from '../../../components/layout';
+import { ErrorAlert, StatusBadge } from '../../../components/layout';
 import type { UploadSummary } from '../../../types/upload.types';
+import { countLabel } from '../../../utils/formatters';
 
 export function LibraryPanel({
   uploads,
   loaded,
   hasReady,
+  error,
 }: {
   uploads: UploadSummary[];
   loaded: boolean;
   hasReady: boolean;
+  error: string;
 }) {
   const visible = uploads.slice(0, 8);
 
@@ -17,16 +20,16 @@ export function LibraryPanel({
     <section className="panel library-panel">
       <div className="panel-heading">
         <div>
-          <div className="eyebrow">THƯ VIỆN RIÊNG</div>
-          <h2>Đề đã tải lên</h2>
+          <div className="eyebrow">PRIVATE LIBRARY</div>
+          <h2>Your documents</h2>
         </div>
         <Link className="small-link" href="/history">
-          Lịch sử luyện tập →
+          Practice history →
         </Link>
       </div>
 
       <div className="upload-list">
-        {visible.length ? (
+        {error ? <ErrorAlert>{error}</ErrorAlert> : visible.length ? (
           visible.map((item) => (
             <Link className="upload-row" href={`/uploads/${item.id}`} key={item.id}>
               <span className="file-icon">
@@ -35,7 +38,7 @@ export function LibraryPanel({
               <span className="upload-main">
                 <strong>{item.display_title || item.original_name}</strong>
                 <small>
-                  {item.item_count} câu · {item.created_at.slice(0, 10)}
+                  {countLabel(item.item_count, 'question')} · {item.created_at.slice(0, 10)}
                 </small>
               </span>
               <StatusBadge status={item.status} />
@@ -43,16 +46,16 @@ export function LibraryPanel({
             </Link>
           ))
         ) : (
-          <div className="empty-state">
-            <strong>{loaded ? 'Chưa có đề nào' : 'Đang tải thư viện…'}</strong>
-            <p>Tải tài liệu đầu tiên lên để tạo bộ câu hỏi của riêng bạn.</p>
+          <div className="empty-state" role="status">
+            <strong>{loaded ? 'No documents yet' : 'Loading your library…'}</strong>
+            {loaded && <p>Upload your first document to create a set of practice questions.</p>}
           </div>
         )}
       </div>
 
       {hasReady ? (
         <Link className="button button-secondary button-wide" href="/practice">
-          Chọn kỹ năng để luyện <span>→</span>
+          Choose a skill to practice <span>→</span>
         </Link>
       ) : null}
     </section>

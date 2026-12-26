@@ -16,28 +16,27 @@ export function DashboardPage() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [loaded, setLoaded] = useState(false);
-
-  async function load() {
-    try {
-      const [result, config] = await Promise.all([
-        api<{ uploads: UploadSummary[] }>('/api/uploads'),
-        api<{ maxUploadBytes: number }>('/api/config'),
-      ]);
-      setUploads(result.uploads);
-      setMaxMb(Math.floor(config.maxUploadBytes / (1024 * 1024)));
-    } catch (reason) {
-      setError(messageOf(reason));
-    } finally {
-      setLoaded(true);
-    }
-  }
+  const [libraryError, setLibraryError] = useState('');
 
   useEffect(() => {
-    void load();
+    const controller = new AbortController();
+    const { signal } = controller;
+    api<{ uploads: UploadSummary[] }>('/api/uploads', { signal })
+      .then(result => {
+        if (signal.aborted) return;
+        setUploads(result.uploads);
+        setLoaded(true);
+      })
+      .catch(reason => { if (!signal.aborted) setLibraryError(messageOf(reason)); });
+    api<{ maxUploadBytes: number }>('/api/config', { signal })
+      .then(config => setMaxMb(Math.floor(config.maxUploadBytes / (1024 * 1024))))
+      .catch(reason => { if (!signal.aborted) setError(messageOf(reason)); });
+    return () => controller.abort();
   }, []);
 
   async function handleUpload(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
     setError('');
     setBusy(true);
     const form = new FormData(event.currentTarget);
@@ -61,18 +60,19 @@ export function DashboardPage() {
     <>
       <section className="welcome">
         <div>
-          <div className="eyebrow">GÓC HỌC TẬP CỦA BẠN</div>
-          <h1>Chào {user?.display_name ?? 'bạn'}</h1>
-          <p>Tổ chức đề thành những phiên luyện nhỏ, vừa với mục tiêu hôm nay.</p>
+          <div className="eyebrow">YOUR STUDY SPACE</div>
+          <h1>Hello, {user?.display_name ?? 'there'}</h1>
+          <p>Choose a document or focus on one skill in a short practice session.</p>
         </div>
         <Link className="button button-ghost" href="/practice">
-          Vào luyện tập <span>→</span>
+          Go to practice <span>→</span>
         </Link>
       </section>
 
       {error ? <ErrorAlert>{error}</ErrorAlert> : null}
 
       <StatsGrid
+        loaded={loaded}
         uploadCount={uploads.length}
         totalItems={totalItems}
         readyCount={ready}
@@ -80,12 +80,13 @@ export function DashboardPage() {
 
       <section className="dashboard-grid">
         <UploadPanel maxMb={maxMb} busy={busy} onUpload={handleUpload} />
-        <LibraryPanel uploads={uploads} loaded={loaded} hasReady={ready > 0} />
+        <LibraryPanel uploads={uploads} loaded={loaded} hasReady={ready > 0} error={libraryError} />
       </section>
 
       <section className="notice-strip">
         <p>
-          Skill và dạng câu hỏi do LLM đề xuất, cần bạn kiểm tra trước khi duyệt. Bản này không đánh giá độ khó hoặc dự đoán band IELTS.
+          Check the skill and question type suggested by AI before you approve each question.
+          Studywell does not rate difficulty or predict IELTS band scores.
         </p>
       </section>
     </>

@@ -47,7 +47,7 @@ public final class CsrfValidationFilter extends OncePerRequestFilter {
                     new ApiException(
                         HttpStatus.FORBIDDEN,
                         "csrf_rejected",
-                        "Phiên biểu mẫu đã hết hạn. Tải lại trang rồi thử lại."
+                        "This form has expired. Reload the page and try again."
                     )
                 );
                 return;

@@ -101,7 +101,7 @@ public final class ExamExtraction {
                     throw new IllegalArgumentException("title");
                 stimulus.put("title", title);
             } else if (((String) stimulus.get("title")).isBlank()) {
-                stimulus.put("title", "Phần " + ((int) part.get("index") + 1));
+                stimulus.put("title", "Part " + ((int) part.get("index") + 1));
             }
             var groups = list(stimulus.get("groups"));
             if (part.containsKey("group_indices")) {

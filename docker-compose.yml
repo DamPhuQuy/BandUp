@@ -68,9 +68,7 @@ services:
     restart: unless-stopped
 
   nginx:
-    build:
-      context: .
-      dockerfile: frontend/Dockerfile
+    build: ./frontend
     depends_on:
       web:
         condition: service_healthy

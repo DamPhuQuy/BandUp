@@ -4,6 +4,7 @@ import { api, messageOf } from '../../api/client';
 import { ConfirmButton, ErrorAlert, ITEM_TYPES, SKILL_NAMES } from '../../components/layout';
 import { ExamBuilder, partLabel } from './components/exam-builder';
 import type { ComposedExam, ExamPart, ReadyFilter, ReadyUpload } from '../../types/practice.types';
+import { countLabel } from '../../utils/formatters';
 
 export function PracticeSetupPage() {
   const [, navigate] = useLocation();
@@ -110,47 +111,57 @@ export function PracticeSetupPage() {
     }
   }
 
+  if (!loaded) {
+    return (
+      <section className="panel practice-setup" role="status">
+        <h1>Choose what to practice</h1>
+        <p>Loading approved questions…</p>
+      </section>
+    );
+  }
+
   if (!uploads.length && !exams.length && !parts.length) {
     return (
       <section className="panel empty-panel">
-        <h1>{loaded ? 'Chưa có đề sẵn sàng' : 'Đang tải đề đã duyệt…'}</h1>
-        <p>Tải đề lên và duyệt câu hỏi trước khi bắt đầu luyện.</p>
+        {error ? <ErrorAlert>{error}</ErrorAlert> : <>
+          <h1>No documents ready for practice</h1>
+          <p>Upload a document and approve its questions to start practicing.</p>
+        </>}
         <Link className="button button-primary" href="/">
-          Đến thư viện <span>→</span>
+          Go to Library <span>→</span>
         </Link>
-        {error ? <ErrorAlert>{error}</ErrorAlert> : null}
       </section>
     );
   }
 
   return (
     <section className="panel practice-setup">
-      <h1>Chọn mục tiêu luyện tập</h1>
+      <h1>Choose what to practice</h1>
       {error ? <ErrorAlert>{error}</ErrorAlert> : null}
 
       <div className="stack-form">
         <label>
-          Cách luyện
+          Practice mode
           <select disabled={busy} value={scope} onChange={event => {
             setScope(event.currentTarget.value);
             setError('');
           }}>
-            <option value="type" disabled={!filters.length}>Theo dạng câu hỏi</option>
-            <option value="all" disabled={!uploads.length}>Toàn bộ đề đã tải lên</option>
-            <option value="part" disabled={!parts.length}>Một phần</option>
-            <option value="exam" disabled={!parts.length && !exams.length}>Đề ghép</option>
+            <option value="type" disabled={!filters.length}>By question type</option>
+            <option value="all" disabled={!uploads.length}>Entire document</option>
+            <option value="part" disabled={!parts.length}>Single part</option>
+            <option value="exam" disabled={!parts.length && !exams.length}>Custom exam</option>
           </select>
         </label>
         {scope === 'exam' && (
           <label>
-            Đề ghép
+            Custom exam
             <select disabled={busy} value={examId} onChange={event => setExamId(event.currentTarget.value)}>
               {exams.map(item => (
                 <option key={item.id} value={item.id}>
-                  {item.title}{item.ready ? '' : ' · Chưa sẵn sàng'}
+                  {item.title}{item.ready ? '' : ' · Not ready'}
                 </option>
               ))}
-              {parts.length > 0 && <option value="">+ Ghép đề mới</option>}
+              {parts.length > 0 && <option value="">+ Create custom exam</option>}
             </select>
           </label>
         )}
@@ -165,22 +176,20 @@ export function PracticeSetupPage() {
         <form className="stack-form" onSubmit={start}>
           {scope === 'exam' && exam && (
             <>
-              {!exam.ready && <ErrorAlert>Một số phần đã bị xoá hoặc chưa có câu được duyệt.</ErrorAlert>}
+              {!exam.ready && <ErrorAlert>Some parts were deleted or have no approved questions.</ErrorAlert>}
               <ol className="exam-parts">
                 {exam.parts.map(part => <li key={part.id}>{partLabel(part)}</li>)}
               </ol>
-              {!busy && (
-                <ConfirmButton className="button button-danger"
-                  message={`Xoá đề ghép “${exam.title}”? Các đề gốc và phiên luyện vẫn được giữ lại.`}
-                  onConfirm={() => removeExam(exam.id)}>
-                  Xoá đề ghép
-                </ConfirmButton>
-              )}
+              <ConfirmButton className="button button-danger" disabled={busy}
+                message={`Delete the custom exam “${exam.title}”? Your original documents and practice sessions will be kept.`}
+                onConfirm={() => removeExam(exam.id)}>
+                Delete custom exam
+              </ConfirmButton>
             </>
           )}
           {scope === 'part' && (
             <label>
-              Phần đã duyệt
+              Approved part
               <select disabled={busy} value={partId} onChange={event => setPartId(event.currentTarget.value)} required>
                 {parts.map(part => <option key={part.id} value={part.id}>{partLabel(part)}</option>)}
               </select>
@@ -188,7 +197,7 @@ export function PracticeSetupPage() {
           )}
           {(scope === 'type' || scope === 'all') && (
             <label>
-              Đề
+              Document
               <select
                 disabled={busy} value={uploadId}
                 onChange={(event) => {
@@ -202,7 +211,7 @@ export function PracticeSetupPage() {
               >
                 {uploads.map((item) => (
                   <option key={item.id} value={item.id}>
-                    {item.display_title} · {item.item_count} câu
+                    {item.display_title} · {countLabel(item.item_count, 'question')}
                   </option>
                 ))}
               </select>
@@ -233,7 +242,7 @@ export function PracticeSetupPage() {
                 </select>
               </label>
               <label>
-                Dạng câu hỏi
+                Question type
                 <select
                   disabled={busy} value={taskType}
                   onChange={(event) => setTaskType(event.currentTarget.value)}
@@ -254,12 +263,12 @@ export function PracticeSetupPage() {
             type="submit"
             disabled={busy || !canStart}
           >
-            {busy ? 'Đang xử lý…' : 'Bắt đầu phiên →'}
+            {busy ? 'Working…' : 'Start practice session →'}
           </button>
         </form>
       )}
       <p className="fine-print">
-        Chỉ câu hỏi bạn đã duyệt mới được đưa vào phiên. Kết quả phiên không phải điểm IELTS.
+        Practice sessions include only questions you’ve approved. You won’t receive an IELTS band score.
       </p>
     </section>
   );

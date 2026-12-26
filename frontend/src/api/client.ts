@@ -1,27 +1,31 @@
+import type { CurrentUser } from '../types/common.types';
+
 interface ApiErrorShape {
   error?: string;
   code?: string;
 }
 
 interface AuthTokenResponse {
+  user?: CurrentUser;
   accessToken?: string;
   csrfToken?: string;
 }
 
-class ApiError extends Error {
-  constructor(
-    message: string,
-    readonly status: number,
-    readonly code = 'request_failed',
-  ) {
+export class ApiError extends Error {
+  readonly status: number;
+  readonly code: string;
+
+  constructor(message: string, status: number, code = 'request_failed') {
     super(message);
     this.name = 'ApiError';
+    this.status = status;
+    this.code = code;
   }
 }
 
 let accessToken = '';
 let csrfToken = '';
-let refreshRequest: Promise<void> | null = null;
+let refreshRequest: Promise<CurrentUser> | null = null;
 
 function setAuthTokens(
   nextAccessToken: string,
@@ -114,7 +118,7 @@ function isAuthenticationEndpoint(path: string): boolean {
   ].some((endpoint) => path.startsWith(endpoint));
 }
 
-async function refreshAccessToken(): Promise<void> {
+export async function refreshAccessToken(): Promise<CurrentUser> {
   if (refreshRequest) return refreshRequest;
 
   const performRefresh = async () => {
@@ -133,20 +137,22 @@ async function refreshAccessToken(): Promise<void> {
       throw createApiError(response.status, value);
     }
 
-    const result = value as AuthTokenResponse;
-    if (!result.accessToken || !result.csrfToken) {
-      throw new ApiError('Không nhận được thông tin phiên hợp lệ.', 401);
+    const result = value as AuthTokenResponse | null;
+    if (!result?.accessToken || !result.csrfToken || !result.user?.id ||
+        typeof result.user.display_name !== 'string') {
+      throw new ApiError('Could not refresh your session. Please sign in again.', 401);
     }
 
     setAuthTokens(result.accessToken, result.csrfToken);
+    return result.user;
   };
 
   refreshRequest = typeof navigator !== 'undefined' && navigator.locks
-    ? navigator.locks.request('studywell-auth-refresh', performRefresh).then(() => {})
+    ? Promise.resolve(navigator.locks.request('studywell-auth-refresh', performRefresh))
     : performRefresh();
 
   try {
-    await refreshRequest;
+    return await refreshRequest;
   } finally {
     refreshRequest = null;
   }
@@ -167,7 +173,7 @@ function createApiError(status: number, value: unknown): ApiError {
   const error = value && typeof value === 'object' ? value as ApiErrorShape : {};
 
   return new ApiError(
-    error.error ?? `Request không thành công (${status}).`,
+    error.error ?? `Request failed (${status}).`,
     status,
     error.code,
   );
@@ -189,5 +195,5 @@ function notifyAuthenticationExpired(): void {
 }
 
 export function messageOf(error: unknown): string {
-  return error instanceof Error ? error.message : 'Đã xảy ra lỗi. Vui lòng thử lại.';
+  return error instanceof Error ? error.message : 'Something went wrong. Please try again.';
 }

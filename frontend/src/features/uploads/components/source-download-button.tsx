@@ -30,7 +30,7 @@ export function SourceDownloadButton({ upload }: { upload: UploadRecord }) {
   return (
     <>
       <button className="button button-secondary" type="button" disabled={busy} onClick={download}>
-        {busy ? 'Đang tải…' : 'Tải file gốc'}
+        {busy ? 'Downloading…' : 'Download original file'}
       </button>
       {error && <ErrorAlert>{error}</ErrorAlert>}
     </>

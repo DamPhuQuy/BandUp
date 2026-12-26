@@ -1,14 +1,15 @@
 import { type FormEvent, useState } from 'react';
 import { Link, Redirect, useLocation } from 'wouter';
 import { api, messageOf } from '../../api/client';
-import { type CurrentUser, useAuth } from '../../app/auth-context';
+import { useAuth } from '../../app/auth-context';
+import type { CurrentUser } from '../../types/common.types';
 import { ErrorAlert, Layout } from '../../components/layout';
 import { AuthAside } from './components/auth-aside';
 
 export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   const registering = mode === 'register';
-  const title = registering ? 'Tạo tài khoản' : 'Đăng nhập';
-  const { user, setSession } = useAuth();
+  const title = registering ? 'Create account' : 'Sign in';
+  const { user, loading, setSession } = useAuth();
   const [, navigate] = useLocation();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -17,6 +18,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (loading || busy) return;
     setError('');
     setBusy(true);
     const form = new FormData(event.currentTarget);
@@ -49,7 +51,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           <form className="stack-form" onSubmit={(event) => void submit(event)}>
             {registering ? (
               <label>
-                Tên hiển thị
+                Display name
                 <input
                   name="display_name"
                   autoComplete="name"
@@ -69,7 +71,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
               />
             </label>
             <label>
-              Mật khẩu
+              Password
               <input
                 type="password"
                 name="password"
@@ -82,22 +84,22 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
             <button
               className="button button-primary button-wide"
               type="submit"
-              disabled={busy}
+              disabled={loading || busy}
             >
-              {busy ? 'Đang xử lý…' : title} <span aria-hidden="true">→</span>
+              {busy ? 'Please wait…' : title} <span aria-hidden="true">→</span>
             </button>
           </form>
           {registering ? (
             <p className="auth-switch">
-              Đã có tài khoản? <Link href="/login">Đăng nhập</Link>
+              Already have an account? <Link href="/login">Sign in</Link>
             </p>
           ) : (
             <p className="auth-switch">
-              Chưa có tài khoản? <Link href="/register">Tạo tài khoản</Link>
+              New to Studywell? <Link href="/register">Create account</Link>
             </p>
           )}
           <p className="fine-print">
-            Tài liệu và nội dung đã phân tích được lưu riêng theo tài khoản của bạn.
+            Your documents and extracted questions are private to your account.
           </p>
         </div>
       </section>

@@ -15,15 +15,15 @@ export function UploadPanel({
     <section className="panel upload-panel">
       <div className="panel-heading">
         <div>
-          <div className="eyebrow">BẮT ĐẦU TỪ TÀI LIỆU CỦA BẠN</div>
-          <h2>Tải đề lên</h2>
+          <div className="eyebrow">ADD TO YOUR LIBRARY</div>
+          <h2>Upload a document</h2>
         </div>
       </div>
 
       <form className="upload-form" onSubmit={(event) => void onUpload(event)}>
         <label className="dropzone" htmlFor="exam-file">
-          <strong>{selectedFileName || 'Chọn một file để tải lên'}</strong>
-          <span>PDF, DOCX, PNG hoặc JPEG{maxMb !== null && ` · tối đa ${maxMb} MB`}</span>
+          <strong>{selectedFileName || 'Choose a file'}</strong>
+          <span>PDF, DOCX, PNG or JPEG{maxMb !== null && ` · up to ${maxMb} MB`}</span>
           <input
             id="exam-file"
             type="file"
@@ -37,31 +37,40 @@ export function UploadPanel({
         </label>
 
         <label className="title-field">
-          Tên đề <span className="optional">không bắt buộc</span>
+          Document title <span className="optional">optional</span>
           <input
             type="text"
             name="title"
             maxLength={120}
-            placeholder="Ví dụ: Reading practice · tuần 1"
+            placeholder="Reading practice · Week 1"
           />
         </label>
 
         <label className="privacy-consent">
-          <input type="checkbox" name="allow_ai_processing" value="yes" required />
+          <input
+            type="checkbox"
+            name="allow_ai_processing"
+            value="yes"
+            required
+            aria-describedby="ai-processing-details"
+          />
           <span>
-            Tôi đồng ý gửi nội dung tài liệu đến OpenAI để phân tích; nếu OpenAI lỗi, Gemini có thể nhận cùng tài liệu làm dự phòng.
+            I agree to let Studywell send my entire file to OpenAI for analysis. If OpenAI is
+            unavailable or the analysis fails, Studywell may send the contents to Gemini.
           </span>
         </label>
 
+        <p className="fine-print" id="ai-processing-details">
+          When Studywell uses Gemini, it sends the original PDF or image. For DOCX files,
+          Gemini receives only the filename and extracted text. Studywell may automatically
+          resend the document if an error occurs.
+        </p>
+
         <button className="button button-primary" type="submit" disabled={busy}>
-          {busy ? 'Đang tải file…' : 'Tải lên và phân tích'}{' '}
+          {busy ? 'Uploading…' : 'Upload and analyze'}{' '}
           <span aria-hidden="true">→</span>
         </button>
       </form>
-
-      <p className="fine-print">
-        File gốc được giữ trong vùng lưu trữ riêng; chỉ bản phân tích được gửi đến API đã cấu hình. Xem lại preview trước khi lưu cấu trúc vào thư viện.
-      </p>
     </section>
   );
 }

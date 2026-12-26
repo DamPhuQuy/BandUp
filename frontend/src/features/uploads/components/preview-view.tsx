@@ -1,24 +1,29 @@
-import { useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { ConfirmButton, ITEM_TYPES, SKILL_NAMES, StatusBadge } from '../../../components/layout';
 import type { Detail } from '../../../types/upload.types';
-import type { Preview } from '../../../types/exam.types';
-import { locationNote, providerName } from '../../../utils/formatters';
+import type { Preview, PreviewGroup } from '../../../types/exam.types';
+import { countLabel, locationNote, providerName } from '../../../utils/formatters';
 import { confirmation, type PartSelection } from '../selection';
 import { SourceDownloadButton } from './source-download-button';
 
 export function PreviewView({
   detail,
   preview,
+  actionPath,
   onAction,
 }: {
   detail: Detail;
   preview: Preview;
+  actionPath: string;
   onAction: (path: string, method?: string, body?: unknown) => Promise<void>;
 }) {
   const [confirmed, setConfirmed] = useState(false);
   const upload = detail.upload;
+  const saving = Boolean(actionPath);
+  const confirmPath = `/api/uploads/${upload.id}/confirm`;
   const extraction = preview.extraction;
-  const [saving, setSaving] = useState(false);
+  const [showRaw, setShowRaw] = useState(false);
+  const rawJson = useMemo(() => showRaw ? JSON.stringify(extraction, null, 2) : null, [showRaw, extraction]);
   const [selection, setSelection] = useState<PartSelection[]>(() => extraction.stimuli.map(stimulus => ({
     selected: stimulus.groups.some(group => group.questions.length > 0),
     title: '',
@@ -55,7 +60,7 @@ export function PreviewView({
     <>
       {extraction.warnings.length ? (
         <div className="alert alert-error">
-          <strong>Cần chú ý</strong>
+          <strong>Warnings</strong>
           <ul>
             {extraction.warnings.map((warning, index) => (
               <li key={index}>{warning}</li>
@@ -66,14 +71,14 @@ export function PreviewView({
 
       <section className="detail-hero">
         <div>
-          <div className="eyebrow">PREVIEW AI · CHƯA LƯU VÀO CÂU HỎI</div>
+          <div className="eyebrow">AI PREVIEW · QUESTIONS NOT YET SAVED</div>
           <h1>{upload.display_title || upload.original_name}</h1>
           <p>
             {upload.original_name} · {providerName(preview.provider)} /{' '}
-            {preview.model} · {questionCount} câu đã chọn
+            {preview.model} · {countLabel(questionCount, 'question')} selected
           </p>
           {extraction.document_title ? (
-            <p className="muted">Tiêu đề nhận diện: {extraction.document_title}</p>
+            <p className="muted">Detected title · {extraction.document_title}</p>
           ) : null}
         </div>
         <StatusBadge status={upload.status} />
@@ -82,16 +87,18 @@ export function PreviewView({
       <div className="detail-actions">
         <SourceDownloadButton upload={upload} />
         <ConfirmButton
+          disabled={saving}
           className="button button-danger"
-          message="Xoá đề này và preview hiện tại?"
+          message="Delete this document and its preview?"
           onConfirm={() => onAction(`/api/uploads/${upload.id}`, 'DELETE')}
         >
-          Xoá đề
+          Delete document
         </ConfirmButton>
       </div>
 
       <div className="alert alert-info">
-        Chọn các phần và nhóm câu muốn lưu. Sau khi xác nhận, bạn cần duyệt từng câu để luyện tập. Muốn lấy lại nội dung đã bỏ qua, bạn cần tải lại tệp.
+        Select the parts and question groups to save. After you confirm, review and approve the questions before you practice.
+        To import anything you skip, you’ll need to upload the file again.
       </div>
 
       {extraction.stimuli.length ? (
@@ -105,7 +112,7 @@ export function PreviewView({
               key={`${stimulus.title}-${stimulusIndex}`}
             >
               <summary>
-                {stimulus.title || 'Ngữ cảnh chưa có tiêu đề'}{' '}
+                {stimulus.title || 'Untitled part'}{' '}
                 <span>{stimulus.kind}</span>
               </summary>
               <div className="part-fields">
@@ -116,24 +123,24 @@ export function PreviewView({
                       selected: event.currentTarget.checked,
                       groups: part.groups.some(Boolean) ? part.groups : part.groups.map(keep => keep === null ? null : true),
                     })} />
-                  Lưu phần {number}
+                  Save part {number}
                 </label>
                 {selection.length > 1 && part.groups.some(keep => keep !== null) && (
                   <button type="button" className="text-button" disabled={saving}
-                    aria-label={`Chỉ chọn phần này · Phần ${number}`}
+                    aria-label={`Select only this part · Part ${number}`}
                     onClick={() => selectOnly(stimulusIndex)}>
-                    Chỉ chọn phần này
+                    Select only this part
                   </button>
                 )}
                 <label>
-                  Tên phần {number} (tuỳ chọn)
+                  Part {number} title (optional)
                   <input type="text" maxLength={120} disabled={!part.selected || saving}
-                    placeholder={stimulus.title || 'Ví dụ: Reading Passage 2'} value={part.title}
+                    placeholder={stimulus.title || 'e.g. Reading Passage 2'} value={part.title}
                     onChange={event => change(stimulusIndex, { title: event.currentTarget.value })} />
                 </label>
               </div>
               {locationNote(stimulus.source_ref)}
-              <pre>{stimulus.content || 'Không trích xuất được nội dung stimulus.'}</pre>
+              <pre>{stimulus.content || 'No content was extracted for this part.'}</pre>
 
               {stimulus.groups.map((group, groupIndex) => (
                 <section className="preview-group" key={`${group.skill}-${groupIndex}`}>
@@ -144,46 +151,11 @@ export function PreviewView({
                         const groups = part.groups.map((keep, i) => i === groupIndex ? !keep : keep);
                         change(stimulusIndex, { groups, selected: groups.some(Boolean) });
                       }} />
-                    Phần {number}, nhóm {groupIndex + 1} · {group.questions.length} câu ·{' '}
-                    {SKILL_NAMES[group.skill] ?? 'Chưa xác định'} ·{' '}
-                    {ITEM_TYPES[group.task_type] ?? 'Chưa phân loại'}
+                    Part {number}, question group {groupIndex + 1} · {countLabel(group.questions.length, 'question')} ·{' '}
+                    {SKILL_NAMES[group.skill] ?? 'Unspecified'} ·{' '}
+                    {ITEM_TYPES[group.task_type] ?? 'Unclassified'}
                   </label>
-                  {group.instructions ? (
-                    <p className="preview-instructions">{group.instructions}</p>
-                  ) : null}
-                  {locationNote(group.source_ref, 'Nguồn nhóm câu hỏi')}
-
-                  {group.questions.length ? (
-                    group.questions.map((question, questionIndex) => (
-                      <article
-                        className="preview-question"
-                        key={`${question.number}-${questionIndex}`}
-                      >
-                        <header>
-                          <strong>Câu {question.number}</strong>
-                          {locationNote(question.source_ref)}
-                        </header>
-                        <p>{question.prompt || 'Chưa trích xuất được nội dung câu hỏi.'}</p>
-                        {question.options.length ? (
-                          <ul className="preview-options">
-                            {question.options.map((option, optionIndex) => (
-                              <li key={`${option.key}-${optionIndex}`}>
-                                <strong>{option.key}</strong>
-                                <span>{option.text}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : null}
-                        <p className="preview-answer">
-                          <span>Đáp án nguồn:</span>{' '}
-                          {question.answer_text || 'Không thấy answer key trong nguồn'}{' '}
-                          {locationNote(question.answer_source_ref)}
-                        </p>
-                      </article>
-                    ))
-                  ) : (
-                    <p className="muted">Nhóm này chưa có câu hỏi.</p>
-                  )}
+                  <GroupQuestions group={group} />
                 </section>
               ))}
             </details>
@@ -191,14 +163,14 @@ export function PreviewView({
         })
       ) : (
         <section className="empty-state compact">
-          <strong>Không trích xuất được stimulus hoặc câu hỏi.</strong>
-          <p>Bạn có thể phân tích lại hoặc xác nhận preview rỗng, rồi thêm câu thủ công.</p>
+          <strong>No parts or questions were extracted.</strong>
+          <p>Analyze the document again or confirm this empty preview and add questions manually.</p>
         </section>
       )}
 
-      <details className="source-block raw-preview">
-        <summary>Xem JSON đầy đủ</summary>
-        <pre>{JSON.stringify(extraction, null, 2)}</pre>
+      <details className="source-block raw-preview" onToggle={event => setShowRaw(event.currentTarget.open)}>
+        <summary>View full JSON</summary>
+        {showRaw && <pre>{rawJson}</pre>}
       </details>
 
       <div className="preview-actions">
@@ -206,12 +178,7 @@ export function PreviewView({
           onSubmit={async (event) => {
             event.preventDefault();
             if (!confirmed || saving || body.parts?.length === 0) return;
-            setSaving(true);
-            try {
-              await onAction(`/api/uploads/${upload.id}/confirm`, 'POST', body);
-            } finally {
-              setSaving(false);
-            }
+            await onAction(confirmPath, 'POST', body);
           }}
         >
           <label className="privacy-consent">
@@ -222,21 +189,65 @@ export function PreviewView({
               onChange={(event) => setConfirmed(event.currentTarget.checked)}
               required
             />
-            <span>{body.parts?.length === 0 ? 'Chọn ít nhất một phần để lưu.' :
-              `Tôi đã xem và muốn lưu ${body.parts?.length ?? selection.length} phần (${questionCount} câu) vào thư viện.`}</span>
+            <span>{body.parts?.length === 0 ? 'Select at least one part to save.' :
+              `I’ve checked my selection and want to save ${countLabel(body.parts?.length ?? selection.length, 'part')} (${countLabel(questionCount, 'question')}) to my Library.`}</span>
           </label>
           <button className="button button-primary" type="submit" disabled={!confirmed || saving}>
-            {saving ? 'Đang lưu…' : 'Xác nhận preview và lưu'} <span aria-hidden="true">→</span>
+            {actionPath === confirmPath ? 'Saving…' : 'Confirm and save'} <span aria-hidden="true">→</span>
           </button>
         </form>
 
         <ConfirmButton
-          message="Bỏ preview này và gửi lại tài liệu đến OpenAI; Gemini sẽ được thử nếu OpenAI lỗi?"
+          disabled={saving}
+          message="Discard this preview and resend the document to OpenAI or Gemini for analysis?"
           onConfirm={() => onAction(`/api/uploads/${upload.id}/retry-preview`)}
         >
-          Phân tích lại
+          Analyze again
         </ConfirmButton>
       </div>
     </>
   );
 }
+
+const GroupQuestions = memo(function GroupQuestions({ group }: { group: PreviewGroup }) {
+  return (
+    <>
+      {group.instructions ? (
+        <p className="preview-instructions">{group.instructions}</p>
+      ) : null}
+      {locationNote(group.source_ref, 'Question group source')}
+
+      {group.questions.length ? (
+        group.questions.map((question, questionIndex) => (
+          <article
+            className="preview-question"
+            key={`${question.number}-${questionIndex}`}
+          >
+            <header>
+              <strong>Question {question.number}</strong>
+              {locationNote(question.source_ref)}
+            </header>
+            <p>{question.prompt || 'No question text was extracted.'}</p>
+            {question.options.length ? (
+              <ul className="preview-options">
+                {question.options.map((option, optionIndex) => (
+                  <li key={`${option.key}-${optionIndex}`}>
+                    <strong>{option.key}</strong>
+                    <span>{option.text}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <p className="preview-answer">
+              <span>Answer from the document ·</span>{' '}
+              {question.answer_text || 'No answer key found'}{' '}
+              {locationNote(question.answer_source_ref)}
+            </p>
+          </article>
+        ))
+      ) : (
+        <p className="muted">This group has no questions.</p>
+      )}
+    </>
+  );
+});

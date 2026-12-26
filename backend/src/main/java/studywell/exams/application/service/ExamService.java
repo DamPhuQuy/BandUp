@@ -53,7 +53,7 @@ public class ExamService implements ExamUseCase {
             throw new DomainException(
                 Kind.INVALID,
                 "duplicate_part",
-                "Mỗi phần chỉ được chọn một lần."
+                "You can select each part only once."
             );
         }
         long count = repository.lockAndCountQuestions(userId, stimulusIds);
@@ -61,14 +61,14 @@ public class ExamService implements ExamUseCase {
             throw new DomainException(
                 Kind.CONFLICT,
                 "part_unavailable",
-                "Có phần không còn sẵn sàng. Hãy kiểm tra lại tài liệu đã duyệt."
+                "A part is no longer available. Check your approved documents."
             );
         }
         if (count > MAX_QUESTIONS) {
             throw new DomainException(
                 Kind.INVALID,
                 "exam_too_large",
-                "Mỗi đề tối đa 2.000 câu hỏi."
+                "A custom exam can have up to 2,000 questions."
             );
         }
         String id = UUID.randomUUID().toString();
@@ -83,7 +83,7 @@ public class ExamService implements ExamUseCase {
     @Transactional
     public void delete(String userId, String examId) {
         if (!repository.delete(userId, examId)) {
-            throw new DomainException(Kind.NOT_FOUND, "exam_not_found", "Không tìm thấy đề ghép.");
+            throw new DomainException(Kind.NOT_FOUND, "exam_not_found", "Custom exam not found.");
         }
     }
 }

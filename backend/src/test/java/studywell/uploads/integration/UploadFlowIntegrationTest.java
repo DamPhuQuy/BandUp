@@ -335,6 +335,7 @@ class UploadFlowIntegrationTest extends JpaIntegrationTest {
         var result = uploads.bulkApprove(OWNER, id);
         assertEquals(1, result.get("approved"));
         assertEquals(1, result.get("skipped"));
+        assertEquals("1 question approved. 1 question still needs review.", result.get("notice"));
         assertEquals("needs_review", uploads.list(OWNER).getFirst().status());
         assertEquals(1L, uploads.list(OWNER).getFirst().approved_count());
         uploads.delete(OWNER, id);

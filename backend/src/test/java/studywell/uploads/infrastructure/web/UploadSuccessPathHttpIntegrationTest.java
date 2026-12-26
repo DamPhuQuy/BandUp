@@ -107,12 +107,24 @@ class UploadSuccessPathHttpIntegrationTest {
         );
         byte[] source = {(byte) 0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 4, 5, 6};
 
+        var rejected = send(
+            "POST",
+            "/api/uploads",
+            origin,
+            owner,
+            multipart(source, false),
+            "multipart/form-data; boundary=StudyWellBoundary"
+        );
+        assertEquals(400, rejected.statusCode());
+        assertEquals("provider_consent_required", readJson(rejected.body()).get("code"));
+        assertEquals(List.of(), get(origin, owner, "/api/uploads").get("uploads"));
+
         HttpResponse<byte[]> created = send(
             "POST",
             "/api/uploads",
             origin,
             owner,
-            multipart(source),
+            multipart(source, true),
             "multipart/form-data; boundary=StudyWellBoundary"
         );
         assertEquals(201, created.statusCode());
@@ -341,7 +353,7 @@ class UploadSuccessPathHttpIntegrationTest {
             "/api/uploads",
             origin,
             auth,
-            multipart(png),
+            multipart(png, true),
             "multipart/form-data; boundary=StudyWellBoundary"
         );
         String id = readJson(response.body()).get("id").toString();
@@ -444,18 +456,20 @@ class UploadSuccessPathHttpIntegrationTest {
         return http.send(request.build(), HttpResponse.BodyHandlers.ofByteArray());
     }
 
-    private byte[] multipart(byte[] file) throws Exception {
+    private byte[] multipart(byte[] file, boolean consent) throws Exception {
         ByteArrayOutputStream body = new ByteArrayOutputStream();
         writePart(
             body,
             "--StudyWellBoundary\r\nContent-Disposition: form-data; name=\"title\"\r\n"
                 + "\r\nHTTP success fixture\r\n"
         );
-        writePart(
-            body,
-            "--StudyWellBoundary\r\nContent-Disposition: form-data; "
-                + "name=\"allow_ai_processing\"\r\n\r\nyes\r\n"
-        );
+        if (consent) {
+            writePart(
+                body,
+                "--StudyWellBoundary\r\nContent-Disposition: form-data; "
+                    + "name=\"allow_ai_processing\"\r\n\r\nyes\r\n"
+            );
+        }
         writePart(
             body,
             "--StudyWellBoundary\r\nContent-Disposition: form-data; "

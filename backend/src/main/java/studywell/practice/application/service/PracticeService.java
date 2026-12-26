@@ -58,7 +58,7 @@ public class PracticeService implements PracticeUseCase {
             throw new DomainException(
                 Kind.INVALID,
                 "invalid_practice_filter",
-                "Chọn lại đề, phần luyện hoặc dạng câu hỏi."
+                "Choose a valid document, custom exam, part, or question type."
             );
         }
         return transactions.execute(status -> {
@@ -69,7 +69,7 @@ public class PracticeService implements PracticeUseCase {
                 throw new DomainException(
                     Kind.CONFLICT,
                     "too_many_questions",
-                    "Một phiên luyện tối đa 2.000 câu."
+                    "A practice session can have up to 2,000 questions."
                 );
             if (request.exam_id() != null && items.stream().map(item -> item.stimulusId())
                 .distinct().count() != items.getFirst().partCount())
@@ -113,14 +113,14 @@ public class PracticeService implements PracticeUseCase {
             throw new DomainException(
                 Kind.INVALID,
                 "invalid_answer_request",
-                "Tải lại phiên luyện rồi thử lại."
+                "Reload the practice session and try again."
             );
         }
         if (answer == null || answer.replace(",", "").isBlank()) {
             throw new DomainException(
                 Kind.INVALID,
                 "empty_answer",
-                "Chọn hoặc nhập câu trả lời trước khi gửi."
+                "Select or enter an answer before submitting."
             );
         }
         return transactions.execute(status -> {
@@ -148,10 +148,10 @@ public class PracticeService implements PracticeUseCase {
 
     private static String notice(Integer correct, String answerText) {
         if (correct == null)
-            return "Đã lưu câu trả lời. File không có đáp án để tự chấm câu này.";
+            return "Answer saved. The document has no answer key for this question.";
         if (correct == 1)
-            return "Chính xác. Câu trả lời đã được lưu.";
-        return "Chưa đúng. Đáp án trong tài liệu: " + answerText + ".";
+            return "Correct. Your answer has been saved.";
+        return "Incorrect. The document lists “" + answerText + "” as the answer.";
     }
 
     @Override
@@ -163,7 +163,7 @@ public class PracticeService implements PracticeUseCase {
         return new DomainException(
             Kind.CONFLICT,
             "no_matching_questions",
-            "Không có câu đã duyệt khớp lựa chọn này."
+            "No approved questions match your selection."
         );
     }
 
@@ -171,7 +171,7 @@ public class PracticeService implements PracticeUseCase {
         return new DomainException(
             Kind.NOT_FOUND,
             "session_not_found",
-            "Phiên luyện không tồn tại hoặc không thuộc tài khoản của bạn."
+            "We couldn't find this practice session in your account."
         );
     }
 
@@ -179,7 +179,7 @@ public class PracticeService implements PracticeUseCase {
         return new DomainException(
             Kind.CONFLICT,
             "session_not_available",
-            "Phiên luyện không tồn tại hoặc đã hoàn thành."
+            "This practice session is missing or already complete."
         );
     }
 

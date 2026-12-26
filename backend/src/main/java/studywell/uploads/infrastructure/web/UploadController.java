@@ -61,14 +61,14 @@ public class UploadController {
     @ExceptionHandler(MultipartException.class)
     public ResponseEntity<Map<String, String>> invalidMultipart() {
         return ResponseEntity.badRequest().body(
-            Map.of("error", "Không đọc được dữ liệu biểu mẫu.", "code", "invalid_multipart")
+            Map.of("error", "We couldn't read the form data.", "code", "invalid_multipart")
         );
     }
 
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<Map<String, String>> oversizedMultipart() {
         return ResponseEntity.status(413).body(
-            Map.of("error", "Request vượt giới hạn dung lượng.", "code", "request_too_large")
+            Map.of("error", "The request is too large.", "code", "request_too_large")
         );
     }
 
@@ -90,7 +90,7 @@ public class UploadController {
         if (file == null)
             throw UploadErrors.badRequest(
                 "upload_file_required",
-                "Chọn một file PDF, DOCX, PNG hoặc JPEG."
+                "Choose a PDF, DOCX, PNG, or JPEG file."
             );
         return ResponseEntity.status(201).body(
             uploads.create(

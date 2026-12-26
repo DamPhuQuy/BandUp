@@ -1,6 +1,6 @@
 import type { FormEvent } from 'react';
 import type { PracticeItem } from '../../../types/practice.types';
-import { decodeOptions } from '../../../utils/formatters';
+import { decodeOptions } from '../../../utils/parse';
 
 export function PracticeQuestionCard({
   item,
@@ -27,13 +27,13 @@ export function PracticeQuestionCard({
     <>
       {contextContent ? (
         <details className="practice-context">
-          <summary>{item.stimulus_title || 'Ngữ cảnh'}</summary>
+          <summary>{item.stimulus_title || 'Context'}</summary>
           <pre>{contextContent}</pre>
         </details>
       ) : null}
 
       <article className="practice-question">
-        <div className="question-number">CÂU {item.number}</div>
+        <div className="question-number">QUESTION {item.number}</div>
         <h2>{item.prompt}</h2>
 
         <form onSubmit={onSubmit}>
@@ -45,6 +45,7 @@ export function PracticeQuestionCard({
                     type={multi ? 'checkbox' : 'radio'}
                     name={multi ? 'answers' : 'answer'}
                     value={option.key}
+                    disabled={busy}
                     checked={multi ? answers.includes(option.key) : answer === option.key}
                     onChange={(event) => {
                       const isChecked = event.currentTarget.checked;
@@ -75,18 +76,19 @@ export function PracticeQuestionCard({
                 required
                 autoComplete="off"
                 value={answer}
+                disabled={busy}
                 onChange={(event) => onAnswerChange(event.currentTarget.value)}
               />
             </label>
           )}
 
           <button className="button button-primary" type="submit" disabled={busy}>
-            {busy ? 'Đang lưu…' : 'Gửi câu trả lời'} <span>→</span>
+            {busy ? 'Saving…' : 'Submit answer'} <span>→</span>
           </button>
         </form>
 
         <p className="fine-print">
-          Phiên luyện không tạo điểm band. Câu không có đáp án trong file sẽ được lưu nhưng không tự chấm.
+          Practice sessions don’t give you an IELTS band score. If the document has no answer key for a question, we’ll save your answer without scoring it.
         </p>
       </article>
     </>

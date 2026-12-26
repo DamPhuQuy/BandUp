@@ -197,7 +197,7 @@ class PracticeServiceTest extends JpaIntegrationTest {
         assertFalse(json.get("items").get(0).has("answer_text"));
         assertTrue(json.get("session").has("exam_title"));
         assertEquals(
-            "Chính xác. Câu trả lời đã được lưu.",
+            "Correct. Your answer has been saved.",
             practice.submit(OWNER, sessionId, ITEM, "a").notice()
         );
         assertEquals(
@@ -217,6 +217,21 @@ class PracticeServiceTest extends JpaIntegrationTest {
         assertEquals(1, row.correct());
         assertEquals(1, row.scored());
         assertTrue(practice.history(OTHER).rows().isEmpty());
+    }
+
+    @Test
+    void singleChoiceGradesTheLetterWhenTheAnswerKeyAlsoPrintsTheOption() {
+        jdbc.update("""
+            update items set task_type='multiple_choice_single', answer_text='B — a library',
+                options_json='[{"key":"A","text":"a shop."},{"key":"B","text":"a library."}]'
+            where id=?
+            """, ITEM);
+        for (String choice : List.of("A", "B", "B — a library")) {
+            String id = practice.start(OWNER, UPLOAD, "reading", "multiple_choice_single")
+                .sessionId();
+            var result = practice.submit(OWNER, id, ITEM, choice).data();
+            assertEquals(choice.equals("A") ? 0 : 1, result.attempts().getFirst().is_correct());
+        }
     }
 
     @Test

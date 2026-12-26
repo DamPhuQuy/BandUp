@@ -2,6 +2,7 @@ package studywell.uploads.domain.model;
 
 import static studywell.shared.model.QuestionMetadata.SKILLS;
 import static studywell.shared.model.QuestionMetadata.TASK_TYPES;
+import static studywell.shared.model.QuestionMetadata.answerKey;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,13 +34,13 @@ public record ItemReview(
         if (!SKILLS.contains(skill) || !TASK_TYPES.contains(type))
             throw UploadErrors.badRequest(
                 "invalid_metadata",
-                "Chọn skill và dạng câu hỏi trong danh sách."
+                "Select a skill and question type from the list."
             );
         prompt = string(prompt).trim();
         if (prompt.isEmpty())
             throw UploadErrors.badRequest(
                 "empty_prompt",
-                "Nhập nội dung câu hỏi trước khi lưu."
+                "Enter the question before saving."
             );
         var options = parseOptionLines(string(optionsText));
         answer = string(answer).trim();
@@ -60,7 +61,7 @@ public record ItemReview(
         List<Map<String, String>> options = new ArrayList<>();
         for (String line : value.split("\\r?\\n")) {
             java.util.regex.Matcher matcher = java.util.regex.Pattern.compile(
-                "^\\s*([A-H])\\s*[.)\\]:-]\\s*(.*?)\\s*$",
+                "^\\s*([A-H]|TRUE|FALSE|YES|NO|NOT GIVEN)\\s*[.)\\]:-]\\s*(.*?)\\s*$",
                 java.util.regex.Pattern.CASE_INSENSITIVE
             ).matcher(line);
             if (matcher.matches())
@@ -115,7 +116,7 @@ public record ItemReview(
         java.util.regex.Matcher match = java.util.regex.Pattern.compile(
             "^\\s*([A-H](?:\\s*[,/&]\\s*[A-H])*)\\s*$",
             java.util.regex.Pattern.CASE_INSENSITIVE
-        ).matcher(answer == null ? "" : answer);
+        ).matcher(answerKey(taskType, string(answer).trim()));
         if (match.matches()) {
             for (String key : match.group(1).split("\\s*[,/&]\\s*")) {
                 if (!keys.contains(key.toUpperCase()))
@@ -127,12 +128,12 @@ public record ItemReview(
 
     private static String issueMessage(String issue) {
         return switch (issue) {
-            case "missing_metadata" -> "Chọn skill và dạng câu hỏi trước khi duyệt.";
-            case "invalid_options" -> "Câu multiple choice cần ít nhất hai lựa chọn với ký tự " +
-                "không trùng nhau.";
-            case "invalid_answer_key" -> "Đáp án phải dùng ký tự của các lựa chọn đã nhập.";
-            case "empty_prompt" -> "Nhập nội dung câu hỏi trước khi duyệt.";
-            default -> "Chọn skill và dạng câu hỏi trong danh sách.";
+            case "missing_metadata" -> "Select a skill and question type before approving.";
+            case "invalid_options" -> "Multiple-choice questions need at least " +
+                "two options with distinct labels.";
+            case "invalid_answer_key" -> "Use only the listed option letters in the answer key.";
+            case "empty_prompt" -> "Enter the question before approving.";
+            default -> "Select a skill and question type from the list.";
         };
     }
     private static String string(Object value) {

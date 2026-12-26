@@ -20,7 +20,7 @@ interface PracticeSessionRepository extends JpaRepository<PracticeSession, Strin
     Optional<PracticeSession> lockActive(String userId, String id);
 
     @Query("""
-        select i.id, i.answerText from SessionItem si
+        select i.id, i.answerText, i.taskType from SessionItem si
         join ExamItem i on i.id = si.key.itemId
         where si.key.sessionId = :id and si.position = :position
         """)

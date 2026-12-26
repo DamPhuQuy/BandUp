@@ -76,19 +76,19 @@ public class UploadService implements UploadUseCase {
         if (!consent)
             throw UploadErrors.badRequest(
                 "provider_consent_required",
-                "Xác nhận gửi file đến OpenAI và có thể gửi đến Gemini " +
-                    "khi fallback trước khi tải lên."
+                "Before uploading, confirm that you agree to send this document to " +
+                    "OpenAI and possibly Gemini for analysis."
             );
         if (bytes == null || bytes.length == 0)
             throw UploadErrors.badRequest(
                 "empty_upload",
-                "File này không có nội dung."
+                "This file is empty."
             );
         if (bytes.length > maxBytes)
             throw new DomainException(
                 DomainException.Kind.TOO_LARGE,
                 "upload_too_large",
-                "Dung lượng file vượt giới hạn cho phép."
+                "This file exceeds the upload limit."
             );
         UploadValidator.Validated valid = UploadValidator.validate(filename, bytes);
         String uploadId = UUID.randomUUID().toString();
@@ -120,19 +120,19 @@ public class UploadService implements UploadUseCase {
     }
 
     public UploadSource source(String userId, String uploadId) throws IOException {
-        requireId(uploadId, "Tài liệu không tồn tại.");
+        requireId(uploadId, "Document not found.");
         var row = ownerUpload(userId, uploadId);
         byte[] bytes = files.read(row.getStoredPath());
         if (bytes == null)
             throw UploadErrors.notFound(
                 "source_missing",
-                "File gốc hiện không có sẵn."
+                "The original file is unavailable."
             );
         return new UploadSource(row.getOriginalName(), bytes);
     }
 
     public void delete(String userId, String uploadId) throws IOException {
-        requireId(uploadId, "Đề không tồn tại.");
+        requireId(uploadId, "Document not found.");
         var row = ownerUpload(userId, uploadId);
         repository.delete(userId, uploadId);
         files.deletePreview(userId, uploadId);
@@ -140,7 +140,7 @@ public class UploadService implements UploadUseCase {
     }
 
     public Map<String, Object> detail(String userId, String uploadId) throws IOException {
-        requireId(uploadId, "Tài liệu không tồn tại.");
+        requireId(uploadId, "Document not found.");
         var upload = new UploadView(ownerUpload(userId, uploadId), null, null);
         if (upload.preview_pending() == 1)
             return previewDetail(
@@ -179,8 +179,8 @@ public class UploadService implements UploadUseCase {
                     "mode",
                     "preview_recovery",
                     "recoveryReason",
-                    "Preview chưa được lưu hoặc không còn đọc được. Chạy lại phân tích " +
-                        "để tạo preview mới."
+                    "The preview is missing or unreadable. " +
+                        "Run the analysis again to create a new preview."
                 );
             return Map.of(
                 "upload",
@@ -198,7 +198,8 @@ public class UploadService implements UploadUseCase {
                 "mode",
                 "preview_recovery",
                 "recoveryReason",
-                "Không thể đọc kết quả phân tích. Chạy lại phân tích để tạo " + "preview mới."
+                "We couldn't read the analysis results. " +
+                    "Run the analysis again to create a new preview."
             );
         }
     }
@@ -210,17 +211,17 @@ public class UploadService implements UploadUseCase {
         boolean confirmed,
         List<?> parts
     ) throws IOException {
-        requireId(uploadId, "Đề không tồn tại.");
+        requireId(uploadId, "Document not found.");
         if (!confirmed)
             throw UploadErrors.badRequest(
                 "preview_confirmation_required",
-                "Đánh dấu xác nhận sau khi rà soát kết quả."
+                "Review the results, then check the box to confirm."
             );
         var upload = lockOwned(userId, uploadId);
         if (upload.getPreviewPending() != 1)
             throw UploadErrors.conflict(
                 "preview_already_processed",
-                "Tải lại trang để xem trạng thái hiện tại."
+                "Reload the page to see the current status."
             );
         Map<String, Object> preview;
         try {
@@ -233,7 +234,7 @@ public class UploadService implements UploadUseCase {
         } catch (Exception ex) {
             throw UploadErrors.conflict(
                 "preview_invalid",
-                "Chạy lại phân tích để tạo preview mới."
+                "Run the analysis again to create a new preview."
             );
         }
         if (parts != null) {
@@ -243,7 +244,7 @@ public class UploadService implements UploadUseCase {
             } catch (IllegalArgumentException ex) {
                 throw UploadErrors.badRequest(
                     "invalid_preview_selection",
-                    "Chọn phần và nhóm câu hỏi hợp lệ trong bản xem trước."
+                    "Select valid parts and question groups in the preview."
                 );
             }
             preview.put("extraction", extraction);
@@ -264,14 +265,14 @@ public class UploadService implements UploadUseCase {
 
     @Transactional
     public void retry(String userId, String uploadId, boolean previewRetry) throws IOException {
-        requireId(uploadId, "Đề không tồn tại.");
+        requireId(uploadId, "Document not found.");
         String attemptId = UUID.randomUUID().toString();
         if (!repository.requeue(userId, uploadId, attemptId, previewRetry))
             throw UploadErrors.conflict(
                 "retry_not_available",
                 previewRetry
-                    ? "Preview không còn ở trạng thái chờ xác nhận."
-                    : "Chỉ đề bị lỗi mới có thể phân tích lại."
+                    ? "The preview is no longer awaiting confirmation."
+                    : "You can only retry the analysis if it failed."
             );
         files.deletePreview(userId, uploadId);
         enqueueAfterCommit(uploadId, attemptId);
@@ -279,11 +280,11 @@ public class UploadService implements UploadUseCase {
 
     @Transactional
     public Map<String, Object> bulkApprove(String userId, String uploadId) {
-        requireId(uploadId, "Đề không tồn tại.");
+        requireId(uploadId, "Document not found.");
         if (lockOwned(userId, uploadId).getPreviewPending() == 1) {
             throw UploadErrors.conflict(
                 "bulk_approval_unavailable",
-                "Preview đang chờ xác nhận hoặc đề không còn khả dụng."
+                "The preview is awaiting confirmation or the document is unavailable."
             );
         }
         var rows = repository.pendingItems(uploadId);
@@ -304,30 +305,30 @@ public class UploadService implements UploadUseCase {
             }
         }
         repository.updateStatus(uploadId);
-        String notice =
-            approved > 0 && skipped > 0
-                ? "Đã duyệt " + approved + " câu. " + skipped + " câu còn lại cần bạn rà soát."
-                : approved > 0
-                    ? "Đã duyệt " + approved + " câu."
-                    : skipped > 0
-                        ? "Chưa duyệt câu nào. " + skipped + " câu còn lại cần bạn rà soát."
-                        : "Không có câu nào đang chờ duyệt.";
+        String notice = approved == 1 ? "1 question approved." : approved + " questions approved.";
+        if (skipped > 0) {
+            notice += skipped == 1
+                ? " 1 question still needs review."
+                : " " + skipped + " questions still need review.";
+        } else if (approved == 0) {
+            notice = "No questions are waiting for approval.";
+        }
         return Map.of("approved", approved, "skipped", skipped, "notice", notice);
     }
 
     @Transactional
     public void addManualItem(String userId, String uploadId) {
-        requireId(uploadId, "Đề không tồn tại.");
+        requireId(uploadId, "Document not found.");
         repository.addManualItem(lockOwned(userId, uploadId));
     }
     @Transactional
     public Map<String, String> reviewItem(String userId, String itemId, ReviewItem body) {
-        requireId(itemId, "Câu hỏi không tồn tại.");
+        requireId(itemId, "Question not found.");
         var item = repository.findOwnedItem(userId, itemId)
             .orElseThrow(
                 () -> UploadErrors.notFound(
                     "item_not_found",
-                    "Câu hỏi không tồn tại hoặc không thuộc tài khoản của bạn."
+                    "We couldn't find this question in your account."
                 )
             );
         boolean approve = "approve".equals(body.action());
@@ -347,8 +348,8 @@ public class UploadService implements UploadUseCase {
             item.getUploadId(),
             "notice",
             approve
-                ? "Câu hỏi đã được duyệt và có thể dùng để luyện."
-                : "Đã lưu chỉnh sửa. Câu hỏi vẫn đang ở trạng thái cần rà soát."
+                ? "Question approved and ready for practice."
+                : "Changes saved. This question still needs review."
         );
     }
 
@@ -415,7 +416,7 @@ public class UploadService implements UploadUseCase {
     private static DomainException missingUpload() {
         return UploadErrors.notFound(
             "upload_not_found",
-            "Tài liệu không tồn tại hoặc không thuộc tài khoản của bạn."
+            "We couldn't find this document in your account."
         );
     }
 }

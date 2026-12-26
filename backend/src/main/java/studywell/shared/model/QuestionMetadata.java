@@ -22,6 +22,13 @@ public final class QuestionMetadata {
         "yes_no_not_given"
     );
 
+    // Printed answer keys may repeat the option after its letter, e.g. "B — a library".
+    public static String answerKey(String taskType, String answer) {
+        return "multiple_choice_single".equals(taskType)
+            ? answer.replaceFirst("(?i)^([a-h])\\s+[-–—]\\s+.+$", "$1")
+            : answer;
+    }
+
     private QuestionMetadata() {
     }
 }

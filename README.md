@@ -14,7 +14,7 @@ Replace legacy `LP_*` settings with the names in [`.env.example`](.env.example).
 
 Copy `.env.example` to `.env`. Set `DB_PASSWORD` and generate `JWT_SECRET` with `openssl rand -base64 48`. For an existing installation, keep the current database password and JWT secret. Add an OpenAI or Gemini API key to enable document analysis. The default model for either provider can be overridden in `.env`.
 
-Use the root `.env` for secrets and overrides. Exported variables take precedence. [docker-compose.yml](docker-compose.yml) defines the services, their defaults and the variables passed to Spring Boot under `web.environment`. Local runs use the defaults in [application.yaml](backend/src/main/resources/application.yaml) and [vite.config.ts](vite.config.ts).
+Use the root `.env` for secrets and overrides. Exported variables take precedence. [docker-compose.yml](docker-compose.yml) defines the services, their defaults and the variables passed to Spring Boot under `web.environment`. Local runs use the defaults in [application.yaml](backend/src/main/resources/application.yaml) and [frontend/vite.config.ts](frontend/vite.config.ts).
 
 ```bash
 docker compose config --quiet
@@ -50,12 +50,13 @@ docker compose -f docker-compose.dev.yml --profile dev down
 Use Java 25, Node 26, PostgreSQL and Redis. Configure their local addresses and credentials in the same `.env`. Spring reads it as a Java properties file. Use unquoted values as in the sample, or export credentials through the process environment. Run these commands from the repository root in separate terminals.
 
 ```bash
-npm run dev:backend
+./backend/gradlew -p backend bootRun
 ```
 
 ```bash
+cd frontend
 npm ci
-npm run dev:frontend
+npm run dev
 ```
 
 Open the address set by `DEV_HOST` and `DEV_PORT`. Vite forwards same-origin API requests to the configured app host and port. Set `DEV_PROXY_URL` to target another server. Set `DB_URL` to use the same JDBC connection string in either runtime. When it is unset, Spring connects using `DB_HOST`, `DB_PORT`, and `DB_NAME` locally and Compose targets the `postgres` service inside Docker.
@@ -64,9 +65,9 @@ The API reports the effective file limit to React. Set `MAX_REQUEST_MB` above `M
 
 ## AI extraction and confirmation flow
 
-- Each upload requires consent to send its contents to OpenAI for analysis and to Gemini if OpenAI fails.
-- OpenAI Responses API runs first. If the request or schema validation fails, Gemini Generate Content receives the source and extraction schema.
-- PDF and image inputs are sent directly to either provider. OpenAI receives DOCX as a document; the Gemini fallback reads text and tables from Word XML. Embedded DOCX images are not extracted by that fallback.
+- Uploads require consent to send the source document for analysis. Automatic and manual retries can send the source again.
+- Studywell tries OpenAI first when configured. It can use Gemini if OpenAI is unavailable or the request or schema validation fails.
+- Studywell sends the full PDF or image to each provider it calls. For DOCX, OpenAI receives the original document and Gemini receives the filename and text extracted from Word paragraphs and tables, excluding embedded images.
 - The application validates the structured result and stores it in a private preview file. The owner reviews the nested stimulus → question-group → question preview and explicitly confirms it before extracted content is written to PostgreSQL. Each question still needs review and approval before practice.
 - If both providers fail, the upload remains available with a retry action. API keys are read from environment variables and are never returned to the browser or stored in the database/preview.
 
@@ -74,13 +75,22 @@ The model output is a human-review preview. Schema validation does not establish
 
 ## Importing a passage and building a practice exam
 
-Upload a single passage or a full document. In the preview, use **Chỉ chọn phần này** for one passage or check the parts and question groups you want, optionally rename a part (for example, “Reading Passage 2”), then confirm and review the saved questions. Selection applies to the extracted questions. The AI provider still receives the uploaded document and the private original remains intact. Confirming discards the preview. To import a skipped part later, upload the source again.
+Upload a single passage or a full document. In the preview, use **Select only this part** for one passage or check the parts and question groups you want, optionally rename a part (for example, “Reading Passage 2”), then confirm and review the saved questions. Selection applies to the extracted questions. The AI provider still receives the uploaded document and the private original remains intact. Confirming discards the preview. To import a skipped part later, upload the source again.
 
-Under **Luyện tập → Cách luyện**, choose **Một phần**, the whole reviewed document, a question type, or **Đề ghép**. A composed exam references up to 300 distinct parts and 2,000 questions in the order you choose. Deleting a composed exam preserves its sources and sessions. Deleting a source removes practice sessions containing its questions and makes linked exams unavailable.
+Under **Practice → Practice mode**, choose **Single part**, **Entire document**, **By question type**, or **Custom exam**. A custom exam references up to 300 distinct parts and 2,000 questions in the order you choose. Deleting a custom exam preserves its sources and sessions. Deleting a source removes practice sessions containing its questions and makes linked exams unavailable.
 
 - `POST /api/uploads/{id}/confirm` accepts `{"confirmed":true,"parts":[{"index":1,"title":"Reading Passage 2","group_indices":[0,1]}]}`. Indices refer to the zero-based preview arrays. Omit `group_indices` for every group in the part, or omit `parts` for full import.
 - `GET /api/exams` lists available parts from completed uploads and saved exams for the current account. Use `POST /api/exams` with `{"title":"Reading","stimulus_ids":["…","…"]}` to save an order, or `DELETE /api/exams/{id}` to remove it.
 - `POST /api/practice/start` accepts one of `{"stimulus_id":"…"}`, `{"exam_id":"…"}`, `{"upload_id":"…","scope":"all"}`, or the existing upload, skill and task type filter.
+
+## Frontend checks
+
+Run these commands in `frontend/` after `npm ci`. `npm test` runs the TypeScript check and the frontend tests. The production build writes to `frontend/dist/`.
+
+```bash
+npm test
+npm run build
+```
 
 ## Backend structure and checks
 
@@ -88,10 +98,9 @@ The backend follows the [GDSC Spring Boot module layout](https://github.com/dscd
 
 ```bash
 ./backend/gradlew -p backend clean check bootJar
-npm run typecheck:frontend
 ```
 
-The JAR is written to `backend/build/libs/app.jar`. Run `npm start` from the repository root so Spring can load local overrides. Run `./backend/gradlew -p backend spotlessApply` to format Java. Spotless checks the 100-character limit, and ArchUnit checks the dependency rules.
+Run `java -jar backend/build/libs/app.jar` from the repository root so Spring can load local overrides. Run `./backend/gradlew -p backend spotlessApply` to format Java. Spotless checks the 100-character limit, and ArchUnit checks the dependency rules.
 
 Production code lives in `backend/src/main/java/studywell`.
 

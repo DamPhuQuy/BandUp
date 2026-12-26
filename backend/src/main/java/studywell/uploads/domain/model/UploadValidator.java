@@ -19,7 +19,7 @@ public final class UploadValidator {
         String basename = filename == null ? "" : filename.replace('\\', '/');
         basename = basename.substring(basename.lastIndexOf('/') + 1);
         if (basename.isBlank() || basename.length() > 200 || basename.contains(":")) {
-            throw UploadErrors.unsupported("Tên file không hợp lệ.");
+            throw UploadErrors.unsupported("Invalid file name.");
         }
         String extension = basename.contains(".")
             ? basename.substring(basename.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT)
@@ -33,7 +33,7 @@ public final class UploadValidator {
             default -> null;
         };
         if (type == null || !signature(extension, bytes)) {
-            throw UploadErrors.unsupported("Chỉ nhận PDF, DOCX, PNG hoặc JPEG đúng định dạng.");
+            throw UploadErrors.unsupported("Choose a valid PDF, DOCX, PNG, or JPEG file.");
         }
         if (extension.equals("docx"))
             validateDocx(bytes);
@@ -97,11 +97,11 @@ public final class UploadValidator {
             }
         } catch (IOException ex) {
             throw UploadErrors.unsupported(
-                "File DOCX không hợp lệ hoặc vượt giới hạn cấu trúc nội bộ."
+                "This DOCX file is invalid or too large to unpack."
             );
         }
         if (!document || !contentTypes) {
-            throw UploadErrors.unsupported("File DOCX thiếu nội dung tài liệu hợp lệ.");
+            throw UploadErrors.unsupported("This DOCX file is missing required content.");
         }
     }
 }

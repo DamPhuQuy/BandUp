@@ -9,7 +9,7 @@ interface PreviewQuestion {
   answer_source_ref: SourceRef;
 }
 
-interface PreviewGroup {
+export interface PreviewGroup {
   instructions: string;
   skill: string;
   task_type: string;

@@ -34,8 +34,7 @@ services:
   frontend:
     profiles: [dev]
     build:
-      context: .
-      dockerfile: frontend/Dockerfile
+      context: ./frontend
       target: frontend-dev
     depends_on:
       web:
@@ -52,9 +51,10 @@ services:
       timeout: 5s
       retries: 12
     volumes:
-      - ./frontend/src:/app/frontend/src:ro
-      - ./frontend/index.html:/app/frontend/index.html:ro
-      - ./vite.config.ts:/app/vite.config.ts:ro
+      - ./frontend/src:/app/src:ro
+      - ./frontend/index.html:/app/index.html:ro
+      - ./frontend/tsconfig.json:/app/tsconfig.json:ro
+      - ./frontend/vite.config.ts:/app/vite.config.ts:ro
 
 volumes:
   studywell-data:

@@ -156,7 +156,7 @@ Bảng liệt kê 23 route do ứng dụng khai báo. Cột **Quyền** dùng `J
 
 ## 8. Vận hành và kiểm chứng
 
-Đặt biến môi trường trong `.env` ở thư mục gốc theo [mẫu](../.env.example). [docker-compose.yml](../docker-compose.yml) khai báo giá trị mặc định cho Docker. Khi chạy trực tiếp, Spring Boot và Vite dùng [application.yaml](../backend/src/main/resources/application.yaml) và [vite.config.ts](../vite.config.ts). Khi chạy bằng Compose, kiểm tra biến có trong `web.environment` trước khi kỳ vọng việc sửa `.env` tác động đến container. Giữ khóa JWT, mật khẩu và khóa nhà cung cấp ngoài Git.
+Đặt biến môi trường trong `.env` ở thư mục gốc theo [mẫu](../.env.example). [docker-compose.yml](../docker-compose.yml) khai báo giá trị mặc định cho Docker. Khi chạy trực tiếp, Spring Boot và Vite dùng [application.yaml](../backend/src/main/resources/application.yaml) và [frontend/vite.config.ts](../frontend/vite.config.ts). Khi chạy bằng Compose, kiểm tra biến có trong `web.environment` trước khi kỳ vọng việc sửa `.env` tác động đến container. Giữ khóa JWT, mật khẩu và khóa nhà cung cấp ngoài Git.
 
 | Triệu chứng | Kiểm tra theo thứ tự |
 |---|---|
@@ -173,9 +173,9 @@ Bảng liệt kê 23 route do ứng dụng khai báo. Cột **Quyền** dùng `J
 Chạy ở thư mục gốc với Java 25, Node 26 và Docker. Các test tích hợp dùng PostgreSQL và Redis trong Testcontainers. Test nhà cung cấp dùng phản hồi mô phỏng.
 
 ```bash
-npm ci
-npm run typecheck:frontend
-npm run build:frontend
+npm --prefix frontend ci
+npm --prefix frontend test
+npm --prefix frontend run build
 ./backend/gradlew -p backend clean check bootJar
 ```
 

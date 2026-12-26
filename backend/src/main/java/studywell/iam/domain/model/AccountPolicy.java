@@ -22,7 +22,8 @@ public final class AccountPolicy {
             throw new DomainException(
                 Kind.INVALID,
                 "invalid_registration",
-                "Nhập email hợp lệ, tên hiển thị và mật khẩu từ 10 đến 128 ký tự."
+                "Enter a valid email address, a display name, " +
+                    "and a password with 10 to 128 characters."
             );
         }
         return displayName;

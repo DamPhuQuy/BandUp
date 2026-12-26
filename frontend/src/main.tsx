@@ -1,4 +1,4 @@
-import { StrictMode, type ReactNode } from 'react';
+import { StrictMode, useEffect, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Redirect, Route, Switch } from 'wouter';
 import { AuthProvider, useAuth } from './app/auth-context';
@@ -19,6 +19,13 @@ function Protected({ children }: { children: ReactNode }) {
 }
 
 function AppRoutes() {
+  useEffect(() => {
+    // Wouter emits pushState on new navigation. Leave Back and Forward to the browser.
+    const scrollToStart = () => window.scrollTo(0, 0);
+    window.addEventListener('pushState', scrollToStart);
+    return () => window.removeEventListener('pushState', scrollToStart);
+  }, []);
+
   return (
     <Switch>
       <Route path="/login"><AuthPage mode="login" /></Route>
@@ -35,8 +42,8 @@ function AppRoutes() {
       <Route>
         <Protected>
           <section className="panel empty-panel">
-            <h1>Không tìm thấy trang</h1>
-            <p>Đường dẫn này không tồn tại.</p>
+            <h1>Page not found</h1>
+            <p>Check the address and try again.</p>
           </section>
         </Protected>
       </Route>

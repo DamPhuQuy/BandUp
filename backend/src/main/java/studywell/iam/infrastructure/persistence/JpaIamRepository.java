@@ -35,7 +35,7 @@ public class JpaIamRepository implements IamRepository {
             throw new DomainException(
                 Kind.CONFLICT,
                 "email_unavailable",
-                "Không thể tạo tài khoản bằng thông tin này. Hãy kiểm tra email."
+                "We couldn't create your account. Check your email address."
             );
         }
     }

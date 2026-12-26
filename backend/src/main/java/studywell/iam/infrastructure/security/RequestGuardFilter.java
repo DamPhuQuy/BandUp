@@ -57,7 +57,7 @@ public final class RequestGuardFilter extends OncePerRequestFilter {
                 throw new ApiException(
                     HttpStatus.FORBIDDEN,
                     "origin_rejected",
-                    "Nguồn gửi request không hợp lệ."
+                    "Invalid request origin."
                 );
             }
         } catch (ApiException exception) {
@@ -107,7 +107,7 @@ public final class RequestGuardFilter extends OncePerRequestFilter {
             throw new ApiException(
                 HttpStatus.PAYLOAD_TOO_LARGE,
                 "request_too_large",
-                "Request vượt giới hạn dung lượng."
+                "The request is too large."
             );
         }
         return new HttpServletRequestWrapper(request) {

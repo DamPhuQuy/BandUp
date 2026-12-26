@@ -15,14 +15,17 @@ export function PracticeSessionPage({ id }: { id: string }) {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    api<PracticeData>(`/api/practice/session/${encodeURIComponent(id)}`)
-      .then(setData)
-      .catch((reason) => setError(messageOf(reason)));
+    const controller = new AbortController();
+    const { signal } = controller;
+    api<PracticeData>(`/api/practice/session/${encodeURIComponent(id)}`, { signal })
+      .then(result => { if (!signal.aborted) setData(result); })
+      .catch(reason => { if (!signal.aborted) setError(messageOf(reason)); });
+    return () => controller.abort();
   }, [id]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!data) return;
+    if (!data || busy) return;
     const index = data.session.current_index;
     const item = data.items[index];
     if (!item) return;
@@ -53,12 +56,12 @@ export function PracticeSessionPage({ id }: { id: string }) {
   if (!data) {
     return (
       <section className="panel empty-panel">
-        <h1>{error ? 'Không mở được phiên luyện' : 'Đang mở phiên luyện…'}</h1>
+        <h1>{error ? 'Couldn’t open practice session' : 'Opening practice session…'}</h1>
         {error ? (
           <>
             <p>{error}</p>
             <Link className="button button-secondary" href="/practice">
-              Quay lại
+              Back to Practice
             </Link>
           </>
         ) : null}
@@ -74,15 +77,10 @@ export function PracticeSessionPage({ id }: { id: string }) {
   }
 
   const item = items[currentIndex]!;
-  const progress = Math.min(
-    100,
-    Math.floor((currentIndex / Math.max(items.length, 1)) * 20) * 5,
-  );
-
   return (
     <>
       <div className="breadcrumbs">
-        <Link href="/practice">Luyện tập</Link>
+        <Link href="/practice">Practice</Link>
         <span>/</span>
         <span>{session.exam_title}</span>
       </div>
@@ -90,8 +88,8 @@ export function PracticeSessionPage({ id }: { id: string }) {
       <section className="practice-progress">
         <div>
           <div className="eyebrow">
-            {session.task_type === 'all' ? 'Tất cả dạng câu hỏi' :
-              `${SKILL_NAMES[session.skill] ?? 'Skill'} · ${ITEM_TYPES[session.task_type] ?? 'Dạng bài'}`}
+            {session.task_type === 'all' ? 'All question types' :
+              `${SKILL_NAMES[session.skill] ?? 'Unspecified'} · ${ITEM_TYPES[session.task_type] ?? 'Unclassified'}`}
           </div>
           <h1>{session.exam_title}</h1>
         </div>
@@ -100,8 +98,9 @@ export function PracticeSessionPage({ id }: { id: string }) {
         </span>
       </section>
 
-      <div className="progress-track">
-        <span className={`progress-${progress}`} />
+      <div className="progress-track" role="progressbar" aria-label="Questions answered"
+        aria-valuenow={currentIndex} aria-valuemax={items.length}>
+        <span style={{ transform: `scaleX(${currentIndex / items.length})` }} />
       </div>
 
       {notice ? <ErrorAlert kind="success">{notice}</ErrorAlert> : null}
